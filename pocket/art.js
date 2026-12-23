@@ -69,5 +69,5 @@ const ICON = {
 };
 const fit = (src, size = 12) => { const c = canvas(size, size), g = c.getContext('2d'), k = Math.min(1, size / Math.max(src.width, src.height)); g.imageSmoothingEnabled = false; g.drawImage(src, Math.floor((size - src.width * k) / 2), Math.floor((size - src.height * k) / 2), src.width * k, src.height * k); return c; };
 const icon = t => { let c; const L = { deep: 0, sea: 1, sand: 2, grass: 3, jungle: 4, hill: 5, rock: 6, snow: 7 }; if (ICON[t]) c = fit(draw(ICON[t], X)); else if (t in L) { c = canvas(12, 12); const g = c.getContext('2d'); g.save(); g.beginPath(); g.rect(1, 0, 10, 12); g.rect(0, 1, 12, 10); g.clip(); for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) g.drawImage(tile(L[t], x + y * 2 + 1), x * 8 - 2, y * 8 - 2); g.restore(); } else if (P.RACES[t]) c = fit(person(t, { human: '#3f7fe0', elf: '#28b0a2', dwarf: '#f2b632', orc: '#e8483f', cat: '#9a55d6' }[t], 0, { f: 1 }), 14); else if (P.BEASTS[t]) c = fit(beast(t, 1, 0), Math.max(12, BEAST[t][0][0].length)); else c = fit(t === 'trees' ? plant(1, 0) : plant(5, 0), 16); return c.toDataURL(); };
-return { canvas, plant, tile, person, beast, house, site, boat, fire, icon, hash, shade, BASE };
+return { canvas, plant, tile, person, beast, house, site, boat, fire, icon, hash, shade, BASE, draw, BEAST };
 })();
