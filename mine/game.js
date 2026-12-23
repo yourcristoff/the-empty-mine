@@ -109,7 +109,7 @@ try { muted = localStorage.getItem(KEY + '-mute') === '1'; } catch {}
 icon(); const sound = () => { muted = !muted; try { localStorage.setItem(KEY + '-mute', muted ? '1' : '0'); } catch {} icon(); }; $('snd').onclick = sound;
 let sure = 0;
 const home = /\/mine\/(index\.html)?$/.test(location.pathname);
-$('menu').onclick = () => { save(); modal('The empty mine', 'This game is saved. Your helpers keep digging while you are away.', 'Keep digging', null, [...(home ? [['Go to Pumpkin Hollow', '../']] : []), [muted ? 'Turn sound on' : 'Turn sound off', sound]]); };
+$('menu').onclick = () => { save(); modal('The empty mine', 'This game is saved. Your helpers keep digging while you are away.', 'Keep digging', null, [...(home ? [['All my games', '../']] : []), [muted ? 'Turn sound on' : 'Turn sound off', sound]]); };
 $('reset').onclick = () => { if (Date.now() - sure > 4000) { sure = Date.now(); $('reset').textContent = 'Tap again to erase everything'; setTimeout(() => $('reset').textContent = 'Start over', 4000); return; } sure = 0; S = C.fresh(S.run + 1); $('reset').textContent = 'Start over'; begin(); push(true); };
 S = load() || S; begin();
 let last = performance.now(), slow = 0, sv = 0;

@@ -1,6 +1,6 @@
 # Pumpkin Hollow
 
-A cozy 3D kingdom building idle game for phones, with an older tap game in `mine/`. Nothing to build or install: open `index.html` through a web server.
+Three cozy phone games behind one start screen (`index.html`): a 3D kingdom (`kingdom.html`), a pixel sandbox (`pocket/`) and an older tap game (`mine/`). Nothing to build or install: open `index.html` through a web server.
 
 - `core.js`: rules, prices, raids, goals and story lines
 - `world.js`: 3D drawing (three.js)
