@@ -2,7 +2,7 @@
 var World = (() => {
 const T = THREE, dec = (s, A) => new A(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), Y = new T.Vector3(0, 1, 0);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let R, S3, C, W, mat, turf, sun, hemi, geo = {}, land = {}, tiles = {}, built = {}, roadG, spin = [], pops = [], carts = [], folk = [], foes = new Map(), shots = [], lamps = [], clouds = [], marks, picks = [], night = 0, wantNight = 0, cv;
+let R, S3, C, W, mat, turf, sun, hemi, geo = {}, land = {}, tiles = {}, built = {}, roadG, spin = [], pops = [], carts = [], folk = [], foes = new Map(), shots = [], lamps = [], clouds = [], marks, rings, picks = [], night = 0, wantNight = 0, cv;
 const cam = { x: 0, z: 0, az: .42, el: .82, d: 30 };
 const lam = c => new T.MeshStandardMaterial({ color: new T.Color(c).convertSRGBToLinear(), roughness: .85 }), M = {}, m = c => M[c] || (M[c] = lam(c));
 const G = { ball: new T.SphereGeometry(1, 14, 10), box: new T.BoxGeometry(1, 1, 1), cone: new T.ConeGeometry(1, 1, 8), cyl: new T.CylinderGeometry(1, 1, 1, 14), rock: new T.DodecahedronGeometry(1, 0) };
@@ -19,6 +19,9 @@ const creature = kind => { const o = new T.Group(), b = (...a) => bit(o, ...a);
   if (kind === 'troll') { b('rock', '#7d7a5e', 0, .66, 0, .5, .5, .42); b('ball', '#93906f', 0, .98, .1, .33, .29, .3); b('ball', '#4f7350', 0, 1.2, .02, .32, .14, .3); eyes(o, 1.03, .37, .13, .05); b('ball', '#b3ae88', 0, .93, .42, .09); for (const d of [-1, 1]) { b('cone', '#fff4e6', d * .12, .85, .4, .035, .13, .035); b('ball', '#7d7a5e', d * .55, .55, .08, .16, .34, .18); b('rock', '#57553f', d * .22, .14, .02, .2); } }
   return o; };
 
+// The red strip of the shared texture is repainted in the shader, so one model can wear any roof color.
+const coats = {}, coat = c => { if (coats[c]) return coats[c]; const q = mat.clone(), [, hi, lo] = K.PAINT[c], a = new T.Color(hi).convertSRGBToLinear(), b = new T.Color(lo).convertSRGBToLinear();
+  q.onBeforeCompile = s => { s.uniforms.roofA = { value: a }; s.uniforms.roofB = { value: b }; s.fragmentShader = 'uniform vec3 roofA; uniform vec3 roofB;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nif (vUv.x > .125 && vUv.x < .25 && vUv.y > .75) diffuseColor.rgb = mix(roofA, roofB, (vUv.y - .75) * 4.);'); }; return coats[c] = q; };
 const part = (n, i) => new T.Mesh(geo[n][i].g, mat);
 const model = n => { const o = new T.Group(); geo[n].forEach((p, i) => { const q = part(n, i); q.position.set(...p.t); q.castShadow = q.receiveShadow = true; o.add(q); if (n === 'building_windmill_red' && i === 2) o.userData.blade = q; }); return o; };
 const NAME = { home: lv => lv < 3 ? 'building_home_A_red' : 'building_home_B_red', farm: () => 'building_windmill_red', lumber: () => 'building_lumbermill_red', mine: () => 'building_mine_red', market: () => 'building_market_red', smithy: () => 'building_blacksmith_red', fletch: () => 'building_archeryrange_red', tower: lv => lv < 4 ? 'building_tower_A_red' : 'building_tower_catapult_red' };
@@ -33,7 +36,7 @@ const init = canvas => { cv = canvas;
   const tex = new T.TextureLoader().load(TEX); tex.flipY = false; tex.encoding = T.sRGBEncoding; mat = new T.MeshStandardMaterial({ map: tex, roughness: .85 }); turf = mat.clone(); turf.color.set(0xb2d6c8);
   hemi = new T.HemisphereLight(0xdff3ff, 0xb98a5e, .52); sun = new T.DirectionalLight(0xffe6c4, 1.3); sun.position.set(-14, 17, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 50 }); S3.add(hemi, sun);
   for (const n in MODELS) geo[n] = MODELS[n].map(p => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(Float32Array.from(dec(p.p, Int16Array), v => v / 32767 * p.s), 3)); g.setAttribute('normal', new T.BufferAttribute(dec(p.n, Int8Array), 3, true)); g.setAttribute('uv', new T.BufferAttribute(dec(p.u, Uint16Array), 2, true)); g.setIndex(new T.BufferAttribute(dec(p.i, Uint16Array), 1)); return { g, t: p.t }; });
-  roadG = new T.Group(); marks = new T.Group(); W.add(roadG, marks);
+  roadG = new T.Group(); marks = new T.Group(); rings = new T.Group(); W.add(roadG, marks, rings);
   for (let i = 0; i < 4; i++) { const l = new T.PointLight(0xffa84a, 0, 7, 1.6); W.add(l); lamps.push(l); }
   [[-10, 6, -8, 'cloud_big'], [9, 7, -10, 'cloud_small'], [12, 5, 5, 'cloud_small'], [-12, 4, 9, 'cloud_big']].forEach(([x, y, z, n]) => { const o = model(n); o.scale.setScalar(1.2); o.position.set(x, y, z); o.children.forEach(q => q.castShadow = false); S3.add(o); clouds.push(o); });
   size(); addEventListener('resize', size); };
@@ -52,6 +55,7 @@ const sync = (S, P, quiet) => {
   for (const k in want) if (!built[k]) { const hall = k === '0,0', o = hall ? model(HALL[S.hall][0]) : model(NAME[S.b[k].k](S.b[k].lv)), s = hall ? HALL[S.hall][1] : 1; o.position.copy(at(k)); o.rotation.y = hall ? 0 : Math.atan2(-o.position.x, -o.position.z) ;
       if (!hall && S.b[k].k === 'farm') { const g = new T.Mesh(geo.building_grain[0].g, mat); g.receiveShadow = true; g.scale.setScalar(.99); o.add(g); }
       o.children.forEach(q => { q.userData.k = k; picks.push(q); }); if (o.userData.blade) spin.push(o.userData.blade); W.add(o); built[k] = { id: want[k], o, s }; quiet ? o.scale.setScalar(s) : pop(o, s); }
+  for (const k in built) { const c = K.paint(S, k); if (built[k].c !== c) { built[k].c = c; built[k].o.children.forEach(q => { q.material = coat(c); }); } }
   // roads: a round spot on each road tile and a strip to every neighbour it serves
   roadG.clear(); const strip = (a, b) => { const p = at(a), q = at(b), d = q.clone().sub(p), s = new T.Mesh(G.box, m('#c99a63')); s.scale.set(.42, .05, 1.02); s.position.copy(p).addScaledVector(d, .25); s.position.y = .012; s.rotation.y = Math.atan2(d.x, d.z); s.receiveShadow = true; roadG.add(s); };
   for (const k in S.b) if (S.b[k].k === 'road') { const c = new T.Mesh(G.cyl, m(k in P.d ? '#c99a63' : '#a08a78')); c.position.copy(at(k)); c.position.y = .012; c.scale.set(.27, .052, .27); c.receiveShadow = true; roadG.add(c); for (const n of K.near(k)) if (n === '0,0' || S.b[n]) { strip(k, n); if (n === '0,0' || S.b[n].k !== 'road') strip(n, k); } }
@@ -66,6 +70,8 @@ const sync = (S, P, quiet) => {
   const lit = Object.keys(S.b).filter(k => ['home', 'market', 'smithy'].includes(S.b[k].k)); lamps.forEach((l, i) => { const p = i ? at(lit[(i - 1) * Math.max(1, Math.floor(lit.length / 3))] || '0,0') : at('0,0'); l.position.set(p.x + .4, .9, p.z + 1); });
   stale(); };
 
+// how far towers shoot: a soft disc with a clear edge
+const reach = list => { rings.clear(); for (const [k, strong] of list) { const d = K.B.tower.range; [[new T.CircleGeometry(d, 72), strong ? .2 : .1, .07], [new T.RingGeometry(d - .13, d, 72), strong ? .95 : .5, .08]].forEach(([g, o, y]) => { const r = new T.Mesh(g, new T.MeshBasicMaterial({ color: 0x8fdcff, transparent: true, opacity: o, depthWrite: false })); r.rotation.x = -Math.PI / 2; r.position.copy(at(k)); r.position.y = y; rings.add(r); }); } };
 const show = list => { marks.clear(); for (const [k, c] of list) { const r = new T.Mesh(G.cyl, new T.MeshBasicMaterial({ color: c, transparent: true, opacity: .5 })); r.position.copy(at(k)); r.position.y = .05; r.scale.set(.82, .03, .82); marks.add(r); } };
 const ray = new T.Raycaster(), v2 = new T.Vector2();
 const aim = (x, y) => { const b = cv.getBoundingClientRect(); v2.set((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2); ray.setFromCamera(v2, C); };
@@ -94,5 +100,5 @@ const draw = (dt, t) => {
   if (pops.length) { for (let i = pops.length; i--;) { const p = pops[i]; p[1] = Math.min(1, p[1] + dt * 2.6); const x = p[1] - 1; p[0].scale.setScalar(Math.max(.01, (1 + 2.7 * x * x * x + 1.7 * x * x) * p[2])); if (p[1] === 1) pops.splice(i, 1); } stale(); }
   marks.children.forEach(q => q.material.opacity = .42 + Math.sin(t * 4) * .14);
   C.position.set(cam.x + Math.sin(cam.az) * Math.cos(cam.el) * cam.d, Math.sin(cam.el) * cam.d, cam.z + Math.cos(cam.az) * Math.cos(cam.el) * cam.d); C.lookAt(cam.x, 0, cam.z); R.render(S3, C); };
-return { init, sync, show, draw, tileAt, groundAt, foeAt, tileScreen, pan, turn, zoom, shake, raidDraw, raidClear, cam, night: n => { wantNight = n; }, fit: S => { cam.d = cv.clientWidth < cv.clientHeight ? 25 + K.HALL[S.hall].r * 3 : 18 + K.HALL[S.hall].r * 2; } };
+return { init, sync, show, reach, draw, tileAt, groundAt, foeAt, tileScreen, pan, turn, zoom, shake, raidDraw, raidClear, cam, night: n => { wantNight = n; }, fit: S => { cam.d = cv.clientWidth < cv.clientHeight ? 25 + K.HALL[S.hall].r * 3 : 18 + K.HALL[S.hall].r * 2; } };
 })();

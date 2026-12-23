@@ -86,6 +86,19 @@ var K = {
       for (const n of K.near(k)) { if (!end(n)) continue; const c = cost[k] + price(n) + .001; if (!(n in cost) || c < cost[n] - 1e-9) { cost[n] = c; from[n] = k; if (!q.includes(n)) q.push(n); } } }
     if (!(b in from)) return null; const L = []; for (let k = b; k; k = from[k]) if (price(k)) L.push(k); return L; },
   pave: (S, L) => { const g = L.length * K.B.road.cost.gold; if (S.res.gold < g) return false; S.res.gold -= g; for (const k of L) S.b[k] = { k: 'road', lv: 1 }; return true; },
+  // Roof colors: [name, top, bottom]. Each kind has its own; a building (b.c) or a whole kind (S.kc) can be repainted.
+  PAINT: { red: ['Red', '#f4686c', '#a81d33'], gold: ['Gold', '#ffd968', '#ef8a2c'], green: ['Green', '#35c274', '#04694f'], teal: ['Teal', '#5fe0cf', '#177a86'], blue: ['Blue', '#45b4ee', '#25439c'], purple: ['Purple', '#b18af0', '#57309a'], pink: ['Pink', '#ffa9ca', '#cf4a86'], white: ['White', '#ffffff', '#b9c3d6'] },
+  ROOF: { hall: 'purple', home: 'red', farm: 'gold', lumber: 'green', mine: 'teal', market: 'pink', smithy: 'purple', fletch: 'white', tower: 'blue' },
+  paint: (S, k) => { const b = S.b[k], kind = k === '0,0' ? 'hall' : b.k, c = (b && b.c) || (S.kc && S.kc[kind]) || K.ROOF[kind]; return K.PAINT[c] ? c : 'red'; },
+  setPaint: (S, k, c, all) => { const kind = k === '0,0' ? 'hall' : S.b[k].k; if (kind !== 'hall' && !all) { S.b[k].c = c; return; } (S.kc = S.kc || {})[kind] = c; for (const n in S.b) if (S.b[n].k === kind) delete S.b[n].c; },
+  // How well a workplace runs, 0 to 1, and what holds it back. Friends and neighbors are extra, so they do not count here.
+  eff: (S, P, k) => { const m = P.make[k], b = K.B[S.b[k].k]; if (!m.joined) return [0, 'No road']; const w = m.why, busy = m.now === undefined || !m.rate ? 1 : Math.min(1, m.now / m.rate), e = w.far * w.work * w.food * busy;
+    const full = m.res !== 'gold' && S.res[m.res] >= K.cap(S) - 1, low = busy > .9 ? '' : full ? 'Storage is full' : b.use ? 'Needs ' + (Object.keys(b.use).filter(r => S.res[r] < 2).map(r => K.RES[r].toLowerCase()).join(' and ') || 'materials') : ''; const L = [[busy, low], [w.food, 'Hungry'], [w.work, 'Few people'], [w.far, 'Long road']].sort((x, y) => x[0] - y[0]); return [e, L[0][0] < .97 ? L[0][1] : '']; },
+  overall: (S, P) => { const L = Object.keys(P.make); return L.length ? L.reduce((t, k) => t + K.eff(S, P, k)[0], 0) / L.length : 1; },
+  idle: S => Object.keys(S.cit).filter(c => !S.cit[c]),
+  // Who makes and who uses one good, each second. Made: [tile, amount]. Used: [who, amount].
+  flow: (S, P, r) => { const made = [], used = {}, full = r !== 'gold' && S.res[r] >= K.cap(S) - 1; for (const k in P.make) { const m = P.make[k], b = K.B[S.b[k].k], n = m.now === undefined ? m.rate : m.now; if (m.res === r) made.push([k, full ? m.rate : n]); if (b.use && b.use[r] && n > 0) used[S.b[k].k] = (used[S.b[k].k] || 0) + n * b.use[r]; }
+    if (r === 'food') used.people = P.eats; made.sort((x, y) => y[1] - x[1]); return { made, used: Object.entries(used), full, sum: made.reduce((t, x) => t + x[1], 0) }; },
   // What every building does right now
   plan: S => { const { d, from } = K.roads(S), P = { d, from, people: 4, jobs: 0, make: {} };
     for (const k in S.b) { const b = K.B[S.b[k].k]; if (!(k in d)) continue; if (b.people) P.people += b.people + (S.b[k].lv - 1) * 2; if (b.jobs) P.jobs += b.jobs; }
@@ -93,7 +106,8 @@ var K = {
     for (const k in S.b) { const t = S.b[k], b = K.B[t.k]; if (!b.makes) continue;
       const helps = b.near ? K.near(k).filter(n => K.open(S, n) && (S.b[n] ? S.b[n].k : K.LAND[n]) === b.near[0]).length : 0;
       const joined = k in d, far = joined ? 1 / (1 + .06 * Math.max(0, d[k] - 1)) : 0;
-      P.make[k] = { res: b.makes, helps, joined, rate: b.rate * Math.pow(1.6, t.lv - 1) * (1 + helps * (b.near ? b.near[1] : 0)) * far * K.gift(S, k) * (b.jobs ? P.work : 1) * (P.hungry ? .5 : 1) }; }
+      const why = { lv: Math.pow(1.6, t.lv - 1), near: 1 + helps * (b.near ? b.near[1] : 0), far, gift: K.gift(S, k), work: b.jobs ? P.work : 1, food: P.hungry ? .5 : 1 };
+      P.make[k] = { res: b.makes, helps, joined, why, rate: b.rate * why.lv * why.near * why.far * why.gift * why.work * why.food }; }
     return P; },
   cap: S => K.HALL[S.hall].store,
   step: (S, dt, P) => { const cap = K.cap(S), got = {}, add = (r, n) => { const room = r === 'gold' ? 1e15 : Math.max(0, cap - S.res[r]), a = Math.min(n, room); S.res[r] += a; got[r] = (got[r] || 0) + a; };
@@ -101,7 +115,7 @@ var K = {
     for (const pass of [0, 1, 2]) for (const k in P.make) { const m = P.make[k], b = K.B[S.b[k].k], stage = b.k === 'x' ? 0 : !b.use ? 0 : b.use.ore ? 1 : 2; if (stage !== pass) continue;
       let n = m.rate * dt; if (m.res !== 'gold') n = Math.min(n, Math.max(0, cap - S.res[m.res]));
       if (b.use) { for (const r in b.use) n = Math.min(n, S.res[r] / b.use[r]); for (const r in b.use) { S.res[r] -= n * b.use[r]; got[r] = (got[r] || 0) - n * b.use[r]; } }
-      m.now = n / dt; add(m.res, n); }
+      m.now = m.now === undefined ? n / dt : m.now + (n / dt - m.now) * Math.min(1, dt * 1.5); add(m.res, n); }
     return got; },
   away: (S, now) => { let s = Math.min(K.AWAY_CAP, Math.max(0, (now - S.at) / 1000)); if (s < 60) return null; const was = { ...S.res }; for (; s > 0; s -= 15) K.step(S, Math.min(15, s), K.plan(S)); const o = {}; for (const r in was) { const n = Math.floor(S.res[r] - was[r]); if (n > 0) o[r] = n; } return o; },
   tap: S => 1 + (S.hall - 1) * 3,
