@@ -50,3 +50,4 @@ body.cave #right #raid{display:none}#report.hearts{padding:4px 14px 4px 10px;dis
 body.cave header{grid-template-columns:minmax(0,1fr) auto}body.cave #left{display:flex;grid-column:1;gap:8px}body.cave #quest{flex:1;line-height:1.1;padding:4px 12px}body.cave #quest small{display:block;font-size:13px}body.cave #report{flex:none}body.cave #report b{margin-right:4px}body.cave #toast{bottom:auto!important;top:172px}
 @media(min-width:561px){body.cave #left{grid-column:1/-1;justify-self:start}body.cave #quest{flex:none}}
 #panel .move{min-height:44px}
+#cards [data-v=road]{order:-2}#cards [data-v=clear]{order:-1}

@@ -64,8 +64,8 @@ const pop = (o, s = 1) => { o.scale.setScalar(.01); pops.push([o, 0, s]); };
 const sync = (S, P, quiet) => { S0 = S;
   // land behind an enemy camp is drawn dark until the camp is beaten
   const face = k => K.open(S, k) ? 1 : K.seen(S, k) ? 2 : 0;
-  for (const k in land) if (land[k].userData.face !== face(k)) { W.remove(land[k]); picks = picks.filter(p => p.userData.k !== k); delete land[k]; delete tiles[k]; }
-  for (const k in K.LAND) { const fc = face(k); if (land[k] || !fc) continue; const dim = fc === 2, t = K.LAND[k], g = new T.Group(), h = hash(k); g.position.copy(at(k)); g.userData.face = fc;
+  for (const k in land) if (land[k].userData.face !== face(k) || land[k].userData.t !== K.LAND[k]) { W.remove(land[k]); picks = picks.filter(p => p.userData.k !== k); delete land[k]; delete tiles[k]; }
+  for (const k in K.LAND) { const fc = face(k); if (land[k] || !fc) continue; const dim = fc === 2, t = K.LAND[k], g = new T.Group(), h = hash(k); g.position.copy(at(k)); g.userData.face = fc; g.userData.t = t;
     const base = new T.Mesh(geo[t === 'water' ? 'hex_water' : 'hex_grass'][0].g, dim ? (t === 'water' ? dimM : dimT) : t === 'water' ? mat : turf); base.receiveShadow = !dim; base.castShadow = !dim; base.userData.k = k; g.add(base); picks.push(base);
     if (t === 'mountain' || t === 'forest') { const o = model(t === 'mountain' ? ['mountain_A_grass_trees', 'mountain_B_grass_trees', 'mountain_C_grass'][h % 3] : ['trees_A_large', 'trees_B_medium', 'trees_A_medium'][h % 3]); o.rotation.y = h % 6 * Math.PI / 3; o.children.forEach(q => { q.userData.k = k; picks.push(q); if (dim) { q.material = dimM; q.castShadow = q.receiveShadow = false; } }); g.add(o); tiles[k] = o; }
     W.add(g); land[k] = g; if (!quiet && !dim) pop(g); }

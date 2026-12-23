@@ -125,6 +125,13 @@ var K = {
   upgrade: (S, k) => { const b = S.b[k]; if (!b || b.k === 'road' || b.lv >= K.MAXLV) return false; const c = K.upCost(S, k); if (!K.can(S, c)) return false; K.pay(S, c); b.lv++; return true; },
   remove: (S, k) => { const b = S.b[k]; if (!b) return; const kind = b.k; delete S.b[k]; const c = K.cost(S, kind); for (const r in c) S.res[r] += Math.floor(c[r] * .5); for (const c in S.cit) if (S.cit[c] === k) S.cit[c] = ''; },
   upHall: S => { const n = K.HALL[S.hall + 1]; if (!n || !K.can(S, n.cost)) return false; K.pay(S, n.cost); S.hall++; return true; },
+  // cleared trees and mountains: S.clr remembers which tiles, WILD what stood there first
+  CLEAR: { forest: 20, mountain: 80 },
+  terrain: S => { K.WILD = K.WILD || { ...K.LAND }; Object.assign(K.LAND, K.WILD); for (const k in S.clr || {}) if (K.CLEAR[K.WILD[k]]) K.LAND[k] = 'grass'; },
+  // '' when it worked, or a short text that says why not
+  clear: (S, k) => { const t = K.LAND[k]; if (S.clr && S.clr[k]) { if (S.b[k]) return 'Move the building away first'; delete S.clr[k]; K.terrain(S); return ''; }
+    if (!K.CLEAR[t] || !K.open(S, k)) return 'Tap trees or a mountain'; if (t === 'mountain' && K.near(k).some(n => S.b[n] && S.b[n].k === 'mine' && !K.near(n).some(m => m !== k && K.LAND[m] === 'mountain'))) return 'The mine beside it needs this mountain. Move the mine first';
+    if (S.res.gold < K.CLEAR[t]) return 'Not enough gold'; S.res.gold -= K.CLEAR[t]; (S.clr = S.clr || {})[k] = 1; K.terrain(S); return ''; },
   // the building keeps its level and color, and the friend who works there comes along
   move: (S, from, to) => { const b = S.b[from]; if (!b || b.k === 'road' || !K.fits(S, b.k, to)) return false; delete S.b[from]; S.b[to] = b; for (const c in S.cit) if (S.cit[c] === from) S.cit[c] = to; return true; },
   assign: (S, c, k) => { for (const o in S.cit) if (k && S.cit[o] === k) S.cit[o] = ''; S.cit[c] = k; },
