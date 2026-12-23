@@ -6,9 +6,10 @@ const small = n => n < 10 && n % 1 ? n.toFixed(1) : fmt(n);
 
 // ---- saving: this phone first, and the person's private cloud copy when the page has one ----
 const good = s => s && s.v === 1 && s.lv && Number.isFinite(s.total) && Number.isFinite(s.ore);
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); return good(s) ? s : null; } catch { return null; } };
-let cloud = null, busy = false, cloudAt = 0;
-const save = () => { S.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} dirty = true; };
+const read = k => { try { const s = JSON.parse(localStorage.getItem(k)); return good(s) ? s : null; } catch { return null; } };
+const load = () => { const s = read(KEY) || read(KEY + '-backup'); if (s) try { localStorage.setItem(KEY + '-backup', JSON.stringify(s)); } catch {} return s; };
+let cloud = null, busy = false, cloudAt = 0, seen = 0;
+const save = () => { S.at = seen = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} dirty = true; };
 const push = async force => {
   if (!cloud || busy || !dirty || (!force && Date.now() - cloudAt < 15000)) return;
   busy = true; dirty = false; cloudAt = Date.now();
@@ -63,8 +64,8 @@ const draw = () => {
     if ($('evo')) $('evo').onclick = evolve; if ($('go')) $('go').onclick = startFight; }
 };
 
-const modal = (h, t, b, fn) => { queue.push([h, t, b, fn]); if (queue.length === 1) nextModal(); };
-const nextModal = () => { const q = queue[0]; $('veil').hidden = !q; if (!q) return; $('mh').textContent = q[0]; $('mt').textContent = q[1]; $('mb').textContent = q[2]; $('mb').focus({ preventScroll: true }); };
+const modal = (h, t, b, fn, more = []) => { queue.push([h, t, b, fn, more]); if (queue.length === 1) nextModal(); };
+const nextModal = () => { const q = queue[0]; $('veil').hidden = !q; if (!q) return; $('mh').textContent = q[0]; $('mt').textContent = q[1]; $('mb').textContent = q[2]; $('more').replaceChildren(...q[4].map(([l, go]) => { const link = typeof go === 'string', b = document.createElement(link ? 'a' : 'button'); b.textContent = l; if (link) b.href = go; else b.onclick = () => { queue.shift(); go(); nextModal(); }; return b; })); $('mb').focus({ preventScroll: true }); };
 $('mb').onclick = () => { const q = queue.shift(); if (q && q[3]) q[3](); nextModal(); };
 
 // ---- playing ----
@@ -105,8 +106,10 @@ const begin = () => { const away = C.away(S, Date.now()); fight = null; $('app')
   save(); say(S.total ? C.STEPS[S.step].say : C.STEPS[0].say + ' Tap the mine to dig.'); town(false); bigKind = 'x'; draw(); };
 const icon = () => { $('snd').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${muted ? '<path d="M17 9l5 6M22 9l-5 6"/>' : '<path d="M17 9q2 3 0 6M20 7q3 5 0 10"/>'}</svg>`; $('snd').setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off'); };
 try { muted = localStorage.getItem(KEY + '-mute') === '1'; } catch {}
-icon(); $('snd').onclick = () => { muted = !muted; try { localStorage.setItem(KEY + '-mute', muted ? '1' : '0'); } catch {} icon(); };
+icon(); const sound = () => { muted = !muted; try { localStorage.setItem(KEY + '-mute', muted ? '1' : '0'); } catch {} icon(); }; $('snd').onclick = sound;
 let sure = 0;
+const home = /\/mine\/(index\.html)?$/.test(location.pathname);
+$('menu').onclick = () => { save(); modal('The empty mine', 'This game is saved. Your helpers keep digging while you are away.', 'Keep digging', null, [...(home ? [['Go to Pumpkin Hollow', '../']] : []), [muted ? 'Turn sound on' : 'Turn sound off', sound]]); };
 $('reset').onclick = () => { if (Date.now() - sure > 4000) { sure = Date.now(); $('reset').textContent = 'Tap again to erase everything'; setTimeout(() => $('reset').textContent = 'Start over', 4000); return; } sure = 0; S = C.fresh(S.run + 1); $('reset').textContent = 'Start over'; begin(); push(true); };
 S = load() || S; begin();
 let last = performance.now(), slow = 0, sv = 0;
@@ -115,5 +118,8 @@ const tick = now => { const dt = Math.min(1, (now - last) / 1000); last = now;
   slow += dt; sv += dt; if (slow > .1) { slow = 0; steps(); draw(); } if (sv > 5) { sv = 0; save(); push(); }
   requestAnimationFrame(tick); };
 requestAnimationFrame(tick);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); push(true); } else { const a = C.away(S, Date.now()); if (a) { C.dig(S, a); modal('Welcome back', `Your helpers kept digging while you were away. They saved you ${fmt(a)} ore.`, 'Thank you'); } last = performance.now(); } });
+// coming back to an old copy of this page: load the newer save instead of writing over it
+const stale = () => { const d = read(KEY); return d && d.at > seen; };
+addEventListener('pageshow', e => { if (e.persisted && stale()) location.reload(); }); addEventListener('pagehide', () => { if (!stale()) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!stale()) save(); push(true); } else if (stale()) location.reload(); else { const a = C.away(S, Date.now()); if (a) { C.dig(S, a); modal('Welcome back', `Your helpers kept digging while you were away. They saved you ${fmt(a)} ore.`, 'Thank you'); } last = performance.now(); } });
 }

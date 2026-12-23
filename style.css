@@ -38,4 +38,4 @@ body{--lift:0px}body.lift{--lift:64px}body.lift::after{content:'';position:fixed
 .meter{position:relative;background:#ead0a8;border-radius:10px;overflow:hidden;padding:5px 11px;font-size:16px;text-align:left}.meter span{position:relative;z-index:1}.meter i{position:absolute;inset:0 auto 0 0;background:#a9d6a0}.meter.mid i{background:#f7cb62}.meter.lo i{background:#eea28d}#ml .meter{margin-bottom:7px}
 .list>.ok{background:#cfe6c9}b.hi{color:#1f6b3a}b.mid{color:#7a4d00}b.lo,b.warn{color:#9a2a1a}
 .btns[hidden]{display:none}
-#rep{width:100%;height:150px;border:0;border-radius:12px;background:#f6d9b0;padding:10px 12px;font:16px/1.35 monospace;color:inherit;resize:none;-webkit-user-select:text;user-select:text}
+#rep{user-select:text;width:100%;height:150px;border:0;border-radius:12px;background:#f6d9b0;padding:10px 12px;font:16px/1.35 monospace;color:inherit;resize:none;-webkit-user-select:text;user-select:text}
