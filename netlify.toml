@@ -1,0 +1,3 @@
+# The games live on GitHub Pages now. This skips Netlify builds, so pushes use no credits there.
+[build]
+  ignore = "exit 0"

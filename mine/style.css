@@ -50,7 +50,7 @@ button:focus-visible{outline:3px solid #2f6d6a;outline-offset:2px}
 .fight #boss.hit{animation:ouch .18s}@keyframes ouch{50%{transform:translateX(9px)}}
 .fight #dusk{opacity:.45}.fight #vein{visibility:hidden}
 .fight #hero,.fight .helper.on{animation:lunge .55s ease-in-out infinite}.fight #golem.on{animation-duration:.95s}@keyframes lunge{0%,100%{transform:translateX(-64px)}50%{transform:translateX(-34px)}}.fight #boss{translate:14px 0}.fight #tent,.fight #fire{visibility:hidden}
-.won #sky stop:first-child{stop-color:#5a4a86}.won #gems{fill:#ffd86b}
+.won #sky stop:first-child{stop-color:#5a4a86}
 #veil{position:fixed;inset:0;background:#2a1638b8;display:grid;place-items:center;padding:20px}#veil[hidden]{display:none}
 #veil>div{background:#fdeed8;border-radius:18px;padding:22px;max-width:380px;width:100%;text-align:center}
 #veil h2{margin:0;font-size:32px;line-height:1.05;font-weight:800}#veil p{white-space:pre-line;font-size:18px}
@@ -59,3 +59,33 @@ button:focus-visible{outline:3px solid #2f6d6a;outline-offset:2px}
 body.lift{background:#3a2140}body.lift #app{height:calc(100% - 64px)}
 #tools{display:flex;gap:14px;margin:-8px -6px -8px 0}#tools #snd{margin:0}#menu{pointer-events:auto;width:46px;height:44px;border:0;border-radius:14px;background:#3a2140e0;color:#fff}#menu svg{width:24px;height:24px;display:block;margin:auto}
 #more:not(:empty){display:grid;gap:8px;margin-top:8px}#more>*{min-height:50px;border:0;border-radius:14px;background:#f6d9b0;color:#3a2140;display:grid;place-items:center;text-decoration:none;font:inherit;font-size:18px;font-weight:700}
+
+/* the deep: tabs, skills, chests and collections */
+#app{position:relative}#panel{flex:1 1 46%;max-height:none;border-top:0;padding-top:10px}#scene{flex:1 1 54%;border-bottom:4px solid #8a5535}
+#gems{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:18px;margin-top:4px}#gems[hidden]{display:none}
+#tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#3a2140;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+#tabs button{position:relative;min-height:54px;border:0;border-radius:12px;background:none;color:#f0dcc6;font-size:14px;font-weight:700;display:grid;justify-items:center;align-content:center;gap:1px}
+#tabs button svg{width:24px;height:24px}#tabs button.on{background:#f6d9b0;color:#3a2140}#tabs button.dot::after{content:'';position:absolute;top:6px;right:calc(50% - 20px);width:11px;height:11px;border-radius:6px;background:#ff6a4d;border:2px solid #3a2140}
+#page{display:grid;gap:8px}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#ecd0a6;border-radius:12px;padding:3px}.seg button{min-height:40px;border:0;border-radius:10px;background:none;font-weight:700;font-size:16px}.seg button.on{background:#fff6e4}
+.up .bar{display:block;height:7px;border-radius:4px;background:#d8b98d;overflow:hidden;margin-top:5px}.up .bar i{display:block;height:100%;background:#2f6d6a}
+.up.done em{background:none}.head{margin:6px 2px 0;font-weight:800;font-size:19px;display:flex;justify-content:space-between;align-items:baseline}.head small{font-weight:500;font-size:15px;opacity:.85}.note{margin:0 2px;font-size:16px}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.shelf button{border:0;background:#f6d9b0;border-radius:12px;padding:8px 4px;min-height:92px;font-size:13.500px;line-height:1.15;display:grid;justify-items:center;align-content:start;gap:4px;font-weight:700}
+.shelf i{font-style:normal;font-size:31px;line-height:1.15;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}.shelf .no{background:#ecd9bd}.shelf .no i{filter:brightness(0);opacity:.28}.shelf .set{background:#ffe08a}.shelf .on{outline:3px solid #2f6d6a}.shelf svg{width:58px;height:50px}
+#skills{position:absolute;right:10px;top:116px;display:grid;gap:9px;z-index:2}
+#skills button{position:relative;width:56px;height:56px;border-radius:28px;border:3px solid #ffe08a;background:#3a2140e0;font-size:26px;line-height:1;padding:0;color:#fff;overflow:hidden}
+#skills button i{position:absolute;inset:0;background:#1a0f20c8;transform-origin:50% 0}#skills button b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;text-shadow:0 1px 3px #000}
+#skills button.wait{border-color:#8a7a92}#skills button.live{border-color:#7fe8d0;box-shadow:0 0 0 5px #7fe8d055}
+.fight #skills,.fight #view,.fight #things .chest,.fight #things .gbat{display:none}
+#view{position:absolute;right:10px;top:64px;z-index:2;min-height:42px;border:0;border-radius:21px;padding:0 14px;background:#3a2140e0;color:#fff;font-size:16px;font-weight:700}#view[hidden]{display:none}
+#things{position:absolute;inset:0;pointer-events:none;z-index:2}#things button{position:absolute;pointer-events:auto;border:0;background:none;padding:0}
+.chest{width:76px;height:76px;margin:-38px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}.chest svg{width:66px;height:66px;animation:wig 1.4s ease-in-out infinite}@keyframes wig{0%,60%,100%{transform:none}70%{transform:rotate(-7deg) translateY(-4px)}85%{transform:rotate(7deg)}}
+.gbat{width:84px;height:70px;margin:-35px -42px;will-change:transform}.gbat svg{width:84px;height:62px;overflow:visible;filter:drop-shadow(0 0 9px #ffe45c)}
+.wing{animation:flap .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 30%}@keyframes flap{to{transform:scaleY(.35)}}
+.spot{width:86px;height:86px;margin:-43px;border-radius:43px}.spot::before,.spot::after{content:'';position:absolute;inset:14px;border-radius:50%;border:5px solid #fff6a8;background:#ffd23f66}.spot::after{inset:0;border:4px solid #fff;background:none;animation:close var(--t,1.3s) linear forwards}@keyframes close{from{transform:scale(1.5);opacity:.2}to{transform:scale(.55);opacity:1}}
+.fly{animation:bob 1.3s ease-in-out infinite}.h2{animation-delay:-.6s}.gear{transform-box:fill-box;transform-origin:50% 50%;animation:turn 5s linear infinite}.puff{animation:puff 2.4s ease-out infinite}@keyframes puff{from{transform:none;opacity:.7}to{transform:translate(12px,-46px) scale(1.7);opacity:0}}
+.spark{animation:rise 5s linear infinite}@keyframes rise{to{transform:translateY(-190px);opacity:0}}.twk{animation:twk 2s ease-in-out infinite alternate}@keyframes twk{to{opacity:.15}}.beat{transform-origin:196px 220px;animation:beat 1.2s ease-in-out infinite}@keyframes beat{0%,40%,100%{transform:none}15%{transform:scale(1.045)}}
+.fight #crew{opacity:.25}.fight #cat{visibility:hidden}.shake #art{animation:shake .28s}@keyframes shake{25%{transform:translate(7px,-4px)}50%{transform:translate(-7px,3px)}75%{transform:translate(4px,3px)}}
+.goldtime #scene::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 70px 14px #ffd23f}
+#mt .em{display:block;font-size:64px;line-height:1.2;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
+@media(max-height:740px){#skills{top:108px;gap:6px}#skills button{width:50px;height:50px}#ore{font-size:40px}}
+.fight #gems{visibility:hidden}#bars label{grid-template-columns:minmax(96px,auto) 1fr}#bars{inset:104px 14px auto}#say{min-height:24px}

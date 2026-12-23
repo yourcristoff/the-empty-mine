@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hollow Games</title><meta name="description" content="Three cozy games in one place: a 3D kingdom, a pixel sandbox and a tap mine.">
+<title>Hollow Games</title><meta name="description" content="Four cozy games in one place: a 3D kingdom, a skeleton parade, a pixel sandbox and a tap mine.">
 <meta name="theme-color" content="#3f7f8c"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Hollow Games">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -9,12 +9,13 @@ main{max-width:440px;margin:auto;display:grid;gap:12px}h1{margin:0 4px 2px;font-
 a{display:block;color:inherit;text-decoration:none;background:#fdeed8;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px #2a163840}a:active{transform:scale(.985)}a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 img{display:block;width:100%;height:auto;aspect-ratio:840/330;object-fit:cover;background:#cfe6c9}a>div{padding:10px 14px 13px;display:flex;gap:10px;align-items:center}a span{flex:1;min-width:0}h2{margin:0;font-size:22px;line-height:1.1;font-weight:800}p{margin:2px 0 0;line-height:1.2}
 b{flex:none;background:#2f6d6a;color:#fff;border-radius:14px;min-height:46px;padding:0 17px;display:grid;place-items:center;font-size:18px;font-weight:700}.last b{background:#b8452f}
-@media(min-width:900px){main{max-width:1080px;grid-template-columns:repeat(3,1fr)}h1{grid-column:1/-1}}
+@media(min-width:900px){main{max-width:900px;grid-template-columns:repeat(2,1fr)}h1{grid-column:1/-1}}
 </style></head><body>
 <main><h1>Pick a game</h1>
 <a href="kingdom.html" id="kingdom"><img src="home/kingdom.jpg" alt="" width="840" height="490"><div><span><h2>Pumpkin Hollow</h2><p>Build a kingdom, raise an army and send people on trips.</p></span><b>Start</b></div></a>
-<a href="pocket/" id="pocket"><img src="home/pocket.jpg" alt="" width="840" height="490"><div><span><h2>Pocket World</h2><p>A tiny sandbox. Make a world and see what happens.</p></span><b>Start</b></div></a>
-<a href="mine/" id="mine"><img src="home/mine.jpg" alt="" width="840" height="490"><div><span><h2>The empty mine</h2><p>A small and easy tap game.</p></span><b>Start</b></div></a></main>
+<a href="parade/" id="parade"><img src="home/parade.jpg" alt="" width="840" height="490"><div><span><h2>Bone Parade</h2><p>New! You are a tiny necromancer. Whoever you beat joins your parade.</p></span><b>Start</b></div></a>
+<a href="pocket/" id="pocket"><img src="home/pocket.jpg" alt="" width="840" height="490"><div><span><h2>Pocket World</h2><p>A tiny sandbox. Make a world, add a kraken, see what happens.</p></span><b>Start</b></div></a>
+<a href="mine/" id="mine"><img src="home/mine.jpg" alt="" width="840" height="490"><div><span><h2>The empty mine</h2><p>Tap, hire helpers, beat bosses and dig to new places.</p></span><b>Start</b></div></a></main>
 <script>
 // This page only reads the saves to show where you left off. It never changes them.
 {
@@ -23,6 +24,7 @@ const show = (id, at, text) => { const a = document.getElementById(id); a.queryS
 const fill = () => { L.length = 0;
   try { const s = read('pumpkin-hollow-save') || read('pumpkin-hollow-save-backup'); if (s && s.res) { const T = (s.trips || []).filter(t => t.end), now = Date.now(), back = T.filter(t => t.end <= now).length, m = Math.ceil((Math.min(...T.map(t => t.end)) - now) / 60000); show('kingdom', s.at, `${['', 'Wooden hall', 'Keep', 'Castle', 'Grand castle'][s.hall] || 'Kingdom'}, night ${s.raid}.` + (s.front ? ' A battle is waiting.' : back ? ' Your team is home!' : T.length ? ` Your team is back in ${m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ` ${m % 60} min` : '')}.` : ' Everyone kept working.')); } } catch {}
   try { const i = read('pumpkin-pocket-slot') || 1, o = read('pumpkin-pocket-' + i); if (o && o.us) { const n = o.us.filter(u => u.n).length; show('pocket', read('pumpkin-pocket-' + i + '-at'), `${o.name}, year ${Math.floor(o.age / 5) + 1}, ${n} ${n === 1 ? 'person' : 'people'}.`); } } catch {}
+  try { const s = read('hollow-parade-save') || read('hollow-parade-save-backup'); if (s && s.n && (s.n.runs || s.run)) show('parade', s.at, s.run ? `A walk is waiting at ${Math.floor(s.run.t / 60)}:${String(Math.floor(s.run.t % 60)).padStart(2, '0')}, level ${s.run.lv}.` : `${short(s.n.rise)} ${s.n.rise === 1 ? 'friend' : 'friends'} raised, ${s.moon.filter(Boolean).length} of 5 bosses joined you.`); } catch {}
   try { const s = read('mine-idle-save') || read('mine-idle-save-backup'); if (s && s.total > 0) show('mine', s.at, `${short(s.ore)} ore in your bag.`); } catch {}
   for (const [, a] of L) a.classList.remove('last'); L.sort((a, b) => b[0] - a[0]); if (L[0]) L[0][1].classList.add('last'); };
 fill(); addEventListener('pageshow', fill); document.addEventListener('visibilitychange', () => document.hidden || fill());

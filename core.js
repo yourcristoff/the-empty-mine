@@ -88,10 +88,10 @@ var K = {
   pos: (q, r) => [2 * (q + r / 2), r * Math.sqrt(3)],
   near: k => { const [q, r] = K.at(k); return K.DIRS.map(d => K.key(q + d[0], r + d[1])); },
 
-  LAND: (() => { // the same valley every time: the middle by hand, the rest from a fixed seed
+  makeLand: seed => { // valley 0 is always the same: the middle by hand, the rest from a fixed seed. Other seeds turn the middle around
     const L = { '0,0': 'hall' }, hand = { mountain: ['-2,-1', '-1,-2', '-3,0', '0,-3', '-2,-2', '-1,-1'], forest: ['2,-2', '3,-2', '3,-3', '2,1', '-3,2'], water: ['1,2', '0,3', '2,2', '3,0'] };
-    for (const t in hand) for (const k of hand[t]) L[k] = t;
-    let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (const t in hand) for (const k of hand[t]) { let [q, r] = k.split(',').map(Number); for (let i = 0; i < seed % 6; i++) [q, r] = [-r, q + r]; L[(q || 0) + ',' + (r || 0)] = t; } if (seed) L['1,0'] = L['1,-1'] = 'grass';
+    let s = 7 + seed * 31; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let R = 1; R <= 10; R++) for (let q = -R; q <= R; q++) for (let r = -R; r <= R; r++) {
       const k = q + ',' + r; if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) !== R || L[k]) continue;
       if (R <= 3) { L[k] = 'grass'; continue; }
@@ -100,7 +100,7 @@ var K = {
       L[k] = x < .08 + n('mountain') * .17 ? 'mountain' : x < .24 + n('forest') * .16 + n('mountain') * .1 ? 'forest' : x < .3 + n('water') * .28 ? 'water' : 'grass';
     }
     return L;
-  })(),
+  },
 
   fresh: (run, gift) => ({ v: 1, run: run || 1, time: 0, at: Date.now(), hall: 1,
     res: { gold: 60 + (gift || 0), food: 40, wood: 50, ore: 0, bars: 0, arrows: 0 },
@@ -117,7 +117,7 @@ var K = {
   mul: (S, key) => { let m = 1; for (const i in S.inv || {}) if (K.INV[i] && K.INV[i].key === key) m *= Math.pow(K.INV[i].by, S.inv[i].l); for (const c of S.land || []) if (K.CAMPS[c].find[1] === key) m *= K.CAMPS[c].find[2]; for (const r of S.rel || []) if (K.RELICS[r] && K.RELICS[r].key === key) m *= K.RELICS[r].by; return m; },
   count: (S, kind) => { let n = 0; for (const k in S.b) if (S.b[k].k === kind) n++; return n; },
   cost: (S, kind) => { const b = K.B[kind], m = Math.pow(b.grow, K.count(S, kind)), o = {}; for (const r in b.cost) o[r] = Math.round(b.cost[r] * m); return o; },
-  upCost: (S, k) => { const b = S.b[k], c = K.B[b.k].cost, o = {}, m = 2.1 * Math.pow(2.05, b.lv - 1); for (const r in c) o[r] = Math.round(c[r] * m); if (b.lv >= 3) o.bars = Math.round((o.bars || 0) + 6 * Math.pow(2, b.lv - 3)); o.gold = Math.max(o.gold || 0, Math.round(15 * m)); return o; },
+  upCost: (S, k) => { const b = S.b[k], c = K.B[b.k].cost, o = {}, m = K.B[b.k].wonder ? Math.pow(1.25, b.lv) : 2.1 * Math.pow(2.05, b.lv - 1); for (const r in c) o[r] = Math.round(c[r] * m); if (b.lv >= 3) o.bars = Math.round((o.bars || 0) + 6 * Math.pow(2, b.lv - 3)); o.gold = Math.max(o.gold || 0, Math.round(15 * m)); return o; },
   can: (S, c) => Object.keys(c).every(r => S.res[r] >= c[r]),
   pay: (S, c) => { for (const r in c) S.res[r] -= c[r]; },
   fits: (S, kind, k) => { if ((K.B[kind].hall || 0) > S.hall || !K.open(S, k) || K.LAND[k] !== 'grass' || S.b[k]) return false; const m = K.B[kind].must; return !m || K.near(k).some(n => K.LAND[n] === m); },
@@ -304,4 +304,5 @@ var K = {
   ],
   newer: (a, b) => !b || (a && (a.run > b.run || (a.run === b.run && a.time >= b.time))) ? a : b
 };
+K.LAND = K.makeLand(0);
 if (typeof module !== 'undefined') module.exports = K;

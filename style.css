@@ -61,3 +61,11 @@ body.field #panel .in{gap:7px;padding-inline:12px}body.field .crew{margin:0 -12p
 #veil{bottom:var(--lift);padding:14px 20px}.picking #mt,.picking #mb{display:none}#ml .folktabs .mini{padding-inline:6px}.picking .list.tall{max-height:min(52vh,460px)}
 @media(max-height:700px){.list.tall{max-height:34vh}.picking .list.tall{max-height:46vh}#mt{font-size:16px}}
 .picking #mh{margin-bottom:12px}
+/* the crown: seasons, visitors, great works */
+#sky{position:fixed;inset:0;width:100%;height:calc(100% - var(--lift));pointer-events:none;display:block}
+#extra{display:flex;gap:7px;align-items:start}#season{background:#cfe6c9;border-radius:14px;min-height:44px;padding:6px 14px;font-size:16px}#season i{font-style:normal;color:#1f6b3f;font-weight:800}#season.s0{background:#ffd9e8}#season.s1{background:#fff0a6}#season.s2{background:#ffcf9a}#season.s3{background:#dcefff}#season[hidden]{display:none}
+#gate{position:relative;background:#ffd968;border-radius:16px;padding:4px 12px 4px 4px;min-height:52px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;animation:wave 2.4s ease-in-out infinite}#gate[hidden]{display:none}#gate svg{width:44px;height:44px;overflow:visible}@keyframes wave{0%,70%,100%{transform:none}80%{transform:rotate(-3deg) scale(1.05)}90%{transform:rotate(3deg)}}
+.guest{display:grid;place-items:center;margin:2px 0 4px}.guest svg{width:104px;height:104px;overflow:visible}
+.tabs{grid-template-columns:repeat(5,1fr);gap:4px}.tabs button{padding:0 2px}
+.card.built{background:#ffe9a8}.pair{display:flex;gap:6px;flex:none}.list>.order{background:#f6d9b0}.order small svg{width:18px;height:18px;vertical-align:-4px}
+@media (prefers-reduced-motion:reduce){#gate{animation:none}}
