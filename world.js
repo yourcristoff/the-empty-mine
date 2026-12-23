@@ -17,10 +17,12 @@ const creature = kind => { const o = new T.Group(), b = (...a) => bit(o, ...a);
   if (kind === 'slime') { b('ball', '#58c7b5', 0, .32, 0, .46, .38, .44); b('ball', '#9ff0dc', -.14, .54, .14, .12, .08, .1); eyes(o, .38, .4, .15, .055); }
   if (kind === 'wolf') { b('ball', '#8a93ad', 0, .48, -.08, .22, .24, .42); b('ball', '#a9b2ca', 0, .72, .34, .2); b('cone', '#a9b2ca', 0, .67, .55, .1, .24, .1, 1.57); b('ball', '#1c1016', 0, .68, .67, .04); eyes(o, .78, .48, .09, .032, '#e8833a'); for (const d of [-1, 1]) { b('cone', '#8a93ad', d * .11, .94, .3, .07, .18, .05); for (const z of [.18, -.34]) b('cyl', '#747d98', d * .13, .16, z, .055, .32, .055); } b('cone', '#a9b2ca', 0, .6, -.58, .1, .4, .1, -2.1); }
   if (kind === 'troll') { b('rock', '#7d7a5e', 0, .66, 0, .5, .5, .42); b('ball', '#93906f', 0, .98, .1, .33, .29, .3); b('ball', '#4f7350', 0, 1.2, .02, .32, .14, .3); eyes(o, 1.03, .37, .13, .05); b('ball', '#b3ae88', 0, .93, .42, .09); for (const d of [-1, 1]) { b('cone', '#fff4e6', d * .12, .85, .4, .035, .13, .035); b('ball', '#7d7a5e', d * .55, .55, .08, .16, .34, .18); b('rock', '#57553f', d * .22, .14, .02, .2); } }
-  if (kind.startsWith('person:')) { const u = kind.slice(7), hat = { s: '#c9d2e2', b: '#3f8f5a', m: '#7a55c7', bs: '#2f6d4a', bm: '#e2662f', ms: '#4a63b8', bms: '#ffc53d' }[u], coat = u.length > 1 ? '#fff4e6' : '#d8c3a5', cap = u.includes('m');
+  if (kind.startsWith('person:')) { const [, u, rk] = kind.split(':'), hat = { s: '#c9d2e2', b: '#3f8f5a', m: '#7a55c7', bs: '#2f6d4a', bm: '#e2662f', ms: '#4a63b8', bms: '#ffc53d' }[u], coat = u.length > 1 ? '#fff4e6' : '#d8c3a5', cap = u.includes('m');
     b('cyl', '#4a3547', 0, .14, 0, .17, .28, .14); b('ball', coat, 0, .46, 0, .25, .28, .2); b('ball', '#f0bd92', 0, .86, 0, .19); eyes(o, .88, .16, .07, .03); b(cap ? 'cone' : 'ball', hat, 0, cap ? 1.2 : .96, -.01, .22, cap ? .5 : .15, .22);
     if (u.includes('s')) { b('box', '#e6edf8', .33, .72, .14, .06, .68, .04); b('box', '#8a5535', .33, .38, .14, .2, .06, .07); if (u !== 'bs') b('cyl', hat, -.32, .5, .14, .2, .05, .2, 1.57); }
     if (u.includes('b')) { b('cyl', '#8a5535', -.34, .56, .16, .03, .75, .03); b('box', '#fff4e6', -.27, .56, .16, .015, .72, .015); }
+    if (+rk) { const gold = '#ffc53d', cape = ['', '', '#2f5fa8', '#8a2f8f', '#fff4e6'][rk]; if (+rk === 1) b('cyl', '#b8452f', 0, .7, 0, .19, .09, .17); if (cape) { b('cone', cape, 0, .42, -.17, .31, .72, .15); b('cyl', gold, 0, .68, 0, .2, .06, .18); } // a scarf, then a cape
+      if (+rk === 2) b('cone', '#fff4e6', .16, 1.12, -.04, .06, .4, .06, -.4); if (rk > 2) { b('cyl', gold, 0, 1.03, 0, .2, .09, .2); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; b('cone', gold, Math.sin(a) * .18, 1.15, Math.cos(a) * .18, .05, +rk > 3 ? .3 : .18, .05); } } }
     if (u === 'm' || u === 'bm') { b('cyl', '#8a5535', .34, .5, .1, .03, .95, .03); b('ball', u === 'm' ? '#b58cff' : '#ff8a3c', .34, 1.02, .1, .11); }
     if (u === 'bms') b('box', '#b8452f', 0, .48, -.24, .4, .56, .04); }
   return o; };
@@ -90,7 +92,7 @@ const sync = (S, P, quiet) => { S0 = S;
     if (!f) { f = { c, o: creature(K.C[c].kind) }; f.o.scale.setScalar(.62); W.add(f.o); folk.push(f); f.o.children.forEach(q => q.userData.c = c); }
     const p = k === 'idle' ? new T.Vector3(Math.sin(i * .9 - .6) * 1.25, 0, Math.cos(i * .9 - .6) * 1.25) : at(k); if (k !== 'idle') { const v = p.clone().multiplyScalar(-1).setY(0).normalize().applyAxisAngle(Y, .75); p.addScaledVector(v, .78); } f.o.position.copy(p); f.y = 0; f.ph = i; i++; }
   // fighters wait by the yard they came from
-  drill.forEach(o => W.remove(o)); drill = []; { const L = [], yards = Object.keys(S.b).filter(k => K.B[S.b[k].k].yard); for (const u in S.army || {}) for (let j = 0; j < S.army[u]; j++) L.push(u);
+  drill.forEach(o => W.remove(o)); drill = []; { const L = [], yards = Object.keys(S.b).filter(k => K.B[S.b[k].k].yard); for (const p of K.ready(S).sort((a, b) => b.r - a.r)) L.push(p.u + ':' + p.r);
     if (yards.length) L.slice(0, 24).forEach((u, j) => { const o = creature('person:' + u), n = Math.floor(j / yards.length), p = at(yards[j % yards.length]); o.scale.setScalar(.5); o.children.forEach(q => q.castShadow = false); o.position.set(p.x - .75 + n % 4 * .5, 0, p.z + .72 + Math.floor(n / 4) * .3); o.userData.ph = j; W.add(o); drill.push(o); }); }
   // carts run from each joined workshop to the hall and back
   carts.forEach(c => W.remove(c.o)); carts = []; const col = { wood: '#8a5535', food: '#f0c25e', ore: '#8d8f98', bars: '#dfe6f2', arrows: '#df7447', gold: '#ffd15c' };
@@ -130,7 +132,7 @@ const actor = (e, map, dt, t, kind, size, ringR, ally) => { let o = map.get(e); 
 const raidDraw = (R3, dt, t) => {
   if (!troop.size && R3.A.length) { folk.forEach(f => f.o.visible = !R3.A.some(a => a.c === f.c)); drill.forEach(o => o.visible = false); if (camps[R3.camp]) camps[R3.camp].children.forEach(q => { if (q.userData.mob) q.visible = false; }); }
   for (const e of R3.L) actor(e, foes, dt, t, e.kind, e.boss ? 1.7 : .72, e.boss ? 1.25 : .66);
-  for (const a of R3.A) actor(a, troop, dt, t, a.u ? 'person:' + a.u : K.C[a.c].kind, a.u ? [0, .6, .68, .8][a.u.length] : .74, a.u ? .4 : .5, 1);
+  for (const a of R3.A) actor(a, troop, dt, t, a.u ? `person:${a.u}:${a.r || 0}` : K.C[a.c].kind, a.u ? [0, .6, .68, .8][a.u.length] : .74, a.u ? .4 : .5, 1);
   for (const x of R3.fx.splice(0)) puff(x.x, x.z, x.r, FX[x.what] || 0xffffff);
   for (const s of R3.shots.splice(0)) { const a = new T.Vector3(s.x, s.h, s.z); if (s.kind === 'bolt') { const b = new T.Vector3(s.e.x, .6, s.e.z), o = new T.Mesh(G.box, boltM); o.position.copy(a).lerp(b, .5); o.scale.set(.09, .09, a.distanceTo(b)); W.add(o); o.lookAt(b); shots.push({ o, a, e: s.e, t: 0, sp: 6, still: 1 }); continue; }
     const [c, z, sp, up] = SHOT[s.kind] || SHOT.arrow, o = new T.Mesh(s.kind === 'arrow' || s.kind === 'ice' ? G.box : G.ball, m(c)); o.scale.set(...z); W.add(o); shots.push({ o, a, e: s.e, t: 0, sp, up, boom: FX[s.kind] }); } };
