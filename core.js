@@ -92,12 +92,16 @@ var K = {
   paint: (S, k) => { const b = S.b[k], kind = k === '0,0' ? 'hall' : b.k, c = (b && b.c) || (S.kc && S.kc[kind]) || K.ROOF[kind]; return K.PAINT[c] ? c : 'red'; },
   setPaint: (S, k, c, all) => { const kind = k === '0,0' ? 'hall' : S.b[k].k; if (kind !== 'hall' && !all) { S.b[k].c = c; return; } (S.kc = S.kc || {})[kind] = c; for (const n in S.b) if (S.b[n].k === kind) delete S.b[n].c; },
   // How well a workplace runs, 0 to 1, and what holds it back. Friends and neighbors are extra, so they do not count here.
-  eff: (S, P, k) => { const m = P.make[k], b = K.B[S.b[k].k]; if (!m.joined) return [0, 'No road']; const w = m.why, busy = m.now === undefined || !m.rate ? 1 : Math.min(1, m.now / m.rate), e = w.far * w.work * w.food * busy;
+  eff: (S, P, k) => { const m = P.make[k], b = K.B[S.b[k].k]; if (!m.joined) return [0, 'No road']; const w = m.why, busy = !Number.isFinite(m.now) || !m.rate ? 1 : Math.min(1, m.now / m.rate), e = w.far * w.work * w.food * busy;
     const full = m.res !== 'gold' && S.res[m.res] >= K.cap(S) - 1, low = busy > .9 ? '' : full ? 'Storage is full' : b.use ? 'Needs ' + (Object.keys(b.use).filter(r => S.res[r] < 2).map(r => K.RES[r].toLowerCase()).join(' and ') || 'materials') : ''; const L = [[busy, low], [w.food, 'Hungry'], [w.work, 'Few people'], [w.far, 'Long road']].sort((x, y) => x[0] - y[0]); return [e, L[0][0] < .97 ? L[0][1] : '']; },
   overall: (S, P) => { const L = Object.keys(P.make); return L.length ? L.reduce((t, k) => t + K.eff(S, P, k)[0], 0) / L.length : 1; },
   idle: S => Object.keys(S.cit).filter(c => !S.cit[c]),
+  // Looks for things that should never happen in a save. Empty means all good.
+  check: S => { const L = [], cap = K.cap(S); for (const r in K.RES) { const v = S.res[r]; if (!Number.isFinite(v)) L.push(r + ' is not a number'); else if (v < -.01) L.push(r + ' is below zero'); else if (r !== 'gold' && v > cap * 1.05 + 50) L.push(r + ' is over the storage limit'); }
+    for (const k in S.b) { const b = S.b[k]; if (!K.B[b.k]) L.push('unknown building at ' + k); else { if (!K.open(S, k) || K.LAND[k] !== 'grass') L.push(b.k + ' on bad land at ' + k); if (!(b.lv >= 1 && b.lv <= K.MAXLV)) L.push(b.k + ' has level ' + b.lv); } }
+    const at = {}; for (const c in S.cit) { const k = S.cit[c]; if (!k) continue; if (!S.b[k]) L.push(c + ' works at an empty tile'); if (at[k]) L.push(c + ' and ' + at[k] + ' share a job'); at[k] = c; } return L; },
   // Who makes and who uses one good, each second. Made: [tile, amount]. Used: [who, amount].
-  flow: (S, P, r) => { const made = [], used = {}, full = r !== 'gold' && S.res[r] >= K.cap(S) - 1; for (const k in P.make) { const m = P.make[k], b = K.B[S.b[k].k], n = m.now === undefined ? m.rate : m.now; if (m.res === r) made.push([k, full ? m.rate : n]); if (b.use && b.use[r] && n > 0) used[S.b[k].k] = (used[S.b[k].k] || 0) + n * b.use[r]; }
+  flow: (S, P, r) => { const made = [], used = {}, full = r !== 'gold' && S.res[r] >= K.cap(S) - 1; for (const k in P.make) { const m = P.make[k], b = K.B[S.b[k].k], n = Number.isFinite(m.now) ? m.now : m.rate; if (m.res === r) made.push([k, full ? m.rate : n]); if (b.use && b.use[r] && n > 0) used[S.b[k].k] = (used[S.b[k].k] || 0) + n * b.use[r]; }
     if (r === 'food') used.people = P.eats; made.sort((x, y) => y[1] - x[1]); return { made, used: Object.entries(used), full, sum: made.reduce((t, x) => t + x[1], 0) }; },
   // What every building does right now
   plan: S => { const { d, from } = K.roads(S), P = { d, from, people: 4, jobs: 0, make: {} };
@@ -110,7 +114,8 @@ var K = {
       P.make[k] = { res: b.makes, helps, joined, why, rate: b.rate * why.lv * why.near * why.far * why.gift * why.work * why.food }; }
     return P; },
   cap: S => K.HALL[S.hall].store,
-  step: (S, dt, P) => { const cap = K.cap(S), got = {}, add = (r, n) => { const room = r === 'gold' ? 1e15 : Math.max(0, cap - S.res[r]), a = Math.min(n, room); S.res[r] += a; got[r] = (got[r] || 0) + a; };
+  step: (S, dt, P) => { if (!(dt > 0)) return {}; // phones sometimes draw two frames at the same moment
+    const cap = K.cap(S), got = {}, add = (r, n) => { const room = r === 'gold' ? 1e15 : Math.max(0, cap - S.res[r]), a = Math.min(n, room); S.res[r] += a; got[r] = (got[r] || 0) + a; };
     S.time += dt; S.res.food = Math.max(0, S.res.food - P.eats * dt); got.food = -P.eats * dt;
     for (const pass of [0, 1, 2]) for (const k in P.make) { const m = P.make[k], b = K.B[S.b[k].k], stage = b.k === 'x' ? 0 : !b.use ? 0 : b.use.ore ? 1 : 2; if (stage !== pass) continue;
       let n = m.rate * dt; if (m.res !== 'gold') n = Math.min(n, Math.max(0, cap - S.res[m.res]));
@@ -136,7 +141,7 @@ var K = {
     if ((R.cd -= dt) <= 0) R.cd = fire({ x: 0, z: 0, range: 5 }, 5 * Math.pow(2, S.hall - 1), 1) ? 1 : .15; // the hall defends itself a little
     if (!left || R.hits >= R.hall) R.over = R.hits >= R.hall ? 'lost' : 'won'; },
   strike: (S, R, e) => { if (e && e.hp > 0) e.hp -= 6 * Math.pow(1.6, S.hall - 1) + e.max * .06; }, // you may tap raiders, but you never have to
-  raidEnd: (S, R) => { S.raidIn = K.RAID_EVERY; if (R.over === 'lost') { const g = Math.floor(S.res.gold * .15), f = Math.floor(S.res.food * .15); S.res.gold -= g; S.res.food -= f; return { gold: g, food: f }; }
+  raidEnd: (S, R) => { S.raidIn = K.RAID_EVERY; (S.log = (S.log || []).slice(-11)).push([R.n, R.over === 'lost' ? 'lost' : 'won', Math.round(S.time)]); if (R.over === 'lost') { const g = Math.floor(S.res.gold * .15), f = Math.floor(S.res.food * .15); S.res.gold -= g; S.res.food -= f; return { gold: g, food: f }; }
     const gold = Math.round(35 * Math.pow(1.3, R.n - 1)); S.res.gold += gold; S.won++; S.raid++; const j = K.JOIN[R.n]; if (j && !(j in S.cit)) S.cit[j] = ''; return { gold, join: j }; },
 
   // One goal at a time. This is also how the game teaches itself.

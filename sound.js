@@ -34,7 +34,8 @@ const S = {
   shot: () => { const t = ac.currentTime; if (t - shotAt < .09) return; shotAt = t; hiss(fx, t, .1, .13, 3200, 1.5, 'bandpass', 900); }, hit: () => { const t = ac.currentTime; osc(fx, 240, t, 'square', .002, .07, .08, 90); },
   lost: () => { const t = ac.currentTime; [330, 294, 247, 196].forEach((h, i) => osc(fx, h, t + i * .2, 'triangle', .01, .16, .4)); }, cart: () => { const t = ac.currentTime; for (const d of [0, .11]) hiss(fx, t + d, .045, .05, 420, 3); }
 };
-const api = { night: n => { night = n; bird = 0; beat = 0; }, isMuted: () => mute, noMusic: () => noMusic,
+const api = { state: () => `${ac ? ac.state : 'not started'}, music ${noMusic ? 'off' : 'on'}, sounds ${mute ? 'off' : 'on'}, silent-mode helper ${navigator.audioSession ? navigator.audioSession.type : 'missing'}`,
+  night: n => { night = n; bird = 0; beat = 0; }, isMuted: () => mute, noMusic: () => noMusic,
   toggleFx: () => { mute = !mute; set('mute', mute); session(); if (fx) fx.gain.value = mute ? 0 : 1; wake(); }, toggleMusic: () => { noMusic = !noMusic; set('nomusic', noMusic); session(); if (music) music.gain.value = noMusic ? 0 : .5; wake(); } };
 for (const k in S) api[k] = () => { if (mute || !ac || ac.state === 'suspended') return; try { S[k](); } catch {} };
 return api; })();
