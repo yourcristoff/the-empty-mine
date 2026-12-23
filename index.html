@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pumpkin Hollow</title>
-<meta name="claude:search" content="A cozy 3D kingdom building idle game for phones. Place homes, farms, mines and workshops on hex tiles, draw roads so carts can carry goods, make arrows for your towers, survive night raids and give friendly monsters a job. Train an army, beat enemy camps to win new land, and try inventions that can blow up. A small city builder mixed with a factory and tower defense game.">
+<meta name="claude:search" content="A cozy 3D kingdom building idle game for phones. Place homes, farms, mines and workshops on hex tiles, draw roads so carts can carry goods, make arrows for your towers, survive night raids and give friendly monsters a job. Train an army, beat enemy camps to win new land, try inventions that can blow up, and dig for treasure deep in the mine. A small city builder mixed with a factory and tower defense game.">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Pumpkin Hollow">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -15,12 +15,15 @@
 <symbol id="i-ore" viewBox="0 0 32 32"><g stroke="#33343f" stroke-width="1.300" stroke-linejoin="round"><path d="M3 26l2-11 8-8 10 2 6 9v8z" fill="#7f828f"/><path d="M5 15l8-8 10 2-7 8z" fill="#c3c6d1"/><path d="M16 17l7-8 6 9v8H18z" fill="#646774"/></g><g stroke="#1d6b60" stroke-width="1"><path d="M10 24l3-6 3 6-3 4z" fill="#7ff0d8"/><path d="M21 21l2.500-5 2.500 5-2.500 3.500z" fill="#b8fff0"/></g></symbol>
 <symbol id="i-bars" viewBox="0 0 32 32"><g stroke="#38445e" stroke-width="1.300" stroke-linejoin="round"><path d="M2 27l2.500-7h9L16 27z" fill="#9fb0cf"/><path d="M16 27l2.500-7h9L30 27z" fill="#9fb0cf"/><path d="M8.500 18L11 10.500h10l2.500 7.500z" fill="#c3d0e8"/><path d="M11 10.500l2-3.500h6l2 3.500z" fill="#f6f9ff"/></g><path d="M12.500 13h4M6 22.500h3M20 22.500h3" stroke="#fff" stroke-width="1.600" stroke-linecap="round"/></symbol>
 <symbol id="i-arrows" viewBox="0 0 32 32"><g stroke-linecap="round"><path d="M7 25L22 10M4 17L14 7M15 28L25 18" stroke="#4a2a16" stroke-width="4"/><path d="M7 25L22 10M4 17L14 7M15 28L25 18" stroke="#c98a52" stroke-width="2"/></g><g stroke="#33405a" stroke-width="1.200" stroke-linejoin="round" fill="#eaf1ff"><path d="M28 4l-2.500 9-6.500-6.500z"/><path d="M18 3l-2 6-4-4z"/><path d="M29 14l-2 6-4-4z"/></g><path d="M3 26l5-1 1 5M1.500 18l3.500-.500.500 3.500M12 29l3.500-.500.500 3" stroke="#e0523a" stroke-width="2.600" fill="none"/></symbol>
+<symbol id="i-gem" viewBox="0 0 32 32"><g stroke="#7a2458" stroke-width="1.300" stroke-linejoin="round"><path d="M9 5h14l6 8-13 15L3 13z" fill="#ff8ad0"/><path d="M9 5l3 8H3zM23 5l-3 8h9z" fill="#ffc2e6"/><path d="M12 13h8l-4 15z" fill="#e45fb0"/></g></symbol>
+<symbol id="i-heart" viewBox="0 0 32 32"><path d="M16 28Q3 18 4 10.500 5 5 10 5q4 0 6 4 2-4 6-4 5 0 6 5.500Q29 18 16 28z" fill="#e0402f" stroke="#6a1510" stroke-width="1.300"/></symbol>
 </defs></svg>
 <header><div id="res"></div><div id="right"><button id="raid"></button><button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div id="left"><button id="quest"></button><button id="report"></button></div></header>
 <div id="pops" aria-hidden="true"></div><p id="toast" role="status"></p>
 <div id="panel"></div>
 <div id="veil" hidden><div role="dialog" aria-modal="true" aria-labelledby="mh"><h2 id="mh"></h2><p id="mt"></p><div id="ml"></div><div id="mb"></div></div></div>
+<div id="fade" aria-hidden="true"></div>
 <p id="load">Waking up the kingdom</p>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="models.js"></script><script src="core.js"></script><script src="world.js"></script><script src="sound.js"></script><script src="game.js"></script>
+<script src="models.js"></script><script src="core.js"></script><script src="world.js"></script><script src="sound.js"></script><script src="dig.js"></script><script src="cave.js"></script><script src="game.js"></script>
 </body></html>

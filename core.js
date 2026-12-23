@@ -114,7 +114,7 @@ var K = {
   open: (S, k) => { if (!K.LAND[k]) return false; const g = K.region(k); return g < 0 ? K.dist(...K.at(k)) <= K.HALL[S.hall].r : K.won(S, g); },
   seen: (S, k) => !!K.LAND[k] && (K.open(S, k) || (S.hall >= 4 && K.region(k) >= 0)),
   // everything that makes one thing better: inventions and treasures
-  mul: (S, key) => { let m = 1; for (const i in S.inv || {}) if (K.INV[i] && K.INV[i].key === key) m *= Math.pow(K.INV[i].by, S.inv[i].l); for (const c of S.land || []) if (K.CAMPS[c].find[1] === key) m *= K.CAMPS[c].find[2]; return m; },
+  mul: (S, key) => { let m = 1; for (const i in S.inv || {}) if (K.INV[i] && K.INV[i].key === key) m *= Math.pow(K.INV[i].by, S.inv[i].l); for (const c of S.land || []) if (K.CAMPS[c].find[1] === key) m *= K.CAMPS[c].find[2]; for (const r of S.rel || []) if (K.RELICS[r] && K.RELICS[r].key === key) m *= K.RELICS[r].by; return m; },
   count: (S, kind) => { let n = 0; for (const k in S.b) if (S.b[k].k === kind) n++; return n; },
   cost: (S, kind) => { const b = K.B[kind], m = Math.pow(b.grow, K.count(S, kind)), o = {}; for (const r in b.cost) o[r] = Math.round(b.cost[r] * m); return o; },
   upCost: (S, k) => { const b = S.b[k], c = K.B[b.k].cost, o = {}, m = 2.1 * Math.pow(2.05, b.lv - 1); for (const r in c) o[r] = Math.round(c[r] * m); if (b.lv >= 3) o.bars = Math.round((o.bars || 0) + 6 * Math.pow(2, b.lv - 3)); o.gold = Math.max(o.gold || 0, Math.round(15 * m)); return o; },
@@ -246,6 +246,14 @@ var K = {
     const gold = Math.round(35 * Math.pow(1.3, Math.min(R.n, 15) - 1) * Math.pow(1.17, Math.max(0, R.n - 15))); S.res.gold += gold; S.won++; S.raid++; const j = K.JOIN[R.n]; if (j && !(j in S.cit)) S.cit[j] = ''; return { gold, join: j }; },
 
   // One goal at a time. This is also how the game teaches itself.
+  // treasures from the bosses deep in the mine: at = floor
+  RELICS: {
+    lamp: { name: 'The Old Lamp', at: 5, key: 'ore', by: 1.25, what: '25% more ore and stronger digging' },
+    crown: { name: 'The Mossy Crown', at: 10, key: 'food', by: 1.4, what: '40% more food' },
+    heart: { name: 'The Ember Heart', at: 15, key: 'bars', by: 1.4, what: '40% more bars' },
+    bell: { name: 'The Night Bell', at: 20, key: 'ahp', by: 1.35, what: 'fighters last 35% longer' },
+    compass: { name: 'The Lost Compass', at: 25, key: 'all', by: 1.25, what: 'every workplace makes 25% more' }
+  },
   QUESTS: [
     { t: 'Tap a mountain to dig 15 ore', done: S => S.taps >= 15 || S.res.ore >= 15, n: S => [Math.min(15, S.taps), 15], gold: 15 },
     { t: 'Build a lumber mill by a forest', done: S => K.count(S, 'lumber') > 0, gold: 20 },
@@ -278,7 +286,11 @@ var K = {
     { t: 'Train a champion in all 3 yards', done: S => !!(S.army && S.army.bms), gold: 9000 },
     { t: 'Beat 3 enemy camps', done: S => (S.land || []).length >= 3, n: S => [(S.land || []).length, 3], gold: 20000 },
     { t: 'Win 30 raids', done: S => S.won >= 30, n: S => [S.won, 30], gold: 40000 },
-    { t: 'Beat all 6 camps', done: S => (S.land || []).length >= 6, n: S => [(S.land || []).length, 6], gold: 100000 }
+    { t: 'Beat all 6 camps', done: S => (S.land || []).length >= 6, n: S => [(S.land || []).length, 6], gold: 100000 },
+    { t: 'Go inside your mine and reach floor 3', done: S => !!S.dig && S.dig.best >= 3, n: S => [S.dig ? S.dig.best : 0, 3], gold: 500 },
+    { t: 'Beat the boss on floor 5 of the mine', done: S => (S.rel || []).length > 0, gold: 3000 },
+    { t: 'Find 3 treasures in the mine', done: S => (S.rel || []).length >= 3, n: S => [(S.rel || []).length, 3], gold: 30000 },
+    { t: 'Find all 5 treasures in the mine', done: S => (S.rel || []).length >= 5, n: S => [(S.rel || []).length, 5], gold: 120000 }
   ],
   newer: (a, b) => !b || (a && (a.run > b.run || (a.run === b.run && a.time >= b.time))) ? a : b
 };

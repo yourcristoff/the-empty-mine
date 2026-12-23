@@ -150,5 +150,5 @@ const draw = (dt, t) => {
   if (pops.length) { for (let i = pops.length; i--;) { const p = pops[i]; p[1] = Math.min(1, p[1] + dt * 2.6); const x = p[1] - 1; p[0].scale.setScalar(Math.max(.01, (1 + 2.7 * x * x * x + 1.7 * x * x) * p[2])); if (p[1] === 1) pops.splice(i, 1); } stale(); }
   marks.children.forEach(q => q.material.opacity = .42 + Math.sin(t * 4) * .14);
   C.position.set(cam.x + Math.sin(cam.az) * Math.cos(cam.el) * cam.d, Math.sin(cam.el) * cam.d, cam.z + Math.cos(cam.az) * Math.cos(cam.el) * cam.d); C.lookAt(cam.x, 0, cam.z); R.render(S3, C); };
-return { init, sync, show, reach, look, puff, info: () => R.info.render, draw, tileAt, groundAt, foeAt, tileScreen, pan, turn, zoom, shake, raidDraw, raidClear, cam, night: n => { wantNight = n; }, fit: S => { aimAt = null; const r = K.HALL[S.hall].r + ((S.land || []).length ? 2 : 0); cam.d = cv.clientWidth < cv.clientHeight ? 25 + r * 3 : 18 + r * 2; } };
+return { kit: () => ({ T, R, m, bit, eyes, G, cv }), creature, init, sync, show, reach, look, puff, info: () => R.info.render, draw, tileAt, groundAt, foeAt, tileScreen, pan, turn, zoom, shake, raidDraw, raidClear, cam, night: n => { wantNight = n; }, fit: S => { aimAt = null; const r = K.HALL[S.hall].r + ((S.land || []).length ? 2 : 0); cam.d = cv.clientWidth < cv.clientHeight ? 25 + r * 3 : 18 + r * 2; } };
 })();
