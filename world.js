@@ -83,12 +83,18 @@ const tileScreen = (k, y = .8) => { const p = at(k); return screen(p.x, y, p.z);
 const pan = (dx, dy) => { const s = cam.d * .00135, c = Math.cos(cam.az), n = Math.sin(cam.az), l = 11, y = dy * 1.25; cam.x = Math.max(-l, Math.min(l, cam.x - (dx * c + y * n) * s)); cam.z = Math.max(-l, Math.min(l, cam.z - (-dx * n + y * c) * s)); };
 const turn = a => { cam.az += a; }, zoom = f => { cam.d = Math.max(13, Math.min(64, cam.d * f)); }, shake = k => { const o = tiles[k] || (built[k] && built[k].o); if (o && !pops.some(p => p[0] === o)) pops.push([o, .72, built[k] ? built[k].s : 1]); };
 
+// The red circle under each raider is its health: it empties like a battery. A faint copy shows through trees and walls.
+const ARC = 60, ringM = {}, ringMat = (c, o, x) => new T.MeshBasicMaterial({ color: new T.Color(c).convertSRGBToLinear(), transparent: true, opacity: o, depthWrite: false, side: T.DoubleSide, ...x });
+const lifeRing = r => { if (!ringM.on) Object.assign(ringM, { glow: ringMat(0xff2a1f, .24), off: ringMat(0x3a0d14, .75), on: ringMat(0xff2a1f, 1), thru: ringMat(0xff2a1f, .4, { depthFunc: T.GreaterDepth }) });
+  const g = new T.Group(), arc = new T.RingGeometry(r * .76, r * 1.02, ARC, 1, Math.PI / 2, Math.PI * 2), base = new T.RingGeometry(r * .7, r * 1.08, ARC), disc = new T.CircleGeometry(r * .78, 32);
+  [[disc, ringM.glow, .085], [base, ringM.off, .09], [arc, ringM.on, .1], [arc, ringM.thru, .1]].forEach(([q, mt, y], i) => { const o = new T.Mesh(q, mt); o.rotation.x = -Math.PI / 2; o.position.y = y; o.renderOrder = 2 + i; g.add(o); }); g.userData.arc = arc; W.add(g); return g; };
+const dropFoe = o => { W.remove(o); const g = o.userData.ring; W.remove(g); g.children.forEach(q => q.geometry.dispose()); };
 const raidDraw = (R3, dt, t) => {
-  for (const e of R3.L) { let o = foes.get(e); if (!o && e.hp > 0 && e.wait <= 0) { o = creature(e.kind); const s = e.boss ? 1.7 : .72; o.scale.setScalar(s); const bar = new T.Group(); const bg = new T.Mesh(G.box, new T.MeshBasicMaterial({ color: 0x2a1638 })), fg = new T.Mesh(G.box, new T.MeshBasicMaterial({ color: 0xe8833a })); bg.scale.set(.9, .1, .02); fg.scale.set(.86, .07, .03); bar.add(bg, fg); bar.position.y = e.boss ? 1.6 : 1.35; o.add(bar); o.userData = { bar, fg }; o.children.forEach(q => q.castShadow = false); W.add(o); foes.set(e, o); }
-    if (!o) continue; if (e.hp <= 0) { o.userData.out = (o.userData.out || 0) + dt * 3; const f = Math.max(0, 1 - o.userData.out); o.scale.setScalar(Math.max(.001, f * (e.boss ? 1.7 : .72))); o.position.y += dt * 2; o.rotation.y += dt * 9; if (!f) { W.remove(o); foes.delete(e); } continue; }
-    o.position.set(e.x, Math.abs(Math.sin(t * 7 + e.max + e.wait * 3)) * .16, e.z); o.rotation.y = Math.atan2(-e.x, -e.z); const f = Math.max(0, e.hp / e.max); o.userData.fg.scale.x = Math.max(.001, .86 * f); o.userData.bar.visible = f < 1; o.userData.bar.rotation.y = cam.az - o.rotation.y; }
+  for (const e of R3.L) { let o = foes.get(e); if (!o && e.hp > 0 && e.wait <= 0) { o = creature(e.kind); const s = e.boss ? 1.7 : .72; o.scale.setScalar(s); o.userData = { ring: lifeRing(e.boss ? 1.25 : .66) }; o.children.forEach(q => q.castShadow = false); W.add(o); foes.set(e, o); }
+    if (!o) continue; if (e.hp <= 0) { o.userData.out = (o.userData.out || 0) + dt * 3; const f = Math.max(0, 1 - o.userData.out); o.scale.setScalar(Math.max(.001, f * (e.boss ? 1.7 : .72))); o.position.y += dt * 2; o.rotation.y += dt * 9; o.userData.ring.visible = false; if (!f) { dropFoe(o); foes.delete(e); } continue; }
+    o.position.set(e.x, Math.abs(Math.sin(t * 7 + e.max + e.wait * 3)) * .16, e.z); o.rotation.y = Math.atan2(-e.x, -e.z); const f = Math.max(0, e.hp / e.max); const g = o.userData.ring; g.position.set(e.x, 0, e.z); g.rotation.y = cam.az; g.userData.arc.setDrawRange(0, Math.ceil(ARC * f) * 6); }
   for (const s of R3.shots.splice(0)) { const o = new T.Mesh(G.box, m(s.arrow ? '#fff0b0' : '#8d8f98')); s.arrow ? o.scale.set(.05, .05, .5) : o.scale.setScalar(.14); W.add(o); shots.push({ o, a: new T.Vector3(s.x, s.h, s.z), e: s.e, t: 0 }); } };
-const raidClear = () => { for (const o of foes.values()) W.remove(o); foes.clear(); };
+const raidClear = () => { for (const o of foes.values()) dropFoe(o); foes.clear(); };
 
 const back = new T.Vector3();
 const draw = (dt, t) => {
