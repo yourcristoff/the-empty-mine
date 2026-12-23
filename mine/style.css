@@ -56,3 +56,4 @@ button:focus-visible{outline:3px solid #2f6d6a;outline-offset:2px}
 #veil h2{margin:0;font-size:32px;line-height:1.05;font-weight:800}#veil p{white-space:pre-line;font-size:18px}
 #mb{min-height:50px;width:100%;border:0;border-radius:14px;background:#b8452f;color:#fff;font-weight:800;font-size:19px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}.pop{animation-duration:.8s!important}}
+body.lift{background:#3a2140}body.lift #app{height:calc(100% - 64px)}

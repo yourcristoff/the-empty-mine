@@ -1,9 +1,11 @@
 // Pumpkin Hollow, the kingdom version. Rules and numbers only: no drawing, so it also runs in Node.
 var K = {
   RES: { gold: 'Gold', food: 'Food', wood: 'Wood', ore: 'Ore', bars: 'Bars', arrows: 'Arrows' },
+  ABOUT: { gold: 'Pays for almost everything. Homes pay tax, markets earn more, and raids you win bring a big reward.', food: 'Your people eat it all the time. Make it with farms. If it runs out, everyone works at half speed.', wood: 'For building. Make it with a lumber mill next to a forest, or tap a forest.',
+    ore: 'Rock with metal in it. Dig it with a mine next to a mountain, or tap a mountain. The smithy needs it.', bars: 'Strong metal. A smithy turns 2 ore into 1 bar. You need bars for arrows and big upgrades.', arrows: 'Your towers shoot these at night. A fletcher makes them from bars and wood.' },
   // rate: made each second at level 1. use: needed for each 1 made. near: what helps when it is next door.
   B: {
-    road:   { name: 'Road', cost: { gold: 2 }, grow: 1, text: 'Joins your buildings to the hall. Drag to draw it.' },
+    road:   { name: 'Road', cost: { gold: 2 }, grow: 1, text: 'Tap one tile, then another, to join them. You can also drag.' },
     home:   { name: 'Home', cost: { wood: 18, gold: 8 }, grow: 1.17, people: 4, makes: 'gold', rate: .14, text: 'Room for 4 people. They work and pay tax.' },
     farm:   { name: 'Farm', cost: { wood: 18, gold: 8 }, grow: 1.22, makes: 'food', rate: 1, jobs: 2, near: ['farm', .25], text: 'Feeds your people. Better next to other farms.' },
     lumber: { name: 'Lumber mill', cost: { gold: 22 }, grow: 1.28, makes: 'wood', rate: .9, jobs: 2, near: ['forest', .3], text: 'Makes wood. Better next to forests.' },
@@ -78,6 +80,12 @@ var K = {
     while (q.length) { const k = q.shift(); if (k !== '0,0' && (!S.b[k] || S.b[k].k !== 'road')) continue;
       for (const n of K.near(k)) if (S.b[n] && !(n in d)) { d[n] = d[k] + 1; from[n] = k; q.push(n); } }
     return { d, from }; },
+  // The cheapest road between two tiles. Old roads are free to reuse. Gives the new tiles to pave, or null.
+  route: (S, a, b) => { const end = k => k === '0,0' || S.b[k] || K.fits(S, 'road', k), price = k => k === '0,0' || S.b[k] ? 0 : 1; if (!end(a) || !end(b)) return null;
+    const cost = { [a]: price(a) }, from = { [a]: null }, q = [a]; while (q.length) { q.sort((x, y) => cost[x] - cost[y]); const k = q.shift(); if (k === b) break; if (k !== a && (k === '0,0' || (S.b[k] && S.b[k].k !== 'road'))) continue;
+      for (const n of K.near(k)) { if (!end(n)) continue; const c = cost[k] + price(n) + .001; if (!(n in cost) || c < cost[n] - 1e-9) { cost[n] = c; from[n] = k; if (!q.includes(n)) q.push(n); } } }
+    if (!(b in from)) return null; const L = []; for (let k = b; k; k = from[k]) if (price(k)) L.push(k); return L; },
+  pave: (S, L) => { const g = L.length * K.B.road.cost.gold; if (S.res.gold < g) return false; S.res.gold -= g; for (const k of L) S.b[k] = { k: 'road', lv: 1 }; return true; },
   // What every building does right now
   plan: S => { const { d, from } = K.roads(S), P = { d, from, people: 4, jobs: 0, make: {} };
     for (const k in S.b) { const b = K.B[S.b[k].k]; if (!(k in d)) continue; if (b.people) P.people += b.people + (S.b[k].lv - 1) * 2; if (b.jobs) P.jobs += b.jobs; }
