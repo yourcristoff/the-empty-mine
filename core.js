@@ -125,6 +125,8 @@ var K = {
   upgrade: (S, k) => { const b = S.b[k]; if (!b || b.k === 'road' || b.lv >= K.MAXLV) return false; const c = K.upCost(S, k); if (!K.can(S, c)) return false; K.pay(S, c); b.lv++; return true; },
   remove: (S, k) => { const b = S.b[k]; if (!b) return; const kind = b.k; delete S.b[k]; const c = K.cost(S, kind); for (const r in c) S.res[r] += Math.floor(c[r] * .5); for (const c in S.cit) if (S.cit[c] === k) S.cit[c] = ''; },
   upHall: S => { const n = K.HALL[S.hall + 1]; if (!n || !K.can(S, n.cost)) return false; K.pay(S, n.cost); S.hall++; return true; },
+  // the building keeps its level and color, and the friend who works there comes along
+  move: (S, from, to) => { const b = S.b[from]; if (!b || b.k === 'road' || !K.fits(S, b.k, to)) return false; delete S.b[from]; S.b[to] = b; for (const c in S.cit) if (S.cit[c] === from) S.cit[c] = to; return true; },
   assign: (S, c, k) => { for (const o in S.cit) if (k && S.cit[o] === k) S.cit[o] = ''; S.cit[c] = k; },
   who: (S, k) => Object.keys(S.cit).find(c => S.cit[c] === k),
   best: (c, kind) => K.C[c].best.includes(kind) || (!!K.B[kind].dmg && K.C[c].best.includes('tower')),
