@@ -299,7 +299,8 @@ var K = {
     { t: 'Go inside your mine and reach floor 3', done: S => !!S.dig && S.dig.best >= 3, n: S => [S.dig ? S.dig.best : 0, 3], gold: 500 },
     { t: 'Beat the boss on floor 5 of the mine', done: S => (S.rel || []).length > 0, gold: 3000 },
     { t: 'Find 3 treasures in the mine', done: S => (S.rel || []).length >= 3, n: S => [(S.rel || []).length, 3], gold: 30000 },
-    { t: 'Find all 5 treasures in the mine', done: S => (S.rel || []).length >= 5, n: S => [(S.rel || []).length, 5], gold: 120000 }
+    { t: 'Find all 5 treasures in the mine', done: S => (S.rel || []).length >= 5, n: S => [(S.rel || []).length, 5], gold: 120000 },
+    { t: 'Win on the training field', done: S => (S.fw || 0) > 0, gold: 800 }
   ],
   newer: (a, b) => !b || (a && (a.run > b.run || (a.run === b.run && a.time >= b.time))) ? a : b
 };
