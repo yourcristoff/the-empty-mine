@@ -32,6 +32,7 @@ const S = {
   good: () => { const t = ac.currentTime; [523, 659, 784, 1047].forEach((h, i) => osc(fx, h, t + i * .09, 'triangle', .004, .14, .4)); },
   horn: () => { const t = ac.currentTime; for (const [h, d] of [[147, 0], [196, .45]]) for (const m of [1, 1.5]) osc(fx, h * m, t + d, 'sawtooth', .06, .05, .75); for (const d of [0, .22, .44, .66, .88]) osc(fx, 110, t + d, 'sine', .004, .5, .25, 45); },
   shot: () => { const t = ac.currentTime; if (t - shotAt < .09) return; shotAt = t; hiss(fx, t, .1, .13, 3200, 1.5, 'bandpass', 900); }, hit: () => { const t = ac.currentTime; osc(fx, 240, t, 'square', .002, .07, .08, 90); },
+  boom: () => { const t = ac.currentTime; if (t - shotAt < .12) return; shotAt = t; hiss(fx, t, .5, .5, 900, .6, 'lowpass', 70); osc(fx, 120, t, 'sine', .004, .45, .4, 32); },
   lost: () => { const t = ac.currentTime; [330, 294, 247, 196].forEach((h, i) => osc(fx, h, t + i * .2, 'triangle', .01, .16, .4)); }, cart: () => { const t = ac.currentTime; for (const d of [0, .11]) hiss(fx, t + d, .045, .05, 420, 3); }
 };
 const api = { state: () => `${ac ? ac.state : 'not started'}, music ${noMusic ? 'off' : 'on'}, sounds ${mute ? 'off' : 'on'}, silent-mode helper ${navigator.audioSession ? navigator.audioSession.type : 'missing'}`,

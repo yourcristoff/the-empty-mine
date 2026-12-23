@@ -2,7 +2,7 @@
 import json,sys,os,glob,base64,struct,array
 src=sys.argv[1]
 WANT='''hex_grass hex_water building_castle_red building_home_A_red building_home_B_red building_blacksmith_red building_market_red building_tavern_red building_lumbermill_red building_windmill_red building_mine_red building_tower_A_red building_tower_catapult_red building_barracks_red building_archeryrange_red building_grain
-mountain_A_grass_trees mountain_B_grass_trees mountain_C_grass trees_A_large trees_A_medium trees_B_medium cloud_big cloud_small tent flag_red'''.split()
+mountain_A_grass_trees mountain_B_grass_trees mountain_C_grass trees_A_large trees_A_medium trees_B_medium cloud_big cloud_small tent flag_red building_church_red building_tower_base_red building_tower_B_red crate_A_big crate_B_big barrel resource_lumber building_destroyed'''.split()
 paths={os.path.basename(p)[:-5]:p for p in glob.glob(src+'/**/*.gltf',recursive=True)}
 out={}
 for n in WANT:
