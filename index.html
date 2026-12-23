@@ -1,63 +1,25 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The empty mine</title>
-<meta name="claude:search" content="A cozy tap idle game in a painted storybook style. Tap the mine to dig ore, buy upgrades, hire a mole and a golem who dig for you, watch a village grow, evolve your power and beat a troll. A short clicker or incremental game for phones.">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.json">
-<meta name="apple-mobile-web-app-title" content="Empty mine">
+<title>Pumpkin Hollow</title>
+<meta name="claude:search" content="A cozy 3D kingdom building idle game for phones. Place homes, farms, mines and workshops on hex tiles, draw roads so carts can carry goods, make arrows for your towers, survive night raids and give friendly monsters a job. A small city builder mixed with a factory and tower defense game.">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Pumpkin Hollow">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<div id="app">
-<div id="scene">
-<svg id="art" viewBox="0 0 390 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A hero with a pick at the mouth of an old mine">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3f7f8c"/><stop offset=".55" stop-color="#f3b48a"/><stop offset="1" stop-color="#f7d9a8"/></linearGradient>
-<linearGradient id="rock" x2="1" y2="1"><stop stop-color="#a8657a"/><stop offset="1" stop-color="#55304f"/></linearGradient>
-<radialGradient id="glow"><stop stop-color="#fff0b0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc861" stop-opacity=".45"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient>
-<radialGradient id="mint"><stop stop-color="#e6fff8"/><stop offset=".3" stop-color="#7fe8d0" stop-opacity=".6"/><stop offset="1" stop-color="#7fe8d0" stop-opacity="0"/></radialGradient>
-<g id="house"><path d="M0 40V14h40v26z" fill="#f2d2a4"/><path d="M26 14h14v26H26z" fill="#c99a72"/><path d="M-6 16L18-10 46 16z" fill="#b8452f"/><path d="M18-10L46 16H26z" fill="#7f2b2b"/><path d="M8 22h9v9H8z" fill="#fff0b0"/><path d="M28 24h8v16h-8z" fill="#5a3325"/><path d="M30-8h6V6h-6z" fill="#7a5a4a"/></g>
-</defs>
-<rect y="-300" width="390" height="301" fill="#3f7f8c"/><rect width="390" height="400" fill="url(#sky)"/>
-<circle cx="92" cy="110" r="32" fill="#fff1cf"/>
-<g class="cloud" fill="#fff" opacity=".45"><path d="M0 40q30-14 58 0t70-4q-20 18-62 16T0 56z"/><path d="M170 20q30-12 60 2t70-4q-30 20-70 16t-60-14z"/></g>
-<path d="M0 205L50 130 84 172 130 104 190 190 250 150 390 220V400H0z" fill="#8fa6a8"/><path d="M130 104l25 32-16-4-10 12-14-16zM50 130l17 22-14-3-13 6z" fill="#fff4e6"/>
-<path d="M0 222q70-34 140-8t130-6V400H0z" fill="#6f8f63"/>
-<g id="mill" class="grow"><path d="M112 212l5-46h16l5 46z" fill="#f2d2a4"/><path d="M127 166h6l5 46h-9z" fill="#c99a72"/><path d="M114 168q11-18 22 0z" fill="#b8452f"/><g class="sails" fill="#fff4e6" stroke="#8a5535" stroke-width="1.5"><path d="M124 166l-4-30h8zM126 168l30-4v8zM124 170l4 30h-8zM122 168l-30 4v-8z"/></g></g>
-<path d="M0 262q90-34 190-4t200-8V400H0z" fill="#4f7350"/>
-<g id="house2" class="grow"><use href="#house" transform="translate(72 222) scale(.9)"/><path class="smk" d="M101 208q-8-8 0-16t0-16" fill="none" stroke="#fff" stroke-width="4" opacity=".5" stroke-linecap="round"/></g>
-<g id="house3" class="grow"><use href="#house" transform="translate(126 232) scale(.8)"/><use href="#house" transform="translate(4 226) scale(.72)"/></g>
-<g id="house1" class="grow"><use href="#house" transform="translate(28 244) scale(1.05)"/></g>
-<g id="field" class="grow"><path d="M2 306q40-14 92-4l-6 16q-44-6-88 2z" fill="#7a4e3a"/><g fill="#e8833a" stroke="#b35a22"><ellipse cx="18" cy="308" rx="7" ry="5.5"/><ellipse cx="38" cy="304" rx="8" ry="6"/><ellipse cx="60" cy="305" rx="7" ry="5.5"/><ellipse cx="79" cy="308" rx="8" ry="6"/></g></g>
-<path d="M390 30Q330 40 300 98 254 124 240 190 206 236 200 330L216 400H390z" fill="url(#rock)"/><path d="M390-300V30Q360 34 338 50V-300z" fill="#a8657a" opacity="0"/>
-<path d="M390 30Q330 40 300 98 254 124 240 190q30-34 62-46 20-46 88-60z" fill="#cf8d8b" opacity=".6"/>
-<path d="M244 400V252q4-52 62-54 56 2 60 54V400z" fill="#241729"/>
-<circle id="deep" cx="306" cy="300" r="70" fill="url(#mint)" opacity=".25"/>
-<path d="M234 400V240h17V400zM358 400V240h17V400zM226 226l156-9v21l-156 9z" fill="#8a5535"/><path d="M234 400V240h5V400zM358 400V240h5V400zM226 226l156-9v5l-156 9z" fill="#d49359"/>
-<path d="M0 350q120-24 220-8t170 2V400H0z" fill="#8f6a4a"/><path d="M0 350q120-24 220-8t170 2v8q-90 6-170-2T0 360z" fill="#c79762"/>
-<g id="tent" class="grow"><path d="M8 352l28-44 30 44z" fill="#2f6d6a"/><path d="M36 308l30 44H44z" fill="#1f4e4d"/><path d="M30 352l7-26 8 26z" fill="#241729"/></g>
-<g id="fire" class="grow"><circle cx="94" cy="350" r="42" fill="url(#glow)"/><path d="M80 362l28-8M80 354l28 8" stroke="#5a3325" stroke-width="5" stroke-linecap="round"/><path class="flame" d="M94 330q14 14 8 24-8 7-16 0-6-10 8-24z" fill="#f08a34"/><path class="flame" d="M94 341q7 8 4 13-4 4-8 0-3-5 4-13z" fill="#fff0b0"/></g>
-<g id="vein"><path d="M262 378l-8-34 14-28 30-12 28 10 18 30-4 34z" fill="#6d4a63"/><path d="M268 316l30-12 28 10-20 16z" fill="#a87a8f"/><path d="M306 330l20-16 18 30-4 34h-30z" fill="#4b2f48"/>
-<g id="gems" fill="#9ff0dc"><path d="M280 340l7-14 7 14-7 13zM310 352l6-12 6 12-6 11zM296 322l4-8 4 8-4 8zM326 334l4-8 4 8-4 8z"/><path d="M280 340l7-14v27zM310 352l6-12v23zM296 322l4-8v16zM326 334l4-8v16z" fill="#e6fff8"/></g></g>
-<g id="golem" class="grow helper"><ellipse cx="150" cy="392" rx="34" ry="6" fill="#50352f" opacity=".4"/><path d="M126 340q4-24 26-24t26 24l4 34q-30 14-60 0z" fill="#8d8f98"/><path d="M160 318q14 6 18 22l4 34q-10 6-22 7 8-32 0-63z" fill="#666873"/><path d="M130 372h16v20h-18zM158 372h16l2 20h-18z" fill="#666873"/><path d="M118 340q-12 14-6 32 10 4 14-4l2-26z" fill="#8d8f98"/><path d="M186 340q12 14 6 32-10 4-14-4l-2-26z" fill="#666873"/><path d="M130 322q8-12 24-10 14 0 20 10-10-2-18 4-12-6-26-4z" fill="#6f8f63"/><circle cx="143" cy="341" r="5" fill="#9ff0dc"/><circle cx="162" cy="341" r="5" fill="#9ff0dc"/><path d="M147 354q6 4 11 0" stroke="#3a2433" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
-<g id="hero"><ellipse cx="222" cy="392" rx="36" ry="6" fill="#50352f" opacity=".45"/>
-<path d="M206 342l-4 46h15l6-38 8 38h15l-6-48z" fill="#4a3547"/><path d="M198 382h20v9h-24zM229 382h21v9h-20z" fill="#2c1c26"/>
-<path d="M202 272q18-12 38 0l10 80q-28 12-58 0z" fill="#b8452f"/><path d="M202 272l8-4-5 88-13-4z" fill="#7f2b2b"/><path d="M230 268l10 4 10 80-10 4z" fill="#df7447"/><path d="M193 322h54l2 9h-57z" fill="#5a3325"/><rect x="215" y="320" width="11" height="12" rx="2" fill="#f0c25e"/>
-<path d="M202 274q18 14 38-1l2 11q-20 13-42 1z" fill="#2f6d6a"/>
-<ellipse cx="222" cy="250" rx="17" ry="19" fill="#f0bd92"/><path d="M232 236q8 11 4 26-5 8-12 7 11-12 8-33z" fill="#fbd9ac"/><path d="M203 254q-5-29 17-31 22 0 22 22-9-8-17-7-10 3-14 0-2 9-8 16z" fill="#4a2a25"/><path d="M219 224q18-2 22 17-7-10-22-17z" fill="#8a4f38"/>
-<path d="M221 251q2-3 4 0M231 251q2-3 4 0" stroke="#3a2433" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M224 261q4 4 9 0" stroke="#8a3e35" stroke-width="2" fill="none" stroke-linecap="round"/>
-<g id="arm"><path d="M252 316l14-84" stroke="#8a5535" stroke-width="6" stroke-linecap="round"/><path d="M240 226q26-14 52 10-28-8-50 0z" fill="#c9ccd6"/><path d="M240 226q26-14 52 10-26-14-52-10z" fill="#fff"/><path d="M226 280q18 0 32 16l-7 9q-14-10-28-12z" fill="#df7447"/><circle cx="256" cy="299" r="6.5" fill="#f0bd92"/></g></g>
-<g id="mole" class="grow helper"><ellipse cx="196" cy="394" rx="20" ry="4" fill="#50352f" opacity=".45"/><path d="M178 392q-4-34 18-36 22 2 18 36z" fill="#6b4a45"/><path d="M200 357q16 6 14 35h-10q4-20-4-35z" fill="#4d3331"/><path d="M178 368q2-18 19-18t18 18z" fill="#f0c25e"/><path d="M204 351q10 4 11 17h-8z" fill="#d49b36"/><circle cx="206" cy="360" r="3.5" fill="#fff8dc"/><ellipse cx="205" cy="376" rx="6" ry="4.5" fill="#f3a3a0"/><circle cx="194" cy="373" r="2" fill="#1c1016"/><path d="M174 382l10-2 4 8-12 2zM216 380l-8 4 2 7 9-3z" fill="#f3c6b0"/></g>
-<rect id="dusk" y="-300" width="390" height="700" fill="#2a1638" opacity="0"/>
-<g id="boss"><ellipse cx="306" cy="392" rx="76" ry="9" fill="#1c1016" opacity=".5"/><path d="M236 392q-14-66 10-118 14-46 60-46t62 46q22 52 8 118z" fill="#7d7a5e"/><path d="M306 228q46 0 62 46 22 52 8 118h-40q26-90-30-164z" fill="#57553f"/><path d="M238 280q8-66 68-64 56 0 66 62-14-18-30-16-6-14-20-12-14-12-30 2-18-6-24 10-20-2-30 18z" fill="#4f7350"/><path d="M262 292l34 10-6 12-26-6zM350 292l-34 10 6 12 26-6z" fill="#3a3828"/><circle cx="281" cy="314" r="7" fill="#fff0b0"/><circle cx="331" cy="314" r="7" fill="#fff0b0"/><circle cx="280" cy="315" r="3" fill="#1c1016"/><circle cx="330" cy="315" r="3" fill="#1c1016"/><path d="M296 316q10-8 20 0l2 18q-12 8-24 0z" fill="#93906f"/><path d="M272 354q34-18 68 0l-4 10q-30-12-60 0z" fill="#2a1a20"/><path d="M280 356l4-18 8 14zM332 356l-4-18-8 14z" fill="#fff4e6"/><path d="M236 320q-26 20-20 58 14 10 26-2l6-40z" fill="#7d7a5e"/><path d="M376 320q24 20 18 58-14 10-24-2l-6-40z" fill="#57553f"/></g>
-</svg>
-<div id="hud"><div><span id="place">Empty mine</span><button id="snd" aria-label="Sound"></button></div><strong id="ore">0</strong><span id="rate"></span></div>
-<div id="bars" hidden><label>Old Grumble<i><b id="hpB"></b></i></label><label>Your team<i><b id="hpT"></b></i></label></div>
-<div id="pops" aria-hidden="true"></div>
-</div>
-<div id="panel"><p id="say" aria-live="polite"></p><div id="big"></div><div id="ups"></div><p id="foot"><button id="reset">Start over</button></p></div>
-</div>
-<div id="veil" hidden><div role="dialog" aria-modal="true" aria-labelledby="mh"><h2 id="mh"></h2><p id="mt"></p><button id="mb"></button></div></div>
-<script src="core.js"></script><script src="game.js"></script>
+<canvas id="c"></canvas>
+<svg hidden><defs>
+<symbol id="i-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#d99a24"/><circle cx="12" cy="11.4" r="8" fill="#ffd15c"/><path d="M12 6l1.7 3.6 3.9.5-2.9 2.7.8 3.9L12 14.800l-3.500 1.900.8-3.900-2.900-2.700 3.900-.5z" fill="#d99a24"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M3 14q0-9 9-9t9 9q0 5-9 5t-9-5z" fill="#c9813f"/><path d="M4 13q1-7 8-7t8 7q-8 3-16 0z" fill="#efb56b"/><path d="M8 8l2 3M12 7l2 3.500M16 8l1.500 3" stroke="#b56a2e" stroke-width="1.600" stroke-linecap="round"/></symbol>
+<symbol id="i-wood" viewBox="0 0 24 24"><path d="M3 9h13v8H3z" fill="#7a4a30"/><path d="M3 9h13v3H3z" fill="#a8693f"/><circle cx="17" cy="13" r="4.500" fill="#f2d2a4"/><circle cx="17" cy="13" r="2" fill="none" stroke="#a8693f" stroke-width="1.300"/></symbol>
+<symbol id="i-ore" viewBox="0 0 24 24"><path d="M3 18l2-8 6-5 7 3 3 10z" fill="#767882"/><path d="M5 10l6-5 7 3-5 5z" fill="#b2b5c0"/><path d="M9 15l2-3 2 3-2 3z" fill="#9ff0dc"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 18l3-7h9l4 7z" fill="#aab4c8"/><path d="M6 11h9l-2-3H9z" fill="#eef2fa"/><path d="M15 11l4 7h2l-4-8-4-2z" fill="#7d879c"/></symbol>
+<symbol id="i-arrows" viewBox="0 0 24 24"><path d="M5 19L17 7" stroke="#a8693f" stroke-width="2.400"/><path d="M13 5l7-1-1 7z" fill="#dfe6f2"/><path d="M3 17l4-1 1-4M7 21l1-4 4-1" stroke="#df5b3f" stroke-width="2.400" fill="none"/></symbol>
+</defs></svg>
+<header><div id="res"></div><div id="right"><button id="raid"></button><button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><button id="quest"></button></header>
+<div id="pops" aria-hidden="true"></div><p id="toast" role="status"></p>
+<div id="panel"></div>
+<div id="veil" hidden><div role="dialog" aria-modal="true" aria-labelledby="mh"><h2 id="mh"></h2><p id="mt"></p><div id="mb"></div></div></div>
+<p id="load">Waking up the kingdom</p>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="models.js"></script><script src="core.js"></script><script src="world.js"></script><script src="game.js"></script>
 </body></html>
