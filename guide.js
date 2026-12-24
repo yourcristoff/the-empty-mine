@@ -1,4 +1,4 @@
-// The guide used by all four games: a handbook to read, tours that point at the real buttons, and "What should I do now?"
+// The guide used by all the games: a handbook to read, tours that point at the real buttons, and "What should I do now?"
 var Guide = (() => {
 let o = null, box = null, tour = null, i = 0, st = {}, view = '', find = '', raf = 0, gone = 0;
 const KEY = () => 'hollow-guide-' + o.id, read = () => { try { return JSON.parse(localStorage.getItem(KEY())) || {}; } catch { return {}; } }, keep = d => { try { localStorage.setItem(KEY(), JSON.stringify({ ...read(), ...d })); } catch {} };

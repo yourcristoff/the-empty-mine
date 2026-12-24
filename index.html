@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hollow Games</title><meta name="description" content="Four cozy games in one place: a 3D kingdom, a skeleton parade, a pixel sandbox and a tap mine.">
+<title>Hollow Games</title><meta name="description" content="Five cozy games in one place: a factory on the moon, a 3D kingdom, a skeleton parade, a pixel sandbox and a tap mine.">
 <meta name="theme-color" content="#3f7f8c"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Hollow Games">
 <link rel="stylesheet" href="font/font.css">
 <style>
@@ -13,6 +13,7 @@ b{flex:none;background:#2f6d6a;color:#fff;border-radius:14px;min-height:46px;pad
 #off{color:#fff;background:#2a1638b0;border-radius:14px;padding:11px 16px;text-align:center;font-weight:700}#off[hidden]{display:none}h1~#off{grid-column:1/-1}
 </style></head><body>
 <main><h1>Pick a game</h1>
+<section><a href="moon/" id="moon"><img src="home/moon.jpg" alt="" width="840" height="490"><div><span><h2>Copper Moon</h2><p>New! Draw belts with your finger, build factories, feed your guns, hold out.</p></span><b>Start</b></div></a><a class="how" href="moon/#guide">How to play</a></section>
 <section><a href="kingdom.html" id="kingdom"><img src="home/kingdom.jpg" alt="" width="840" height="490"><div><span><h2>Pumpkin Hollow</h2><p>Build a kingdom with a story: 24 chapters, your own hero, an army and a council.</p></span><b>Start</b></div></a><a class="how" href="kingdom.html#guide">How to play</a></section>
 <section><a href="parade/" id="parade"><img src="home/parade.jpg" alt="" width="840" height="490"><div><span><h2>Bone Parade</h2><p>You are a tiny necromancer. Whoever you beat joins your parade, levels up and evolves.</p></span><b>Start</b></div></a><a class="how" href="parade/#guide">How to play</a></section>
 <section><a href="pocket/" id="pocket"><img src="home/pocket.jpg" alt="" width="840" height="490"><div><span><h2>Pocket World</h2><p>A tiny sandbox. Rule it from above, or be reborn in it with a cheat skill.</p></span><b>Start</b></div></a><a class="how" href="pocket/#guide">How to play</a></section>
@@ -26,6 +27,7 @@ const fill = () => { L.length = 0;
   try { const s = read('pumpkin-hollow-save') || read('pumpkin-hollow-save-backup'); if (s && s.res) { const T = (s.trips || []).filter(t => t.end), now = Date.now(), back = T.filter(t => t.end <= now).length, m = Math.ceil((Math.min(...T.map(t => t.end)) - now) / 60000); show('kingdom', s.at, `${['', 'Wooden hall', 'Keep', 'Castle', 'Grand castle'][s.hall] || 'Kingdom'}, night ${s.raid}.` + (s.front ? ' A battle is waiting.' : back ? ' Your team is home!' : T.length ? ` Your team is back in ${m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ` ${m % 60} min` : '')}.` : ' Everyone kept working.')); } } catch {}
   try { const i = read('pumpkin-pocket-slot') || 1, o = read('pumpkin-pocket-' + i); if (o && o.us) { const n = o.us.filter(u => u.n).length; show('pocket', read('pumpkin-pocket-' + i + '-at'), `${o.name}, year ${Math.floor(o.age / 5) + 1}, ${n} ${n === 1 ? 'person' : 'people'}.`); } } catch {}
   try { const s = read('hollow-parade-save') || read('hollow-parade-save-backup'); if (s && s.n && (s.n.runs || s.run)) show('parade', s.at, s.run ? `A walk is waiting at ${Math.floor(s.run.t / 60)}:${String(Math.floor(s.run.t % 60)).padStart(2, '0')}, level ${s.run.lv}.` : `${short(s.n.rise)} ${s.n.rise === 1 ? 'friend' : 'friends'} raised, ${s.moon.filter(Boolean).length} of 7 bosses joined you.`); } catch {}
+  try { const s = read('copper-moon-save') || read('copper-moon-save-backup'); if (s && s.P) { const n = Object.keys(s.P.won).length, r = s.runs[s.P.last]; if (r || n) show('moon', s.at, `${['First Light', 'Sand Mouth', 'Rust Camp', 'Twin Gates', 'Loud Sky', 'Red Foundry', 'Night Side', 'Heart of Rust'][s.P.last]}${r ? `, wave ${r.wave}` : ''}. ${n} of 8 places are yours.`); } } catch {}
   try { const s = read('mine-idle-save') || read('mine-idle-save-backup'); if (s && s.total > 0) show('mine', s.at, `${short(s.ore)} ore in your bag.`); } catch {}
   for (const [, a] of L) a.classList.remove('last'); L.sort((a, b) => b[0] - a[0]); if (L[0]) L[0][1].classList.add('last'); };
 fill(); addEventListener('pageshow', fill); document.addEventListener('visibilitychange', () => document.hidden || fill());
