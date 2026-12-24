@@ -120,4 +120,5 @@ var Core = {
   // Digging only goes up, so the save that is further along is always the right one.
   newer: (a, b) => !b || (a && (a.run > b.run || (a.run === b.run && a.total >= b.total))) ? a : b
 };
+
 if (typeof module !== 'undefined') module.exports = Core;
