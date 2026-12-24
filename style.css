@@ -10,7 +10,7 @@ body{--lift:0px}body.lift{--lift:64px}body.lift::after{content:'';position:fixed
 #res button{background:none;color:#fff;display:grid;grid-template-columns:30px 1fr;column-gap:5px;align-items:center;text-align:left;padding:2px 0;min-height:44px;line-height:1.05}#res svg{width:30px;height:30px;grid-row:span 2}#res small{font-size:13px;font-weight:500;white-space:nowrap}#res b{font-size:18px;font-weight:800}#res span{white-space:nowrap}#res em{font-style:normal;font-size:12px;opacity:.85;margin-left:3px}#res .bad em{color:#ffb39c;opacity:1}#res .full em{color:#ffe9a0;opacity:1}
 #right{display:grid;gap:6px;justify-items:end;align-content:start}
 #raid{background:#b8452f;color:#fff;border-radius:14px;min-height:44px;padding:4px 12px;font-size:15px;line-height:1.1;text-align:center}#raid small{display:block;font-size:13px;font-weight:500}
-#menu{background:#3a2140e0;color:#fff;border-radius:14px;width:44px;height:44px;display:grid;place-items:center}
+#menu,#lost{background:#3a2140e0;color:#fff;border-radius:14px;width:44px;height:44px;display:grid;place-items:center}
 #left{grid-column:1/-1;display:grid;gap:7px;justify-items:start;align-content:start}#quest{justify-self:start;background:#fdeed8;border-radius:14px;min-height:44px;padding:6px 14px;text-align:left;max-width:100%;font-size:17px}#quest small{color:#9a3a28;font-size:15px}#quest:empty{display:none}
 #quest.pulse{animation:pulse .5s}@keyframes pulse{50%{transform:scale(1.06)}}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:178px;margin:0;background:#3a2140ee;color:#fff;border-radius:14px;padding:9px 16px;max-width:min(420px,calc(100% - 32px));width:max-content;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}#toast.on{opacity:1}
@@ -69,3 +69,5 @@ body.field #panel .in{gap:7px;padding-inline:12px}body.field .crew{margin:0 -12p
 .tabs{grid-template-columns:repeat(5,1fr);gap:4px}.tabs button{padding:0 2px}
 .card.built{background:#ffe9a8}.pair{display:flex;gap:6px;flex:none}.list>.order{background:#f6d9b0}.order small svg{width:18px;height:18px;vertical-align:-4px}
 @media (prefers-reduced-motion:reduce){#gate{animation:none}}
+
+#lost{background:#ffd968;color:#3a2140}

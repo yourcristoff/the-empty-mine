@@ -6,16 +6,16 @@
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom));font:500 17px/1.25 Alegreya,Georgia,serif;font-variant-numeric:lining-nums;color:#3a2433;background:linear-gradient(#3f7f8c,#f3b48a 62%,#f9dba6) fixed;-webkit-tap-highlight-color:transparent}
 main{max-width:440px;margin:auto;display:grid;gap:12px}h1{margin:0 4px 2px;font-size:32px;line-height:1.05;font-weight:800;color:#fff;text-shadow:0 2px 8px #2a163866}
-a{display:block;color:inherit;text-decoration:none;background:#fdeed8;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px #2a163840}a:active{transform:scale(.985)}a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+section{background:#fdeed8;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px #2a163840}a{display:block;color:inherit;text-decoration:none}.how{margin:0 14px 13px;min-height:46px;display:grid;place-items:center;border-radius:14px;background:#f0d8b4;font-weight:700}a:active{transform:scale(.985)}a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 img{display:block;width:100%;height:auto;aspect-ratio:840/330;object-fit:cover;background:#cfe6c9}a>div{padding:10px 14px 13px;display:flex;gap:10px;align-items:center}a span{flex:1;min-width:0}h2{margin:0;font-size:22px;line-height:1.1;font-weight:800}p{margin:2px 0 0;line-height:1.2}
 b{flex:none;background:#2f6d6a;color:#fff;border-radius:14px;min-height:46px;padding:0 17px;display:grid;place-items:center;font-size:18px;font-weight:700}.last b{background:#b8452f}
 @media(min-width:900px){main{max-width:900px;grid-template-columns:repeat(2,1fr)}h1{grid-column:1/-1}}
 </style></head><body>
 <main><h1>Pick a game</h1>
-<a href="kingdom.html" id="kingdom"><img src="home/kingdom.jpg" alt="" width="840" height="490"><div><span><h2>Pumpkin Hollow</h2><p>Build a kingdom, raise an army and send people on trips.</p></span><b>Start</b></div></a>
-<a href="parade/" id="parade"><img src="home/parade.jpg" alt="" width="840" height="490"><div><span><h2>Bone Parade</h2><p>New! You are a tiny necromancer. Whoever you beat joins your parade.</p></span><b>Start</b></div></a>
-<a href="pocket/" id="pocket"><img src="home/pocket.jpg" alt="" width="840" height="490"><div><span><h2>Pocket World</h2><p>A tiny sandbox. Rule it from above, or be reborn in it with a cheat skill.</p></span><b>Start</b></div></a>
-<a href="mine/" id="mine"><img src="home/mine.jpg" alt="" width="840" height="490"><div><span><h2>The empty mine</h2><p>Tap, hire helpers, beat bosses and dig to new places.</p></span><b>Start</b></div></a></main>
+<section><a href="kingdom.html" id="kingdom"><img src="home/kingdom.jpg" alt="" width="840" height="490"><div><span><h2>Pumpkin Hollow</h2><p>Build a kingdom, raise an army and send people on trips.</p></span><b>Start</b></div></a><a class="how" href="kingdom.html#guide">How to play</a></section>
+<section><a href="parade/" id="parade"><img src="home/parade.jpg" alt="" width="840" height="490"><div><span><h2>Bone Parade</h2><p>New! You are a tiny necromancer. Whoever you beat joins your parade.</p></span><b>Start</b></div></a><a class="how" href="parade/#guide">How to play</a></section>
+<section><a href="pocket/" id="pocket"><img src="home/pocket.jpg" alt="" width="840" height="490"><div><span><h2>Pocket World</h2><p>A tiny sandbox. Rule it from above, or be reborn in it with a cheat skill.</p></span><b>Start</b></div></a><a class="how" href="pocket/#guide">How to play</a></section>
+<section><a href="mine/" id="mine"><img src="home/mine.jpg" alt="" width="840" height="490"><div><span><h2>The empty mine</h2><p>Tap, hire helpers, beat bosses and dig to new places.</p></span><b>Start</b></div></a><a class="how" href="mine/#guide">How to play</a></section></main>
 <script>
 // This page only reads the saves to show where you left off. It never changes them.
 {

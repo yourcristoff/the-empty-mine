@@ -57,7 +57,7 @@ button:focus-visible{outline:3px solid #2f6d6a;outline-offset:2px}
 #mb{min-height:50px;width:100%;border:0;border-radius:14px;background:#b8452f;color:#fff;font-weight:800;font-size:19px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}.pop{animation-duration:.8s!important}}
 body.lift{background:#3a2140}body.lift #app{height:calc(100% - 64px)}
-#tools{display:flex;gap:14px;margin:-8px -6px -8px 0}#tools #snd{margin:0}#menu{pointer-events:auto;width:46px;height:44px;border:0;border-radius:14px;background:#3a2140e0;color:#fff}#menu svg{width:24px;height:24px;display:block;margin:auto}
+#tools{display:flex;gap:14px;margin:-8px -6px -8px 0}#tools #snd{margin:0}#menu,#lost{pointer-events:auto;width:46px;height:44px;border:0;border-radius:14px;background:#3a2140e0;color:#fff}#menu svg{width:24px;height:24px;display:block;margin:auto}
 #more:not(:empty){display:grid;gap:8px;margin-top:8px}#more>*{min-height:50px;border:0;border-radius:14px;background:#f6d9b0;color:#3a2140;display:grid;place-items:center;text-decoration:none;font:inherit;font-size:18px;font-weight:700}
 
 /* the deep: tabs, skills, chests and collections */
@@ -89,3 +89,5 @@ body.lift{background:#3a2140}body.lift #app{height:calc(100% - 64px)}
 #mt .em{display:block;font-size:64px;line-height:1.2;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
 @media(max-height:740px){#skills{top:108px;gap:6px}#skills button{width:50px;height:50px}#ore{font-size:40px}}
 .fight #gems{visibility:hidden}#bars label{grid-template-columns:minmax(96px,auto) 1fr}#bars{inset:104px 14px auto}#say{min-height:24px}
+
+#lost{background:#ffd23f;color:#3a2140}

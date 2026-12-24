@@ -136,10 +136,11 @@ $('menu').onclick = () => { if (fight) return; save(); snd('tap'); modal('The em
 S = load() || S; begin();
 let last = performance.now(), slow = 0, sv = 0;
 const tick = now => { const dt = Math.min(1, Math.max(0, (now - last) / 1000)); last = now;
-  if (fight) stepFight(dt); else if (queue.length === 0) { C.dig(S, C.per(S) * dt); around(dt); }
+  if (fight) stepFight(dt); else if (queue.length === 0 && !(window.Guide && Guide.busy() && !Guide.touring())) { C.dig(S, C.per(S) * dt); around(dt); }
   slow += dt; sv += dt; if (slow > .12) { slow = 0; steps(); draw(); } if (sv > 5) { sv = 0; save(); push(); }
   requestAnimationFrame(tick); };
 requestAnimationFrame(tick);
+window.UI = { get S() { return S; }, get fight() { return fight; }, get tab() { return tab; }, C, fmt, say, busy: () => queue.length > 0, show: v => { tab = v; $('panel').scrollTop = 0; draw(); }, down: () => { if (up) { up = false; town(false); } }, vein: () => { const [x, y] = spot(306, 350), r = $('scene').getBoundingClientRect(); return { x: r.left + x, y: r.top + y, w: 92, h: 92 }; } };
 if (location.hash === '#test') window.TEST = { get S() { return S; }, set S(v) { S = v; town(false); draw(true); }, C, newBat, newChest, get fight() { return fight; }, go: v => { tab = v; draw(); }, view: v => { up = v; town(false); } };
 // coming back to an old copy of this page: load the newer save instead of writing over it
 const stale = () => { const d = read(KEY); return d && d.at > seen; };
