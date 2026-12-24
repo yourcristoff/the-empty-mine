@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hollow Games</title><meta name="description" content="Four cozy games in one place: a 3D kingdom, a skeleton parade, a pixel sandbox and a tap mine.">
 <meta name="theme-color" content="#3f7f8c"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Hollow Games">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="font/font.css">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom));font:500 17px/1.25 Alegreya,Georgia,serif;font-variant-numeric:lining-nums;color:#3a2433;background:linear-gradient(#3f7f8c,#f3b48a 62%,#f9dba6) fixed;-webkit-tap-highlight-color:transparent}
 main{max-width:440px;margin:auto;display:grid;gap:12px}h1{margin:0 4px 2px;font-size:32px;line-height:1.05;font-weight:800;color:#fff;text-shadow:0 2px 8px #2a163866}
@@ -10,12 +10,13 @@ section{background:#fdeed8;border-radius:20px;overflow:hidden;box-shadow:0 4px 1
 img{display:block;width:100%;height:auto;aspect-ratio:840/330;object-fit:cover;background:#cfe6c9}a>div{padding:10px 14px 13px;display:flex;gap:10px;align-items:center}a span{flex:1;min-width:0}h2{margin:0;font-size:22px;line-height:1.1;font-weight:800}p{margin:2px 0 0;line-height:1.2}
 b{flex:none;background:#2f6d6a;color:#fff;border-radius:14px;min-height:46px;padding:0 17px;display:grid;place-items:center;font-size:18px;font-weight:700}.last b{background:#b8452f}
 @media(min-width:900px){main{max-width:900px;grid-template-columns:repeat(2,1fr)}h1{grid-column:1/-1}}
+#off{color:#fff;background:#2a1638b0;border-radius:14px;padding:11px 16px;text-align:center;font-weight:700}#off[hidden]{display:none}h1~#off{grid-column:1/-1}
 </style></head><body>
 <main><h1>Pick a game</h1>
 <section><a href="kingdom.html" id="kingdom"><img src="home/kingdom.jpg" alt="" width="840" height="490"><div><span><h2>Pumpkin Hollow</h2><p>Build a kingdom with a story: 24 chapters, your own hero, an army and a council.</p></span><b>Start</b></div></a><a class="how" href="kingdom.html#guide">How to play</a></section>
 <section><a href="parade/" id="parade"><img src="home/parade.jpg" alt="" width="840" height="490"><div><span><h2>Bone Parade</h2><p>You are a tiny necromancer. Whoever you beat joins your parade, levels up and evolves.</p></span><b>Start</b></div></a><a class="how" href="parade/#guide">How to play</a></section>
 <section><a href="pocket/" id="pocket"><img src="home/pocket.jpg" alt="" width="840" height="490"><div><span><h2>Pocket World</h2><p>A tiny sandbox. Rule it from above, or be reborn in it with a cheat skill.</p></span><b>Start</b></div></a><a class="how" href="pocket/#guide">How to play</a></section>
-<section><a href="mine/" id="mine"><img src="home/mine.jpg" alt="" width="840" height="490"><div><span><h2>The empty mine</h2><p>Tap, hire helpers, lead trips into the dark and beat bosses.</p></span><b>Start</b></div></a><a class="how" href="mine/#guide">How to play</a></section></main>
+<section><a href="mine/" id="mine"><img src="home/mine.jpg" alt="" width="840" height="490"><div><span><h2>The empty mine</h2><p>Tap, hire helpers, lead trips into the dark and beat bosses.</p></span><b>Start</b></div></a><a class="how" href="mine/#guide">How to play</a></section><p id="off" role="status" hidden></p></main>
 <script>
 // This page only reads the saves to show where you left off. It never changes them.
 {
@@ -29,4 +30,6 @@ const fill = () => { L.length = 0;
   for (const [, a] of L) a.classList.remove('last'); L.sort((a, b) => b[0] - a[0]); if (L[0]) L[0][1].classList.add('last'); };
 fill(); addEventListener('pageshow', fill); document.addEventListener('visibilitychange', () => document.hidden || fill());
 }
-</script></body></html>
+// tells you when the copy on this phone is complete
+{ const e = document.getElementById('off'), say = () => { const s = window.hollowOffline; e.hidden = !s; e.textContent = { saving: 'Saving the games on this phone. Keep this page open for a moment.', ready: 'Saved on this phone. All games work without a signal.', later: 'Not saved yet. Open this page again when you have a signal.', new: 'Updated. All games work without a signal.' }[s] || ''; }; addEventListener('hollow-offline', say); say(); }
+</script><script src="offline.js"></script></body></html>

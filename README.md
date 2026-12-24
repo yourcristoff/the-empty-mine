@@ -8,3 +8,6 @@ Three cozy phone games behind one start screen (`index.html`): a 3D kingdom (`ki
 - `models.js`: packed 3D models, made by `pack.py`
 
 Buildings: KayKit Medieval Hexagon Pack by Kay Lousberg (CC0), www.kaylousberg.com
+
+## Without a signal
+`sw.js` keeps a full copy of the games on the phone. It is made by `offline.py`: run it before every push. Font: Alegreya (SIL Open Font License 1.1). `three.min.js`: three.js r149 (MIT).
