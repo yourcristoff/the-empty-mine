@@ -1,9 +1,9 @@
 // All music and sounds are made here with Web Audio. No sound files.
 var Sound = (() => {
 const KEY = 'pumpkin-hollow-', get = k => { try { return localStorage.getItem(KEY + k) === '1'; } catch { return false; } }, set = (k, v) => { try { localStorage.setItem(KEY + k, v ? '1' : '0'); } catch {} };
-let ac, out, music, fx, echo, noise, night = 0, noMusic = get('nomusic'), mute = get('mute'), next = 0, beat = 0, bird = 0, shotAt = 0;
-// 'playback' lets iPhones play even on silent. With music off, 'ambient' leaves the person's own music alone.
-const session = () => { try { if (navigator.audioSession) navigator.audioSession.type = noMusic || mute ? 'ambient' : 'playback'; } catch {} };
+let ac, out, music, fx, echo, noise, night = 0, noMusic = get('nomusic'), solo = get('solo'), mute = get('mute'), next = 0, beat = 0, bird = 0, shotAt = 0;
+// 'ambient' mixes with Spotify or any other music on the phone. 'playback' would stop it, so that is only used when the player asks to hear the game on silent.
+const session = () => { try { if (navigator.audioSession) navigator.audioSession.type = solo && !(noMusic && mute) ? 'playback' : 'ambient'; } catch {} }; session();
 const wake = () => { if (mute && noMusic) return; try { if (!ac) { session(); ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createDynamicsCompressor(); out.connect(ac.destination);
       music = ac.createGain(); music.gain.value = noMusic ? 0 : .5; fx = ac.createGain(); fx.gain.value = mute ? 0 : 1; echo = ac.createDelay(1); echo.delayTime.value = .33; const back = ac.createGain(); back.gain.value = .34; echo.connect(back).connect(echo); echo.connect(music); music.connect(out); fx.connect(out);
       noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; next = ac.currentTime + .3; }
@@ -36,7 +36,7 @@ const S = {
   lost: () => { const t = ac.currentTime; [330, 294, 247, 196].forEach((h, i) => osc(fx, h, t + i * .2, 'triangle', .01, .16, .4)); }, cart: () => { const t = ac.currentTime; for (const d of [0, .11]) hiss(fx, t + d, .045, .05, 420, 3); }
 };
 const api = { state: () => `${ac ? ac.state : 'not started'}, music ${noMusic ? 'off' : 'on'}, sounds ${mute ? 'off' : 'on'}, silent-mode helper ${navigator.audioSession ? navigator.audioSession.type : 'missing'}`,
-  night: n => { night = n; bird = 0; beat = 0; }, isMuted: () => mute, noMusic: () => noMusic,
+  night: n => { night = n; bird = 0; beat = 0; }, isMuted: () => mute, noMusic: () => noMusic, isSolo: () => solo, toggleSolo: () => { solo = !solo; set('solo', solo); session(); wake(); },
   toggleFx: () => { mute = !mute; set('mute', mute); session(); if (fx) fx.gain.value = mute ? 0 : 1; wake(); }, toggleMusic: () => { noMusic = !noMusic; set('nomusic', noMusic); session(); if (music) music.gain.value = noMusic ? 0 : .5; wake(); } };
 for (const k in S) api[k] = () => { if (mute || !ac || ac.state === 'suspended') return; try { S[k](); } catch {} };
 return api; })();
