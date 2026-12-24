@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Lantern Clans</title><meta name="description" content="Lead a clan of animal folk. Teach villagers, mix fighters, call heroes and light the lanterns again.">
+<meta name="theme-color" content="#2b1c38"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../font/font.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../guide.css">
+</head><body>
+<canvas id="c"></canvas>
+<header id="hud" hidden><div id="r1"><button id="stock" aria-label="What you have"></button><button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<div id="r2"><canvas id="mini" aria-label="Map" width="184" height="230"></canvas><i></i><button id="speed" aria-label="Speed"></button><button id="pause" aria-label="Pause"></button></div></header>
+<aside id="heroes" hidden></aside>
+<p id="say" role="status"></p>
+<footer id="dock" hidden><div id="tip" hidden></div><nav id="tabs"></nav><div id="cards"></div></footer>
+<main id="home"><div id="top"><div><h1>Lantern Clans</h1><p id="title"></p></div><button id="menu2" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div id="list"></div></main>
+<div id="veil" hidden><div role="dialog" aria-modal="true" aria-labelledby="mh"><h2 id="mh"></h2><p id="mt"></p><div id="ml"></div><div id="mb"></div></div></div>
+<script src="../sound.js"></script><script src="sim.js"></script><script src="art.js"></script><script src="app.js"></script><script src="../guide.js"></script><script src="help.js"></script>
+<script src="../offline.js"></script></body></html>
