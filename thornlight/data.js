@@ -96,7 +96,7 @@ export const GET = {dew2: 'Deep Roots: you start every level with 8 more dew.', 
 
 // Small levels with one odd rule each
 export const BONUS = [
-  {n: 'Lucky Hand', t: 'You do not choose. A new free card comes every few seconds.', at: 3, rule: 'deal', w: 8, b: 1.6, k: .5, f: 'picker hauler skitter'},
+  {n: 'Lucky Hand', t: 'You do not choose. A new free card comes every few seconds.', at: 3, rule: 'deal', w: 8, b: 1.5, k: .55, f: 'picker hauler skitter'},
   {n: 'Mite Storm', t: 'Hundreds of mites. Tap them to zap them.', at: 5, rule: 'zap', w: 9, b: 3, k: 1, f: 'mite'},
   {n: 'Graft Lab', t: 'Twelve old plants stand here. No new ones: only grafts.', at: 7, rule: 'lab', w: 8, b: 3, k: .8, f: 'picker hauler skitter bubbler'},
   {n: 'Tiny Garden', t: 'Only two columns of soil.', at: 9, rule: 'tiny', w: 8, b: 1.5, k: .42, f: 'picker hauler skitter bubbler'},
