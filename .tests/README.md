@@ -1,0 +1,1 @@
+Browser checks for the games (Playwright, software drawing, so it is slow: mute drawing and step the game by hand). Run from a scratch folder: `node /path/to/repo/.tests/life.js`. Pictures land in the folder you run it from.
