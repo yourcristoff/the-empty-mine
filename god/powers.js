@@ -45,6 +45,7 @@ const P={
  baby:{n:'New people',g:0,d:'Six people arrive',f:(x,z)=>{for(let i=0;i<6;i++)L.born({age:rr(2,36)});for(let i=0;i<24;i++)W.spark(x,W.at(x,z)+1,z,9,[2.6,2.4,1.6],.4,1.4);snd.grow(12);say('Six new people arrive')}},
  auto:{n:'City grows',g:0,tap:()=>{L.auto=!L.auto;say(L.auto?'They build by themselves':'They wait for you to build')}},
  fast:{n:'Faster time',g:0,tap:()=>{L.speed=L.speed==1?4:L.speed==4?12:1;say(L.speed==1?'Normal time':`Life runs ${L.speed} times faster`)}},
+ jump:{n:'Time jump',g:0,tap:()=>G.askJump?.()},
  slam:{n:'Slam',g:3,d:'Your fist hits the ground',f:(x,z)=>{const y=max(W.at(x,z),sea()),C0=[...H];let r=0;crater(x,z,9,4,.0);boomFx(x,y,z,1.35);sweep(x,z,20,1.5);snd.boom(1.6);W.shake=3;job(dt=>{r+=dt*46;for(let i=0;i<(W.small?7:14);i++){const a=rnd()*7,X=x+cos(a)*r,Z=z+sin(a)*r,h=W.at(X,Z);if(h>sea())W.puff({x:X,y:h+.6,z:Z,s:3,gr:5,l:1.5,c:[.36,.31,.25],vx:cos(a)*10,vy:rr(2,7),vz:sin(a)*10,drag:2.6,a:.65})}for(const b of G.homes)if(!b.gone&&abs(hypot(b.x-x,b.z-z)-r)<3&&rnd()<.5*(1-r/75))smash(b,(b.x-x)/r*9,8,(b.z-z)/r*9);for(const q of G.folk)if(abs(hypot(q.x-x,q.z-z)-r)<3)q.vy=9;return r>72});cracks(x,z,34,.0)}},
  meteor:{n:'Meteor',g:3,f:(x,z)=>rock(x,z,1.25)},
  rain:{n:'Star fall',g:3,d:'Twenty meteors',f:(x,z)=>{for(let i=0;i<20;i++){const w=i*.28+rnd()*.2;let t=0;job(dt=>{if((t+=dt)<w)return;const a=rnd()*7,d=sqrt(rnd())*48;rock(x+cos(a)*d,z+sin(a)*d,rr(.45,.85),{quiet:1,a:2.8,t:1.2});return true})}}},

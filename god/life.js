@@ -46,6 +46,8 @@ const jobName=t=>TYPE[t].job;L.B=id=>G.homes.find(b=>b.id==id&&!b.gone);L.C=id=>
 L.job=c=>c.id==L.ruler?TITLE[L.era]+(L.era==2?' of the land':''):c.age<6?'Small child':c.age<18?by('school').length?'Pupil':'Child':c.age>=68?'Retired':c.w&&L.B(c.w)?jobName(L.B(c.w).t):L.era?'Looking for work':'Gatherer';
 const gone=(c,why)=>{const i=L.cit.indexOf(c);if(i<0)return;L.cit.splice(i,1);const f=G.folk.findIndex(q=>q.cid==c.id);if(f>=0)G.folk.splice(f,1);if(why)news(why);if(c.id==L.ruler)crown(c);if(c.id==L.keep)nextKeep(c)};L.gone=gone;
 const crown=o=>{L.ruler=0;const kid=L.cit.find(c=>c.par==o.id&&c.age>14)||pick(L.cit.filter(c=>c.age>22&&c.age<60));if(!kid||L.era<1)return;L.ruler=kid.id;news(`${kid.n} is the new ${TITLE[L.era].toLowerCase()}`)};L.crown=c=>{L.ruler=c.id};
+// centuries pass: every home and job is still there, but new people live in them. Families keep their last name
+L.renew=()=>{const id={},F=L.race.names?L.race.names.split(','):FN;for(const c of L.cit)id[c.id]=L.id++;for(const c of L.cit){c.id=id[c.id];c.mate=id[c.mate]||0;c.par=id[c.par]||0;c.n=pick(F)+' '+last(c);c.s=rnd();c.wish=rnd()*WISH.length|0}L.ruler=id[L.ruler]||0;L.keep=id[L.keep]||0;if(!L.keep)nextKeep({});G.folk=G.folk.filter(q=>q.guest);L.stale=1};
 const nextKeep=o=>{const k=L.cit.filter(c=>c.age>5&&c.age<20&&c!=o),n=k.length?pick(k):pick(L.cit);L.keep=n?n.id:0;if(n)news(`${n.n} can hear you too`)};L.nextKeep=nextKeep;
 L.ruin=b=>{for(const c of L.cit.filter(c=>c.h==b.id)){c.h=0;if(rnd()<.35)gone(c)}for(const c of L.cit)if(c.w==b.id)c.w=0;for(const[a,d]of b.sz==2?[[-1,-1],[1,-1],[-1,1],[1,1]]:[[0,0]])W.pave(b.x+a*4.5,b.z+d*4.5,.55);L.stale=1};
 // what the town is missing most
