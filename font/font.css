@@ -1,2 +1,5 @@
 /* Fredoka by The Fredoka Project Authors, SIL Open Font License 1.1. Kept here so the games look right without a signal. */
 @font-face{font-family:Fredoka;font-style:normal;font-weight:300 800;font-display:swap;src:url(fredoka.woff2) format('woff2');size-adjust:93%}
+/* Chakra Petch by The Chakra Petch Project Authors, SIL Open Font License 1.1 */
+@font-face{font-family:Chakra;font-style:normal;font-weight:400 599;font-display:swap;src:url(chakra500.woff2) format('woff2')}
+@font-face{font-family:Chakra;font-style:normal;font-weight:600 800;font-display:swap;src:url(chakra700.woff2) format('woff2')}

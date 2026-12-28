@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hollow Games</title><meta name="description" content="Seven games in one place: a glowing 3D space colony, cyber samurai at war in 3D, a factory on the moon, a 3D kingdom, a skeleton parade, a pixel sandbox and a tap mine.">
+<title>Hollow Games</title><meta name="description" content="Seven games in one place: a living island where you are the god, a glowing 3D space colony, cyber samurai at war in 3D, a factory on the moon, a 3D kingdom, a skeleton parade and a pixel sandbox.">
 <meta name="theme-color" content="#dfe7ff"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Hollow Games">
 <link rel="stylesheet" href="font/font.css">
 <style>
@@ -12,19 +12,21 @@ section b{display:grid;place-items:center;margin-top:auto;background:color-mix(i
 .how{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--a);display:grid;place-items:center;font-size:23px;font-weight:700;box-shadow:0 2px 8px #1f275033}
 .last{grid-column:1/-1;order:-1}.last img{aspect-ratio:2/1}.last h2{font-size:25px}.last p{font-size:17px}.last b{background:var(--a);color:#fff;min-height:54px;font-size:20px}.hi{order:-2}
 #learn{grid-column:1/-1;border:0;font:600 17px/1.2 Fredoka,system-ui,sans-serif;color:#3f3fc4;background:#fff;box-shadow:0 6px 20px #1f27501f;border-radius:22px;min-height:54px;cursor:pointer;order:-1}
-#off{grid-column:1/-1;color:#5a659c;text-align:center;margin:6px 0;font-size:15px}#off[hidden]{display:none}
+#old{grid-column:1/-1;order:9}#old summary{cursor:pointer;color:#5a659c;padding:12px 4px;min-height:44px}#old section{max-width:260px}
+#off{order:10;grid-column:1/-1;color:#5a659c;text-align:center;margin:6px 0;font-size:15px}#off[hidden]{display:none}
 @media(min-width:760px){main{max-width:1040px;grid-template-columns:repeat(4,1fr);gap:18px}.last{grid-column:span 2;grid-row:span 1}section img,.last img{aspect-ratio:auto;flex:1;height:0;min-height:190px}section a>div{flex:none}#learn{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){section:active{transform:none}}
 </style></head><body>
 <main><div class="hi"><i id="bo"></i><div><h1>Hollow Games</h1><p>What do you want to play?</p></div></div>
 <button id="learn">New here? Learn the basics in one minute</button>
+<section style="--a:#d9731f"><a href="god/" id="god"><img src="home/god.jpg" alt="" width="840" height="490"><div><h2>Hand of Sky</h2><p>New! Be a god: make it or break it</p><b>Start</b></div></a></section>
 <section style="--a:#6a5af0"><a href="lightfall/" id="lightfall"><img src="home/lightfall.jpg" alt="" width="840" height="490"><div><h2>Lightfall</h2><p>Space city in 3D</p><b>Start</b></div></a></section>
 <section style="--a:#ff7d3b"><a href="clans/" id="clans"><img src="home/clans.jpg" alt="" width="840" height="490"><div><h2>Lantern Clans</h2><p>Cyber samurai battles</p><b>Start</b></div></a><a class="how" href="clans/#guide" aria-label="How to play Lantern Clans">?</a></section>
 <section style="--a:#d3503c"><a href="moon/" id="moon"><img src="home/moon.jpg" alt="" width="840" height="490"><div><h2>Copper Moon</h2><p>Factory and guns</p><b>Start</b></div></a><a class="how" href="moon/#guide" aria-label="How to play Copper Moon">?</a></section>
 <section style="--a:#2f8f7a"><a href="kingdom.html" id="kingdom"><img src="home/kingdom.jpg" alt="" width="840" height="490"><div><h2>Pumpkin Hollow</h2><p>Build a kingdom</p><b>Start</b></div></a><a class="how" href="kingdom.html#guide" aria-label="How to play Pumpkin Hollow">?</a></section>
 <section style="--a:#d63a76"><a href="parade/" id="parade"><img src="home/parade.jpg" alt="" width="840" height="490"><div><h2>Bone Parade</h2><p>Walk, beat, collect</p><b>Start</b></div></a><a class="how" href="parade/#guide" aria-label="How to play Bone Parade">?</a></section>
 <section style="--a:#2f7fd0"><a href="pocket/" id="pocket"><img src="home/pocket.jpg" alt="" width="840" height="490"><div><h2>Pocket World</h2><p>Play with a tiny world</p><b>Start</b></div></a><a class="how" href="pocket/#guide" aria-label="How to play Pocket World">?</a></section>
-<section style="--a:#b06a2f"><a href="mine/" id="mine"><img src="home/mine.jpg" alt="" width="840" height="490"><div><h2>The empty mine</h2><p>Tap and dig</p><b>Start</b></div></a><a class="how" href="mine/#guide" aria-label="How to play The empty mine">?</a></section>
+<details id="old"><summary>Archive: 1 game</summary><section style="--a:#b06a2f"><a href="mine/" id="mine"><img src="home/mine.jpg" alt="" width="840" height="490"><div><h2>The empty mine</h2><p>Tap and dig</p><b>Start</b></div></a><a class="how" href="mine/#guide" aria-label="How to play The empty mine">?</a></section></details>
 <p id="off" role="status" hidden></p></main>
 <script src="basics.js"></script>
 <script>
@@ -40,7 +42,7 @@ const fill = () => { L.length = 0;
   try { const s = read('copper-moon-save') || read('copper-moon-save-backup'); if (s && s.P) { const n = Object.keys(s.P.won).length, r = s.runs[s.P.last]; if (r || n) show('moon', s.at, `${['First Light', 'Sand Mouth', 'Rust Camp', 'Twin Gates', 'Loud Sky', 'Red Foundry', 'Night Side', 'Heart of Rust'][s.P.last]}${r ? `, wave ${r.wave}` : ''}. ${n} of 8 places are yours.`); } } catch {}
   try { const s = JSON.parse(atob(localStorage.getItem('lightfall-save'))), n = Object.keys(s.b).length; if (n) show('lightfall', s.t, `Planet ${['Ember', 'Frost', 'Verdant', 'Amethyst'][s.planet % 4]}, ${n} ${n === 1 ? 'building' : 'buildings'}, core level ${s.core}.`); } catch {}
   try { const s = read('mine-idle-save') || read('mine-idle-save-backup'); if (s && s.total > 0) show('mine', s.at, `${short(s.ore)} ore in your bag.`); } catch {}
-  for (const [, a] of L) a.parentNode.classList.remove('last'); L.sort((a, b) => b[0] - a[0]); if (L[0]) L[0][1].parentNode.classList.add('last'); };
+  { const i = L.findIndex(q => q[1].id === 'mine'); if (i >= 0) L.splice(i, 1); } for (const [, a] of L) a.parentNode.classList.remove('last'); L.sort((a, b) => b[0] - a[0]); if (L[0]) L[0][1].parentNode.classList.add('last'); };
 fill(); if (!L.length) document.getElementById('lightfall').parentNode.classList.add('last'); addEventListener('pageshow', fill); document.addEventListener('visibilitychange', () => document.hidden || fill());
 }
 document.getElementById('bo').innerHTML = Basics.BO; document.getElementById('learn').onclick = () => Basics.show({ name: 'Hollow Games', goal: 'There are seven games here. They all work the same way, so you only learn this once.', plan: [['Follow the hint', 'Every game tells you the next good step.'], ['Start small', 'Build or train one thing. It makes the next one easier.'], ['Come back later', 'Many games keep working while you are away.']], done: [['Pick a game', null, 1]] });
