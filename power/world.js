@@ -108,7 +108,7 @@ float n=fb(v*1.7+b.z*13.),n3=fb(v*4.+b.z*7.);float d=smoothstep(1.,.1,r+(n-.42)*
 vec3 lit=k*(uSc*l*1.15+uHz*.55*(1.-uSt*.5)+vec3(.03,.028,.034)*uN+pl*(.5+.5*n));float h=b.y;vec3 fire=mix(vec3(.7,.05,.005),vec3(3.4,1.,.12),smoothstep(.2,.7,d*h*1.3));fire=mix(fire,vec3(7.,4.2,1.7),smoothstep(.62,1.05,d*h*1.25));if(k.b>k.r*1.6)fire=fire.bgr*vec3(1.,.8,1.15);
 lit*=mix(1.12,.62,d*(.45+.55*smoothstep(.55,-.6,nn.y+n-.45)));vec3 c=mix(lit,fire,smoothstep(.05,.5,h*d*1.4));gl_FragColor=vec4(c*a,a*(1.-h*.55));}`});
 const puffs = new T.Mesh(pg, pM); puffs.frustumCulled = false; puffs.renderOrder = 5; S.add(puffs);
-const P = [], puff = o => { if (P.length >= (small && !W.rich ? 1300 : PN)) { P[rnd() * PN | 0] = P[P.length - 1]; P.pop(); } o.t = 0; o.a ??= 1; o.r = rnd() * 7; o.w ??= (rnd() - .5) * .6; o.vx ??= 0; o.vy ??= 0; o.vz ??= 0; o.drag ??= .6; o.g ??= 0; o.gr ??= 0; o.s0 = o.s; P.push(o); };
+const P = [], puff = o => { if (P.length >= (small && !W.rich ? 1300 : PN)) { P[rnd() * P.length | 0] = P[P.length - 1]; P.pop(); } o.t = 0; o.a ??= 1; o.r = rnd() * 7; o.w ??= (rnd() - .5) * .6; o.vx ??= 0; o.vy ??= 0; o.vz ??= 0; o.drag ??= .6; o.g ??= 0; o.gr ??= 0; o.s0 = o.s; P.push(o); };
 const smoke = (x, y, z, s, l, c = .2, h = 0, v = 2) => puff({x, y, z, s, gr: s * .55, l: l * (.7 + rnd() * .6), c: [c, c * .96, c * .92], h, vx: (rnd() - .5) * v, vy: v * (.6 + rnd() * .6), vz: (rnd() - .5) * v});
 const spark = (x, y, z, v, c = [4, 1.8, .5], s = .6, l = 1.2, up = 1) => { const a = rnd() * 7, e = rnd() * 1.2, q = v * (.4 + rnd() * .7); puff({x, y, z, s, gr: -s * .3, l: l * (.5 + rnd()), c, k: 2, vx: cos(a) * cos(e) * q, vy: sin(e) * q * up + v * .2, vz: sin(a) * cos(e) * q, g: 16, drag: .25}); };
 
