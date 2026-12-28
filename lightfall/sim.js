@@ -172,7 +172,7 @@ export const isBoss=s=>s.raids%4==3;
 const FK={shade:{hp:2.4,v:13,r:1.6},dart:{hp:1,v:24,r:1.1},hulk:{hp:9,v:8,r:2.8},orb:{hp:1,v:9,r:.9}};
 const foe=(s,Q,k,o={})=>{const a=o.a??Q.rnd()*6.283,d=95,hard=(1+(s.raids+world(s).lv*2)*.17)*(1+(s.core-1)*.09);const f={id:++Q.id,k,x:Math.cos(a)*d,z:Math.sin(a)*d,y:26+Q.rnd()*16,vx:0,vy:0,vz:0,w:Q.rnd()*9,t:0,drain:0,hit:0,to:null,...FK[k],...o};f.hp=f.max=f.hp*(k=='orb'?1:hard);Q.F.push(f);return f};
 export const newRaid=(s,wantBoss=isBoss(s),rnd=Math.random)=>{const Q={F:[],id:0,rnd,t:0,q:[],boss:null,n:0,dead:0,over:0,len:wantBoss?110:60,got:0};const n=s.raids+world(s).lv;
- if(wantBoss){const w=world(s),hp=(95+22*s.boss)*(1+w.lv*.2)*(1+(s.core-1)*.12);Q.boss=foe(s,Q,'boss',{hp:1,v:16,r:6,y:34,name:w.boss,kind:w.kind,spots:[1,1,1],shot:5});Q.boss.hp=Q.boss.max=hp}
+ if(wantBoss){const w=world(s);let guns=0;for(const k in s.b)if(s.b[k][0]=='gun')guns+=gunHit(s,k)/.8;const hp=guns*24+(95+22*s.boss)*(1+w.lv*.2)*(1+(s.core-1)*.12);Q.boss=foe(s,Q,'boss',{hp:1,v:16,r:6,y:34,name:w.boss,kind:w.kind,spots:[1,1,1],shot:5});Q.boss.hp=Q.boss.max=hp}
  else{let c=Math.min(16,3+n);const a=rnd()*6.283;for(let i=0;i<c;i++)Q.q.push([.4+i*(n>5?.7:1.1),n>2&&i%5==4?'hulk':n>1&&i%3==2?'dart':'shade',a+(rnd()-.5)*1.2+(i%2&&n>4?3.14:0)])}
  Q.n=Q.q.length||1;return Q};
 const targets=s=>Object.keys(s.b).filter(k=>!s.b[k][2]&&s.b[k][0]!='gun');
