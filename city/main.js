@@ -180,7 +180,7 @@ const slow = dt => { hudT -= dt; softT -= dt; saveT -= dt; distT -= dt; if (soft
   if (!playing) return; for (const k in pins) if (pins[k].k < t - .001) unpin(k); };
 const marks = () => { if (!playing || follow || photo) { for (const k in pins) unpin(k); return; } if (hint && hint.p && !hint.p.fire && !hint.ok && (hint.s || hint.hot)) pin('hint', cx(hint.p.x), 2, cx(hint.p.y), '', 'pin'); for (const b of G.list()) if (b.fire && !b.help) pin('f' + b.i, cx(b.x) + (b.w - 1) * 8, min(60, (B.D.get(b.i) || {H: 10}).H * .6), cx(b.y) + (b.w - 1) * 8, '', 'pin fire');
   if (stroke && stroke.k == 'lay' && stroke.path) { const c = stroke.path[stroke.path.length - 1]; pin('cost', cx(c % N), 6 + cam.D * .06, cx(c / N | 0), stroke.err || (G.relax ? 'Free' : num(stroke.cost)), 'cost' + (stroke.err ? ' bad' : '')); } else if (ghost && tool) pin('cost', cx(ghost.x) + (ghost.w - 1) * 8, 8 + cam.D * .07, cx(ghost.y) + (ghost.w - 1) * 8, ghost.why || (G.relax ? 'Free' : num(KIND[ghost.k].cost)), 'cost' + (ghost.why ? ' bad' : '')); if (!tool && cam.D > 480 && view == 'none') for (const d of dists) pin('d' + d.k, d.x, 150, d.z, d.n); };
-const loop = now => { requestAnimationFrame(loop); const ms = now - last; last = now; if (test || document.hidden) return; const dt = min(.1, ms / 1000); try { frame(dt); marks(); slow(dt); } catch (e) { if (!loop.n) console.error(e); loop.n = (loop.n || 0) + 1; } W.pace(ms); };
+const loop = now => { requestAnimationFrame(loop); const ms = max(0, now - last); last = now; if (test || document.hidden) return; const dt = cl(ms / 1000, 0, .1); try { frame(dt); marks(); slow(dt); } catch (e) { if (!loop.n) console.error(e); loop.n = (loop.n || 0) + 1; } W.pace(ms); };
 W.onTier = () => { lodT = 0; };
 
 // ---- first picture ----
