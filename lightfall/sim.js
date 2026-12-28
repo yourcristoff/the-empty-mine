@@ -31,27 +31,29 @@ export const value=(s,k,t)=>{const a=rate(s);s.b[k]=[t,1];const v=rate(s)-a;dele
 export const canCrew=(s,t)=>{const c=crew(s);return TYPES[t].crew>=0||c.used-TYPES[t].crew<=c.have};
 export const unlocked=(s,t)=>s.goal>=TYPES[t].at||s.sh>0;
 const any=(s,f)=>Object.keys(s.b).some(k=>f(k,...s.b[k]));
+const top=s=>Object.values(s.b).reduce((a,b)=>Math.max(a,b[1]),0);
+// title, test, reward, how to do it, what to tap, progress
 export const GOALS=[
- ['Build 2 vents',s=>count(s,'vent')>=2,25],
- ['Put a vent beside a blue crystal',s=>any(s,(k,t)=>t=='vent'&&bonus(s,k,t)>=.5),40],
- ['Build homes for more crew',s=>count(s,'hab')>=1,60],
- ['Slam the ground 2 times',s=>s.slams>=2,120],
- ['Build a forge beside a vent',s=>any(s,(k,t)=>t=='forge'&&bonus(s,k,t)>=.4),200],
- ['Expand your land',s=>s.R>=3,500],
- ['Raise the core to level 3',s=>s.core>=3,900],
- ['Build a garden',s=>count(s,'dome')>=1,1500],
- ['Get any building to level 3',s=>any(s,(k,t,l)=>l>=3),4000],
- ['Have 14 buildings',s=>count(s)>=14,9000],
- ['Build a spire',s=>count(s,'spire')>=1,20000],
- ['Turn a storm into power',s=>s.storms>=1,40000],
- ['Expand your land to 4 rings',s=>s.R>=4,90000],
- ['Build a skyport',s=>count(s,'port')>=1,3e5],
- ['Get any building to level 6',s=>any(s,(k,t,l)=>l>=6),1e6],
- ['Make 100K energy a second',s=>rate(s)>=1e5,3e6],
- ['Raise the core to level 9',s=>s.core>=9,2e7],
- ['Expand your land to 5 rings',s=>s.R>=5,5e7],
- ['Have 45 buildings',s=>count(s)>=45,2e8],
- ['Wake a new planet',s=>s.sh>0&&s.planet>0,0]];
+ ['Build 2 vents',s=>count(s,'vent')>=2,25,'Tap Vent below, then tap a glowing tile.','vent',s=>[count(s,'vent'),2]],
+ ['Put a vent beside a blue crystal',s=>any(s,(k,t)=>t=='vent'&&bonus(s,k,t)>=.5),40,'Tap Vent, then the brightest tile next to a blue crystal.','vent',0],
+ ['Build homes for more crew',s=>count(s,'hab')>=1,60,'Machines need crew to run. Homes bring crew.','hab',0],
+ ['Slam the ground 2 times',s=>s.slams>=2,120,'Press the big round Slam button. It refills by itself.','slam',s=>[s.slams,2]],
+ ['Build a forge beside a vent',s=>any(s,(k,t)=>t=='forge'&&bonus(s,k,t)>=.4),200,'Tap Forge, then a tile that touches a vent.','forge',0],
+ ['Expand your land',s=>s.R>=3,500,'Tap Expand, near the end of the row below.','land',0],
+ ['Raise the core to level 3',s=>s.core>=3,900,'Tap Core in the row below. It boosts everything.','core',s=>[s.core,3]],
+ ['Build a garden',s=>count(s,'dome')>=1,1500,'Place it in the middle. Its neighbours make more.','dome',0],
+ ['Get any building to level 3',s=>any(s,(k,t,l)=>l>=3),4000,'Tap a building, then press Level up.','up',s=>[top(s),3]],
+ ['Have 14 buildings',s=>count(s)>=14,9000,'Fill the empty tiles with anything you like.','vent',s=>[count(s),14]],
+ ['Build a spire',s=>count(s,'spire')>=1,20000,'Place it in a crowd. Its neighbours make 80% more.','spire',0],
+ ['Turn a storm into power',s=>s.storms>=1,40000,'A storm is coming. When it hits, press Slam.','slam',0],
+ ['Expand your land to 4 rings',s=>s.R>=4,90000,'Tap Expand, near the end of the row below.','land',s=>[s.R,4]],
+ ['Build a skyport',s=>count(s,'port')>=1,3e5,'Place it beside homes. It makes a lot.','port',0],
+ ['Get any building to level 6',s=>any(s,(k,t,l)=>l>=6),1e6,'Tap a building, then press Level up.','up',s=>[top(s),6]],
+ ['Make 100K energy a second',s=>rate(s)>=1e5,3e6,'Raise the core and level up your best buildings.','core',s=>[rate(s),1e5]],
+ ['Raise the core to level 9',s=>s.core>=9,2e7,'Tap Core in the row below. It boosts everything.','core',s=>[s.core,9]],
+ ['Expand your land to 5 rings',s=>s.R>=5,5e7,'Tap Expand, near the end of the row below.','land',s=>[s.R,5]],
+ ['Have 45 buildings',s=>count(s)>=45,2e8,'Fill the empty tiles with anything you like.','vent',s=>[count(s),45]],
+ ['Wake a new planet',()=>false,0,'Make 20B energy in all. Then tap New planet in the row below.','wake',s=>[s.tot,WAKE]]];
 export const shards=s=>s.tot<WAKE?0:Math.max(1,Math.floor((s.tot/WAKE)**.35*2));
 export const wake=s=>fresh({planet:s.planet+1,sh:s.sh+shards(s),e:400,R:3});
 export const add=(s,v)=>{s.e+=v;s.tot+=v};
