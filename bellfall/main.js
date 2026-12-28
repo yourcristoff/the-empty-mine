@@ -7,7 +7,9 @@ import {U, ARMY, HEROES, LEVELS, LANDS, SP, BASE, ARMOUR, WEAPON, CLOTH, CUPS, C
 import {snd, score, wake, isOn, toggle, rest} from './sound.js';
 const $ = i => document.getElementById(i), qs = new URLSearchParams(location.search), test = qs.has('test'), {abs, min, max, exp, hypot, sign, floor, random: rnd} = Math, coarse = matchMedia('(pointer:coarse)').matches, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY = 'bellfall-save', BK = 'bellfall-battle', load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-let sv = { ...P.fresh(), ...(load(KEY) || {}) }; const keep = () => { sv.at = Date.now(); put(KEY, sv); };
+// a damaged save keeps every part that still makes sense
+const mend = o => { const f = P.fresh(); if (!o || typeof o != 'object') return f; const s = { ...f, ...o }; for (const k in f) if (k != 'cup' && (typeof s[k] != typeof f[k] || s[k] === null || typeof f[k] == 'number' && !isFinite(s[k]) || Array.isArray(f[k]) != Array.isArray(s[k]))) s[k] = f[k]; s.won = max(0, min(16, floor(s.won))); if (s.cup && !Array.isArray(s.cup.t)) s.cup = null; return s; };
+let sv = mend(load(KEY)); const keep = () => { sv.at = Date.now(); put(KEY, sv); };
 const W = makeLook($('v'), { calm, fixed: test }), B = makeBodies(W), cam = W.cam; let G = null, O = null, st = 'home', acc = 0, T = 0, slow = 0, slowT = 0, ts = 1, spd = 1, paused = false, free = 0, camX = 20, camZ = 0, zoom = 1, endT = 0, taleT = 0, saveT = 0, hudT = 0, pics = {}, hintK = '', say1 = 0, demo = 0, still = 0, pan = 0;
 
 // ---- small pictures of every fighter, taken with the real camera ----
