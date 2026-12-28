@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Thornlight</title><meta name="description" content="Living plants against salvage machines in the last garden in space. Plant them, let them grow, and graft any two into a new one.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#07100e"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../font/font.css"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../lightfall/three/three.module.min.js","three/addons/":"../lightfall/three/jsm/"}}</script>
+</head><body class="menu"><div id="v"></div>
+<div id="hud"><div id="top"><div id="dew"><svg viewBox="0 0 24 24"><path d="M12 2.5c4 5 6.5 8.3 6.5 11.7a6.5 6.5 0 0 1-13 0C5.5 10.8 8 7.5 12 2.5z"/></svg><b>0</b></div><div id="pet" aria-label="Petals left"></div><div id="wave"><span></span><i><i></i></i></div><nav><button id="fast" aria-label="Speed">1x</button><button id="stop">Pause</button></nav></div><div id="hint" role="status"></div><div id="boss" hidden><b></b><i><i></i></i></div>
+<div id="tray"><div id="cards"></div><div id="tools"><button id="day" aria-label="Daylight"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Daylight</span></button><button id="dig" aria-label="Dig up a plant"><svg viewBox="0 0 24 24"><path d="M14 4l6 6M17 7l-7 7M7.5 11.5l5 5L9 20c-2 1-4.5 1-5-.5s0-3.5 0-4z"/></svg><span>Dig</span></button></div></div></div>
+<div id="info" hidden></div><div id="say" role="status"><b></b><span></span></div><div class="bar" id="b1"></div><div class="bar" id="b2"></div>
+<div id="tale" hidden><button id="skip">Skip</button><div role="dialog" aria-live="polite"><b></b><p></p><i>Tap to go on</i></div></div>
+<div id="start"><h1>Thornlight</h1><p>The last garden in space is still alive. The machines at the door do not believe it.</p><div><button id="go" class="go" disabled>Growing…</button><button id="home">All games</button></div></div>
+<div id="page" hidden></div><div id="drag" hidden></div>
+<script type="module" src="./main.js"></script><script src="../offline.js"></script><script src="../laptop.js"></script></body></html>
