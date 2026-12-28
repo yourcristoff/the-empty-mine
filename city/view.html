@@ -1,7 +1,0 @@
-<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#000}#v{position:fixed;inset:0}</style><div id=v></div>
-<script type="importmap">{"imports":{"three":"../lightfall/three/three.module.min.js","three/addons/":"../lightfall/three/jsm/"}}</script>
-<script type=module>
-import {makeLook,T} from './look.js';import {makeSim} from './sim.js';import {makeGround} from './ground.js';import {makeBuild} from './build.js';
-import {makeFx} from './fx.js';import {makeMove} from './move.js';window.go=(save,o={})=>{const W=makeLook(document.getElementById('v'));W.still=1;const G=makeSim({map:save.map});G.load(save);for(let i=0;i<(o.steps||0);i++)G.step(.5);const GR=makeGround(W,G);GR.roads();GR.lifts();GR.soft();const B=makeBuild(W,G,GR);B.sync();const fx=makeFx(W),MV=makeMove(W,G,GR,B,fx);window.X={W,G,GR,B,T,fx,MV};for(let i=0;i<60;i++)G.step(.5);};
-window.shot=(h,p,t,o={})=>{const{W,GR,B,MV,fx}=X;W.hour=h;W.wet=o.wet||0;W.rain=o.rain||0;W.fogx=o.fog||0;W.U.uSnow.value=o.snow||0;W.U.uT.value=o.T||20;W.C.fov=o.fov||46;W.C.updateProjectionMatrix();W.C.position.set(...p);W.C.lookAt(...t);W.C.updateMatrixWorld();W.C.matrixWorldInverse.copy(W.C.matrixWorld).invert();const d=Math.hypot(p[0]-t[0],p[1]-t[1],p[2]-t[2]);W.focus.set(...t);W.shX=o.sh||Math.max(90,Math.min(700,d*.9));W.light();B.lod(W.C);GR.lod(W.C);for(let i=0;i<(o.run||30);i++){MV.step(.1,(X.t=(X.t||50)+.1),W.C,W.focus);MV.fumes(.1,W.C);fx.step(.1,W.C)}W.draw();return W.R.info.render.triangles+' tris '+W.R.info.render.calls+' calls'};window.ready=1;
-</script>

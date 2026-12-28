@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hollow Games</title><meta name="description" content="Ten games in one place: living plants against machines in the last garden in space, a side-view army battle, a living island where you are the god, a glowing 3D space colony, cyber samurai at war in 3D, a factory on the moon, a 3D kingdom, a skeleton parade and a pixel sandbox.">
+<title>Hollow Games</title><meta name="description" content="Eleven games in one place: a future city that grows along your roads, living plants against machines in the last garden in space, a side-view army battle, a living island where you are the god, a glowing 3D space colony, cyber samurai at war in 3D, a factory on the moon, a 3D kingdom, a skeleton parade and a pixel sandbox.">
 <meta name="theme-color" content="#07080c"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Hollow Games">
 <link rel="stylesheet" href="font/font.css">
 <style>
@@ -45,6 +45,7 @@ section,section.w{grid-column:span 4;height:clamp(190px,20vw,264px)}section.w{gr
 </style></head><body><div id="room"></div>
 <main><canvas id="dust"></canvas><div class="hi"><h1>Hollow Games</h1><p>What do you want to play?</p></div>
 <button id="learn">New here? Learn the basics in one minute</button>
+<section style="--a:#12906a"><a href="city/" id="city"><img src="home/city.jpg" alt="" width="840" height="490"><div><h2>Everline</h2><p>New! Draw a road and a future city grows along it</p><b>Start</b></div></a></section>
 <section style="--a:#5f9a3a"><a href="thornlight/" id="thornlight"><img src="home/thornlight.jpg" alt="" width="840" height="490"><div><h2>Thornlight</h2><p>New! Living plants against machines, in space</p><b>Start</b></div></a></section>
 <section style="--a:#b5502a"><a href="bellfall/" id="bellfall"><img src="home/bellfall.jpg" alt="" width="840" height="490"><div><h2>Bellfall</h2><p>New! Lead an army down the Long Road</p><b>Start</b></div></a></section>
 <section style="--a:#d9731f"><a href="god/" id="god"><img src="home/god.jpg" alt="" width="840" height="490"><div><h2>Hand of Sky</h2><p>New! Be a god: make it or break it</p><b>Start</b></div></a></section>
@@ -72,6 +73,7 @@ const fill = () => { L.length = 0;
   try { const s = JSON.parse(atob(localStorage.getItem('lightfall-save'))), n = Object.keys(s.b).length; if (n) show('lightfall', s.t, `Planet ${['Ember', 'Frost', 'Verdant', 'Amethyst'][s.planet % 4]}, ${n} ${n === 1 ? 'building' : 'buildings'}, core level ${s.core}.`); } catch {}
   try { const s = read('thornlight-save') || read('thornlight-save-backup'); if (s && s.at) { const n = Object.keys(s.done).length; show('thornlight', s.at, `${n} of 30 levels are safe${s.best ? `, best night: wave ${s.best}` : ''}.`); } } catch {}
   try { const s = read('bellfall-save'); if (s && s.at) show('bellfall', s.at, `${read('bellfall-battle') ? 'Your battle waits. ' : ''}${s.won} of 16 bells ring again.`); } catch {}
+  try { const s = read('everline-last'); if (s && s.at > 9 && s.name) show('city', s.at, `${s.name}, ${s.level || 'city'}, ${short(s.pop)} ${s.pop === 1 ? 'person' : 'people'}.`); } catch {}
   try { const s = read('power-save'); if (s && s.at && (s.story || s.jobsDone || s.xp)) show('power', s.at, s.story < 8 ? `Story ${s.story + 1} of 8, ${Math.floor(s.xp)} charge.` : `The Warden is down. ${s.jobsDone} jobs done.`); } catch {}
   try { const s = read('mine-idle-save') || read('mine-idle-save-backup'); if (s && s.total > 0) show('mine', s.at, `${short(s.ore)} ore in your bag.`); } catch {}
   { const i = L.findIndex(q => q[1].id === 'mine'); if (i >= 0) L.splice(i, 1); } L.sort((a, b) => b[0] - a[0]); stage(L[0] && L[0][1]); };
@@ -80,7 +82,7 @@ const stage = a => { document.body.classList.toggle('new', !a); if (a) a.querySe
   rest.forEach((s, i) => s.classList.toggle('w', wide ? n % 3 === 1 ? i === 0 || i === n - 1 : n % 3 === 2 && i === 0 : i % 3 === 0 || (i === n - 1 && i % 3 === 1))); room.style.backgroundImage = `url(${top.querySelector('img').getAttribute('src')})`; };
 const room = document.getElementById('room'); fill(); matchMedia('(min-width:700px)').addEventListener('change', fill); addEventListener('pageshow', fill); document.addEventListener('visibilitychange', () => document.hidden || fill());
 }
-document.getElementById('learn').onclick = () => Basics.show({ name: 'Hollow Games', goal: 'There are ten games here. They all work the same way, so you only learn this once.', plan: [['Follow the hint', 'Every game tells you the next good step.'], ['Start small', 'Build or train one thing. It makes the next one easier.'], ['Come back later', 'Many games keep working while you are away.']], done: [['Pick a game', null, 1]] });
+document.getElementById('learn').onclick = () => Basics.show({ name: 'Hollow Games', goal: 'There are eleven games here. They all work the same way, so you only learn this once.', plan: [['Follow the hint', 'Every game tells you the next good step.'], ['Start small', 'Build or train one thing. It makes the next one easier.'], ['Come back later', 'Many games keep working while you are away.']], done: [['Pick a game', null, 1]] });
 // tells you when the copy on this phone is complete
 { const e = document.getElementById('off'), say = () => { const s = window.hollowOffline; e.hidden = !s; e.textContent = { saving: 'Saving the games on this phone. Keep this page open for a moment.', ready: 'Saved on this phone. All games work without a signal.', later: 'Not saved yet. Open this page again when you have a signal.', new: 'Updated. All games work without a signal.' }[s] || ''; }; addEventListener('hollow-offline', say); say(); }
 // a little drifting light over the big picture: few dots, slow, and only while you can see it

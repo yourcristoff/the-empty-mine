@@ -5,7 +5,7 @@ const cl = (v, a = 0, b = 1) => max(a, min(b, v)), sm = (a, b, v) => { v = cl((v
 const hs = (x, y) => { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 export const noise = (x, y) => { const i = floor(x), j = floor(y); let f = x - i, g = y - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g); return mix(mix(hs(i, j), hs(i + 1, j), f), mix(hs(i, j + 1), hs(i + 1, j + 1), f), g); };
 export const fbm = (x, y, o = 4) => { let a = .5, s = 0; for (let i = 0; i < o; i++) { s += a * noise(x, y); const t = x * 1.6 + y * 1.2; y = y * 1.6 - x * 1.2; x = t + 7.3; a *= .5; } return s; };
-const ridge = (x, y) => { let a = .5, s = 0; for (let i = 0; i < 5; i++) { s += a * (1 - abs(noise(x, y) * 2 - 1)); const t = x * 1.6 + y * 1.2; y = y * 1.6 - x * 1.2; x = t + 3.1; a *= .5; } return s; };
+const ridge = (x, y) => { let a = .5, s = 0; for (let i = 0; i < 4; i++) { const v = noise(x, y) * 2 - 1; s += a * (1.08 - Math.sqrt(v * v + .012)) * (i > 1 ? .7 : 1); const t = x * 1.6 + y * 1.2; y = y * 1.6 - x * 1.2; x = t + 3.1; a *= .5; } return s; };
 const w = (x, z, k = 60) => (fbm(x / 210 + 5, z / 210 + 9) - .47) * k * 2.6; // bends a straight coast
 
 // land(x, z): metres from the water's edge, more than 0 is land. hill(x, z): height of the hills. EZ: the row where the old highway comes in from the west.

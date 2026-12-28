@@ -12,7 +12,7 @@ float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract(
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
 vec3 hue(float h){return clamp(abs(fract(h+vec3(0.,.667,.333))*6.-3.)-1.,0.,1.);}
-vec3 skyc(vec3 v){float y=max(v.y,0.),m=max(dot(v,uSun),0.);vec3 c=mix(uHz,uZn,pow(y,.46));c+=uSunC*(pow(m,6.)*.05+pow(m,48.)*.10)*(1.-uRain*.8);return c;}
+vec3 skyc(vec3 v){float y=max(v.y,0.),m=max(dot(v,uSun),0.);vec3 c=mix(uHz,uZn,pow(y,.40));c+=uSunC*(pow(m,6.)*.05+pow(m,48.)*.10)*(1.-uRain*.8);return c;}
 vec3 fogc(vec3 v){float m=max(dot(v,uSun),0.);return uFc+uSunC*(pow(m,5.)*.075)*(1.-uRain*.8);}
 vec3 air(vec3 c,vec3 p){vec3 d=p-uCam;float l=length(d);vec3 v=d/l;float y0=max(uCam.y,0.),y1=max(p.y,0.),dy=y1-y0,ym=(y0+y1)*.5,a,b;if(abs(dy)<1.5){a=exp(-ym/260.);b=exp(-ym/26.);}else{a=(exp(-y0/260.)-exp(-y1/260.))*260./dy;b=(exp(-y0/26.)-exp(-y1/26.))*26./dy;}
 float od=l*(uHaze*abs(a)+uMist*abs(b));return mix(c,fogc(v),1.-exp(-od));}
@@ -49,7 +49,7 @@ vec3 lit(vec3 a,vec3 n,vec3 p,float ao,float s){return a*(uSunC*max(dot(n,uSun),
 float ggx(vec3 n,vec3 v,vec3 l,float r){vec3 h=normalize(v+l);float a=r*r,d=max(dot(n,h),0.);d=d*d*(a*a-1.)+1.;return a*a/(3.14*d*d+1e-5);}
 `;
 const KEY = [ // hour, straight up, horizon, sun colour, haze
-  [0, .006, .012, .032, .022, .030, .058, .12, .18, .33, 1.2], [4.6, .008, .014, .04, .045, .04, .06, .05, .07, .13, 1.2], [5.5, .035, .065, .18, .30, .18, .17, 1.1, .42, .16, 1.6], [6.4, .075, .17, .42, .66, .43, .33, 3.6, 1.85, .85, 1.55], [8, .11, .27, .6, .6, .6, .62, 4, 3, 2, 1.3], [12, .085, .24, .62, .42, .56, .74, 4.4, 4, 3.4, .9], [16, .1, .24, .56, .56, .56, .56, 4.3, 3.3, 2.2, 1], [18, .08, .17, .43, .72, .46, .31, 4.1, 2.15, .9, 1.35], [19, .04, .07, .22, .60, .25, .16, 2.2, .72, .24, 1.4], [19.9, .014, .02, .068, .13, .068, .085, .06, .08, .15, 1.3], [21.2, .007, .013, .036, .028, .034, .066, .11, .165, .3, 1.2], [24, .006, .012, .032, .022, .030, .058, .12, .18, .33, 1.2]];
+  [0, .009, .018, .046, .034, .044, .080, .17, .25, .43, 1.3], [4.6, .008, .014, .04, .045, .04, .06, .05, .07, .13, 1.2], [5.5, .035, .065, .18, .30, .18, .17, 1.1, .42, .16, 1.6], [6.4, .075, .17, .42, .66, .43, .33, 3.6, 1.85, .85, 1.55], [8, .09, .26, .68, .58, .62, .70, 4.6, 3.5, 2.4, 1.05], [12, .07, .23, .70, .42, .60, .84, 5, 4.6, 3.9, .75], [16, .085, .24, .64, .56, .58, .62, 4.9, 3.8, 2.5, .85], [18, .085, .19, .52, .72, .46, .31, 4.1, 2.15, .9, 1.35], [19, .038, .078, .27, .50, .27, .24, 2.0, .92, .44, 1.2], [19.9, .014, .02, .068, .13, .068, .085, .06, .08, .15, 1.3], [21.2, .010, .019, .049, .040, .046, .084, .16, .24, .40, 1.3], [24, .009, .018, .046, .034, .044, .080, .17, .25, .43, 1.3]];
 
 export function makeLook(host) {
   const R = new T.WebGLRenderer({antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false}); host.append(R.domElement);
@@ -102,7 +102,7 @@ c=mix(c,c*c*(3.-2.*c),.22);c=mix(c,c*vec3(.93,1.,1.07)+vec3(0.,.003,.008),(1.-sm
     // cut everything under the mirror
     pl.set(new T.Vector3(0, 1, 0), -Y - .02).applyMatrix4(MC.matrixWorldInverse); cp.set(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant); const p = MC.projectionMatrix, e = p.elements; qv.set((Math.sign(cp.x) + e[8]) / e[0], (Math.sign(cp.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); cp.multiplyScalar(2 / cp.dot(qv)); e[2] = cp.x; e[6] = cp.y; e[10] = cp.z + 1; e[14] = cp.w; MC.projectionMatrixInverse.copy(p).invert();
     U.uMirM.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(C.projectionMatrix).multiply(MC.matrixWorldInverse); // looks up with the untouched lens
-    const g = R.getContext(); const cam = U.uCam.value.clone(); U.uCam.value.copy(MC.position); skyM.uniforms.uLow.value = 0; g.frontFace(g.CW); W.flip(true); R.setRenderTarget(mir); R.render(S, MC); W.flip(false); U.uCam.value.copy(cam); U.uMirOn.value = 1; };
+    const cam = U.uCam.value.clone(); U.uCam.value.copy(MC.position); skyM.uniforms.uLow.value = 0; W.flip(true); R.setRenderTarget(mir); R.render(S, MC); W.flip(false); U.uCam.value.copy(cam); U.uMirOn.value = 1; };
   const flips = []; W.flips = flips; W.flip = on => { for (const m of flips) m.side = on ? T.BackSide : T.FrontSide; skyM.side = on ? T.FrontSide : T.BackSide; };
   MC.layers.set(0);
 
@@ -112,8 +112,8 @@ c=mix(c,c*c*(3.-2.*c),.22);c=mix(c,c*vec3(.93,1.,1.07)+vec3(0.,.003,.008),(1.-sm
     const H = W.hour, k = KEY; let i = 0; while (k[i + 1][0] < H) i++; const a = k[i], b = k[i + 1], f = sm(a[0], b[0], H), g = n => mix(a[n], b[n], f), rn = W.rain, dim = 1 - rn * .55;
     const el = (H - 5.6) / 13.4 * PI, day = H > 5.3 && H < 19.4; if (day) sd.set(-cos(el) * .82, max(.055, sin(el) * .86), .42 + .25 * sin(el)).normalize(); else sd.set(-.45, .62, -.55).normalize(); U.uSun.value.copy(sd);
     U.uSunC.value.setRGB(g(7) * (1 - rn * .86), g(8) * (1 - rn * .86), g(9) * (1 - rn * .84)); const gy = (g(4) + g(5) + g(6)) / 3; U.uZn.value.setRGB(mix(g(1), gy * .5, rn * .85) * dim, mix(g(2), gy * .54, rn * .85) * dim, mix(g(3), gy * .62, rn * .85) * dim); U.uHz.value.setRGB(mix(g(4), gy * .9, rn * .8) * dim, mix(g(5), gy, rn * .8) * dim, mix(g(6), gy * 1.1, rn * .8) * dim);
-    const n = U.uN.value = 1 - sm(5.2, 6.9, H) * (1 - sm(17.9, 19.7, H)); U.uFc.value.copy(U.uHz.value).lerp(U.uZn.value, .18); if (n > 0) { U.uFc.value.r += .020 * n * W.cityGlow; U.uFc.value.g += .014 * n * W.cityGlow; U.uFc.value.b += .012 * n * W.cityGlow; U.uHz.value.r += .022 * n * W.cityGlow; U.uHz.value.g += .013 * n * W.cityGlow; }
-    U.uHaze.value = .00019 * g(10) * (1 + rn * 2.2) * (1 + W.fogx * 2); const dawn = sm(4.6, 5.8, H) * (1 - sm(7.2, 9, H)); U.uMist.value = (.0016 * dawn + W.fogx * .008 + rn * .0008) * W.mistK; U.uRain.value = rn; U.uWet.value = W.wet; fin.uniforms.ev.value = W.ev * mix(1.12 + dawn * .22 + sm(17, 18.6, H) * (1 - n) * .15, 1.7, n) * (1 + rn * .25 * (1 - n)); fin.uniforms.bk.value = mix(.10, .22, n); };
+    const n = U.uN.value = 1 - sm(5.2, 6.9, H) * (1 - sm(17.9, 19.7, H)); U.uFc.value.copy(U.uHz.value).lerp(U.uZn.value, .18 + .27 * sm(17.8, 19, H) * (1 - sm(19.6, 20.5, H))); if (n > 0) { U.uFc.value.r += .034 * n * W.cityGlow; U.uFc.value.g += .024 * n * W.cityGlow; U.uFc.value.b += .020 * n * W.cityGlow; U.uHz.value.r += .022 * n * W.cityGlow; U.uHz.value.g += .013 * n * W.cityGlow; }
+    U.uHaze.value = .00019 * g(10) * (1 + rn * 2.2) * (1 + W.fogx * 2); const dawn = sm(4.6, 5.8, H) * (1 - sm(7.2, 9, H)); U.uMist.value = (.0010 * dawn + W.fogx * .008 + rn * .0008) * W.mistK; U.uRain.value = rn; U.uWet.value = W.wet; fin.uniforms.ev.value = W.ev * mix(1.12 + dawn * .6 + sm(16.8, 18.6, H) * (1 - n) * .35, 1.7, n) * (1 + rn * .25 * (1 - n)); fin.uniforms.bk.value = mix(.10, .22, n); };
   W.cityGlow = 0; W.mistK = 1;
   const shadow = () => { const X = W.shX, c = sun.shadow.camera; c.left = -X; c.right = X; c.top = X; c.bottom = -X; c.updateProjectionMatrix(); const st = 2 * X / sz; sun.position.copy(U.uSun.value).multiplyScalar(1200); sun.target.position.set(0, 0, 0); sun.updateMatrixWorld(); tmp.copy(foc); const m = new T.Matrix4().lookAt(sun.position, sun.target.position, new T.Vector3(0, 1, 0)), im = m.clone().invert(); tmp.applyMatrix4(im); tmp.x = round(tmp.x / st) * st; tmp.y = round(tmp.y / st) * st; tmp.applyMatrix4(m); sun.target.position.copy(tmp); sun.position.add(tmp); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); sun.shadow.bias = -.0006 - X * .0000012; sun.shadow.normalBias = .12 + X * .0021; R.shadowMap.needsUpdate = true; };
   W.cityGlow = 0;
@@ -128,7 +128,7 @@ c=mix(c,c*c*(3.-2.*c),.22);c=mix(c,c*vec3(.93,1.,1.07)+vec3(0.,.003,.008),(1.-sm
     fin.uniforms.t.value = main.texture; fin.uniforms.b.value = prev.texture; fin.uniforms.dp.value = main.depthTexture; pass(fin, null); };
   // ---- keeps it smooth: fewer pixels when the phone is slow ----
   let ema = 16, hold = 0, good = 0; W.pace = ms => { if (W.still || W.fixTier != null || ms > 400) return; ema += (min(ms, 120) - ema) * .05; hold += ms; if (hold < 2500) return; if (ema > 27 && W.tier < 4) { W.tier++; hold = 0; ema = 18; good = -2; W.size(); W.onTier && W.onTier(); } else if (ema < 12.5 && W.tier > (small ? 1 : 0)) { good++; hold = 0; if (good > 6) { good = -20; W.tier--; W.size(); W.onTier && W.onTier(); } } else hold = 1500; };
-  W.dispose = () => {}; W.main = () => main; W.size(); addEventListener('resize', () => { if (!W.shot) W.size(); });
+  W.mirT = () => mir; W.main = () => main; W.size(); addEventListener('resize', () => { if (!W.shot) W.size(); });
   W.ia = (n, k) => { const t = new T.InstancedBufferAttribute(new Float32Array(n * k), k); t.setUsage(T.DynamicDrawUsage); return t; };
   return W;
 }

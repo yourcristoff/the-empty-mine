@@ -193,7 +193,7 @@ export function makeSim(o = {}) {
 
   // ---- things that happen ----
   const near = (b, R, f) => { for (const o of list()) if (o != b && hypot(o.x - b.x, o.y - b.y) < R) f(o); };
-  G.burn = b => { if (b && !b.fire && B.has(b.i)) { b.fire = .05; say('fire', b); } };
+  G.burn = b => { if (b && !b.fire && B.has(b.i)) { b.fire = .25; say('fire', b); } };
   G.help = b => { if (b.fire && !b.help) { b.help = 3.2; say('help', b); return true; } return false; };
   const EV = {
     storm: {n: 'A big storm is coming', t: 'Lightning can start fires. Tap a fire to send help.', lv: 2, len: 50, bad: 1},
@@ -218,7 +218,7 @@ export function makeSim(o = {}) {
         if (e.k == 'quake' && e.t > 2 && rnd() < .3 * half) { const b = any(); if (b && b.z) { if (rnd() < .35) ruin(b, 'quake'); else if (rnd() < .4) G.burn(b); } }
         if (e.k == 'rock' && e.t > 5 && !e.hit) { e.hit = 1; const b0 = {x: e.x, y: e.y}; say('boom', e); for (const b of A.slice()) if (hypot(b.x - e.x, b.y - e.y) < 3.2 * (half < 1 ? .6 : 1)) { if (b.z) ruin(b, 'rock'); } else if (b.z && hypot(b.x - e.x, b.y - e.y) < 5.5 && rnd() < .4 * half) G.burn(b); } }
       if (e.t > e.len) { G.ev = null; say('over', e); } }
-    for (const b of list().slice()) if (b.fire) { const c = C(b.x, b.y), sf = cov.safe[c]; if (b.help) { b.help -= dt; if (b.help <= .4) { b.fire -= dt * .55; b.help = .4; } } else b.fire += dt * (.03 - sf * .07); if (b.fire <= 0) { b.fire = 0; b.help = 0; say('out', b); G.saved = (G.saved || 0) + 1; } else if (b.fire >= 1) { near(b, 2.6, o => { if (o.z && !o.fire && rnd() < .22 * half) G.burn(o); }); ruin(b, 'fire'); } }
+    for (const b of list().slice()) if (b.fire) { const c = C(b.x, b.y), sf = cov.safe[c]; if (b.help) { b.help -= dt; if (b.help <= .4) { b.fire -= dt * .55; b.help = .4; } } else b.fire += dt * (.026 - sf * .044); if (b.fire <= 0) { b.fire = 0; b.help = 0; say('out', b); G.saved = (G.saved || 0) + 1; } else if (b.fire >= 1) { near(b, 2.6, o => { if (o.z && !o.fire && rnd() < .22 * half) G.burn(o); }); ruin(b, 'fire'); } }
   };
   const L_near = (b, R) => { for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) if (inn(b.x + i, b.y + j) && L[C(b.x + i, b.y + j)] == 1) return true; return false; };
   const ruin = (b, why) => { say('ruin', {b, why}); drop(b, why); G.lost = (G.lost || 0) + 1; };
