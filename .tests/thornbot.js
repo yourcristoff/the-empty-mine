@@ -21,7 +21,7 @@ const play = (o, opt, seed) => { const S = game(o, {...opt, seed}), H = opt.hand
   return S; };
 const run = (name, o, opt) => { let w = 0, p = 0, t = 0, at = []; for (let s = 1; s <= runs; s++) { const S = play(o, opt, s * 77); if (S.over > 0) { w++; p += S.petals; } else at.push(S.wave); t += S.t; } console.log(name.padEnd(24), `won ${w}/${runs}`, `petals ${(p / (w || 1)).toFixed(1)}`, `${(t / runs / 60).toFixed(1)} min`, at.length ? 'lost at wave ' + at.join(' ') : ''); };
 for (const l of LV.slice(a, b + 1)) { const K = owned(l.i), n = 6 + (l.i > 17 ? 1 : 0) + (l.i > 24 ? 1 : 0), u = Math.min(3, l.i / 8 | 0), lv = Object.fromEntries(K.map(k => [k, 1 + Math.min(3, l.i / 7 | 0)])); run(`${l.i + 1} ${l.n}`, l, {hand: hand(l, K, n), up: {start: u, drip: u, cards: u, soil: u, day: u}, lv, own: {dew2: l.i > 14, grow: l.i > 17, petal: l.i > 18}}); }
-if (mode === 'bonus') { for (const x of BONUS) { const o = {...x, f: x.f.split(' '), i: 50}; run('bonus ' + x.n, o, {hand: hand(o, owned(x.at), 6), up: {start: 1, drip: 1}}); }
+if (mode === 'bonus') { for (const x of BONUS) { const o = {...x, f: x.f.split(' '), i: 50}; run('bonus ' + x.n, o, {hand: x.rule === 'deal' ? [] : hand(o, owned(x.at), 6), up: {start: 1, drip: 1}}); }
 }
 if (mode === 'endless') { run('endless', {n: 'e', w: 1e9, b: 2, k: .7, endless: 1, f: ['picker'], i: 60}, {hand: hand({f: 'hauler skitter bubbler kite'.split(' ')}, owned(30), 8), up: {start: 3, drip: 3, cards: 3, soil: 3}, lv: Object.fromEntries(Object.keys(P).map(k => [k, 3])), own: {dew2: 1, grow: 1, petal: 1}}); }
 })();
