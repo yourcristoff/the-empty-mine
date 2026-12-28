@@ -1,25 +1,32 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hollow Games</title><meta name="description" content="Seven games in one place: a glowing 3D space colony, animal clans at war, a factory on the moon, a 3D kingdom, a skeleton parade, a pixel sandbox and a tap mine.">
-<meta name="theme-color" content="#3f7f8c"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Hollow Games">
+<title>Hollow Games</title><meta name="description" content="Seven games in one place: a glowing 3D space colony, cyber samurai at war in 3D, a factory on the moon, a 3D kingdom, a skeleton parade, a pixel sandbox and a tap mine.">
+<meta name="theme-color" content="#dfe7ff"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Hollow Games">
 <link rel="stylesheet" href="font/font.css">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom));font:500 17px/1.25 Alegreya,Georgia,serif;font-variant-numeric:lining-nums;color:#3a2433;background:linear-gradient(#3f7f8c,#f3b48a 62%,#f9dba6) fixed;-webkit-tap-highlight-color:transparent}
-main{max-width:440px;margin:auto;display:grid;gap:12px}h1{margin:0 4px 2px;font-size:32px;line-height:1.05;font-weight:800;color:#fff;text-shadow:0 2px 8px #2a163866}
-section{background:#fdeed8;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px #2a163840}a{display:block;color:inherit;text-decoration:none}.how{margin:0 14px 13px;min-height:46px;display:grid;place-items:center;border-radius:14px;background:#f0d8b4;font-weight:700}a:active{transform:scale(.985)}a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-img{display:block;width:100%;height:auto;aspect-ratio:840/330;object-fit:cover;background:#cfe6c9}a>div{padding:10px 14px 13px;display:flex;gap:10px;align-items:center}a span{flex:1;min-width:0}h2{margin:0;font-size:22px;line-height:1.1;font-weight:800}p{margin:2px 0 0;line-height:1.2}
-b{flex:none;background:#2f6d6a;color:#fff;border-radius:14px;min-height:46px;padding:0 17px;display:grid;place-items:center;font-size:18px;font-weight:700}.last b{background:#b8452f}
-@media(min-width:900px){main{max-width:900px;grid-template-columns:repeat(2,1fr)}h1{grid-column:1/-1}}
-#off{color:#fff;background:#2a1638b0;border-radius:14px;padding:11px 16px;text-align:center;font-weight:700}#off[hidden]{display:none}h1~#off{grid-column:1/-1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;padding:calc(16px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));font:500 16px/1.25 Fredoka,system-ui,sans-serif;color:#1f2750;background:linear-gradient(#dfe7ff,#f1ebff 45%,#ffe9ee) fixed;-webkit-user-select:none;user-select:none}
+main{max-width:460px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.hi{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:2px 4px}.hi>i{width:74px;height:74px;flex:none;--bs:#5a5be8}h1{margin:0;font-size:29px;line-height:1.05;font-weight:700}.hi p{margin:4px 0 0;color:#5a659c;font-size:17px}
+section{position:relative;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 6px 20px #1f27501f}a{display:block;color:inherit;text-decoration:none}section>a:first-child{height:100%;display:flex;flex-direction:column}section:active{transform:scale(.98)}a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2px;border-radius:26px}
+img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#dfe7ff}a>div{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column}h2{margin:0;font-size:19px;line-height:1.1;font-weight:700}section p{margin:3px 0 10px;line-height:1.2;color:#5a659c;font-size:15px}
+section b{display:grid;place-items:center;margin-top:auto;background:color-mix(in srgb,var(--a) 14%,#fff);color:color-mix(in srgb,var(--a) 72%,#1f2750);border-radius:16px;min-height:44px;font-size:17px;font-weight:700}
+.how{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--a);display:grid;place-items:center;font-size:23px;font-weight:700;box-shadow:0 2px 8px #1f275033}
+.last{grid-column:1/-1;order:-1}.last img{aspect-ratio:2/1}.last h2{font-size:25px}.last p{font-size:17px}.last b{background:var(--a);color:#fff;min-height:54px;font-size:20px}.hi{order:-2}
+#learn{grid-column:1/-1;border:0;font:600 17px/1.2 Fredoka,system-ui,sans-serif;color:#3f3fc4;background:#fff;box-shadow:0 6px 20px #1f27501f;border-radius:22px;min-height:54px;cursor:pointer;order:-1}
+#off{grid-column:1/-1;color:#5a659c;text-align:center;margin:6px 0;font-size:15px}#off[hidden]{display:none}
+@media(min-width:760px){main{max-width:1040px;grid-template-columns:repeat(4,1fr);gap:18px}.last{grid-column:span 2;grid-row:span 1}section img,.last img{aspect-ratio:auto;flex:1;height:0;min-height:190px}section a>div{flex:none}#learn{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){section:active{transform:none}}
 </style></head><body>
-<main><h1>Pick a game</h1>
-<section><a href="lightfall/" id="lightfall"><img src="home/lightfall.jpg" alt="" width="840" height="490"><div><span><h2>Lightfall</h2><p>New! Build a glowing space colony in 3D, slam the ground, eat storms, wake new planets.</p></span><b>Start</b></div></a></section>
-<section><a href="clans/" id="clans"><img src="home/clans.jpg" alt="" width="840" height="490"><div><span><h2>Lantern Clans</h2><p>New! Lead a clan of animals. Train villagers, mix their skills, break the enemy hall.</p></span><b>Start</b></div></a><a class="how" href="clans/#guide">How to play</a></section>
-<section><a href="moon/" id="moon"><img src="home/moon.jpg" alt="" width="840" height="490"><div><span><h2>Copper Moon</h2><p>New! Draw belts with your finger, build factories, feed your guns, hold out.</p></span><b>Start</b></div></a><a class="how" href="moon/#guide">How to play</a></section>
-<section><a href="kingdom.html" id="kingdom"><img src="home/kingdom.jpg" alt="" width="840" height="490"><div><span><h2>Pumpkin Hollow</h2><p>Build a kingdom with a story: 24 chapters, your own hero, an army and a council.</p></span><b>Start</b></div></a><a class="how" href="kingdom.html#guide">How to play</a></section>
-<section><a href="parade/" id="parade"><img src="home/parade.jpg" alt="" width="840" height="490"><div><span><h2>Bone Parade</h2><p>You are a tiny necromancer. Whoever you beat joins your parade, levels up and evolves.</p></span><b>Start</b></div></a><a class="how" href="parade/#guide">How to play</a></section>
-<section><a href="pocket/" id="pocket"><img src="home/pocket.jpg" alt="" width="840" height="490"><div><span><h2>Pocket World</h2><p>A tiny sandbox. Rule it from above, or be reborn in it with a cheat skill.</p></span><b>Start</b></div></a><a class="how" href="pocket/#guide">How to play</a></section>
-<section><a href="mine/" id="mine"><img src="home/mine.jpg" alt="" width="840" height="490"><div><span><h2>The empty mine</h2><p>Tap, hire helpers, lead trips into the dark and beat bosses.</p></span><b>Start</b></div></a><a class="how" href="mine/#guide">How to play</a></section><p id="off" role="status" hidden></p></main>
+<main><div class="hi"><i id="bo"></i><div><h1>Hollow Games</h1><p>What do you want to play?</p></div></div>
+<button id="learn">New here? Learn the basics in one minute</button>
+<section style="--a:#6a5af0"><a href="lightfall/" id="lightfall"><img src="home/lightfall.jpg" alt="" width="840" height="490"><div><h2>Lightfall</h2><p>Space city in 3D</p><b>Start</b></div></a></section>
+<section style="--a:#ff7d3b"><a href="clans/" id="clans"><img src="home/clans.jpg" alt="" width="840" height="490"><div><h2>Lantern Clans</h2><p>Cyber samurai battles</p><b>Start</b></div></a><a class="how" href="clans/#guide" aria-label="How to play Lantern Clans">?</a></section>
+<section style="--a:#d3503c"><a href="moon/" id="moon"><img src="home/moon.jpg" alt="" width="840" height="490"><div><h2>Copper Moon</h2><p>Factory and guns</p><b>Start</b></div></a><a class="how" href="moon/#guide" aria-label="How to play Copper Moon">?</a></section>
+<section style="--a:#2f8f7a"><a href="kingdom.html" id="kingdom"><img src="home/kingdom.jpg" alt="" width="840" height="490"><div><h2>Pumpkin Hollow</h2><p>Build a kingdom</p><b>Start</b></div></a><a class="how" href="kingdom.html#guide" aria-label="How to play Pumpkin Hollow">?</a></section>
+<section style="--a:#d63a76"><a href="parade/" id="parade"><img src="home/parade.jpg" alt="" width="840" height="490"><div><h2>Bone Parade</h2><p>Walk, beat, collect</p><b>Start</b></div></a><a class="how" href="parade/#guide" aria-label="How to play Bone Parade">?</a></section>
+<section style="--a:#2f7fd0"><a href="pocket/" id="pocket"><img src="home/pocket.jpg" alt="" width="840" height="490"><div><h2>Pocket World</h2><p>Play with a tiny world</p><b>Start</b></div></a><a class="how" href="pocket/#guide" aria-label="How to play Pocket World">?</a></section>
+<section style="--a:#b06a2f"><a href="mine/" id="mine"><img src="home/mine.jpg" alt="" width="840" height="490"><div><h2>The empty mine</h2><p>Tap and dig</p><b>Start</b></div></a><a class="how" href="mine/#guide" aria-label="How to play The empty mine">?</a></section>
+<p id="off" role="status" hidden></p></main>
+<script src="basics.js"></script>
 <script>
 // This page only reads the saves to show where you left off. It never changes them.
 {
@@ -33,9 +40,10 @@ const fill = () => { L.length = 0;
   try { const s = read('copper-moon-save') || read('copper-moon-save-backup'); if (s && s.P) { const n = Object.keys(s.P.won).length, r = s.runs[s.P.last]; if (r || n) show('moon', s.at, `${['First Light', 'Sand Mouth', 'Rust Camp', 'Twin Gates', 'Loud Sky', 'Red Foundry', 'Night Side', 'Heart of Rust'][s.P.last]}${r ? `, wave ${r.wave}` : ''}. ${n} of 8 places are yours.`); } } catch {}
   try { const s = JSON.parse(atob(localStorage.getItem('lightfall-save'))), n = Object.keys(s.b).length; if (n) show('lightfall', s.t, `Planet ${['Ember', 'Frost', 'Verdant', 'Amethyst'][s.planet % 4]}, ${n} ${n === 1 ? 'building' : 'buildings'}, core level ${s.core}.`); } catch {}
   try { const s = read('mine-idle-save') || read('mine-idle-save-backup'); if (s && s.total > 0) show('mine', s.at, `${short(s.ore)} ore in your bag.`); } catch {}
-  for (const [, a] of L) a.classList.remove('last'); L.sort((a, b) => b[0] - a[0]); if (L[0]) L[0][1].classList.add('last'); };
-fill(); addEventListener('pageshow', fill); document.addEventListener('visibilitychange', () => document.hidden || fill());
+  for (const [, a] of L) a.parentNode.classList.remove('last'); L.sort((a, b) => b[0] - a[0]); if (L[0]) L[0][1].parentNode.classList.add('last'); };
+fill(); if (!L.length) document.getElementById('lightfall').parentNode.classList.add('last'); addEventListener('pageshow', fill); document.addEventListener('visibilitychange', () => document.hidden || fill());
 }
+document.getElementById('bo').innerHTML = Basics.BO; document.getElementById('learn').onclick = () => Basics.show({ name: 'Hollow Games', goal: 'There are seven games here. They all work the same way, so you only learn this once.', plan: [['Follow the hint', 'Every game tells you the next good step.'], ['Start small', 'Build or train one thing. It makes the next one easier.'], ['Come back later', 'Many games keep working while you are away.']], done: [['Pick a game', null, 1]] });
 // tells you when the copy on this phone is complete
 { const e = document.getElementById('off'), say = () => { const s = window.hollowOffline; e.hidden = !s; e.textContent = { saving: 'Saving the games on this phone. Keep this page open for a moment.', ready: 'Saved on this phone. All games work without a signal.', later: 'Not saved yet. Open this page again when you have a signal.', new: 'Updated. All games work without a signal.' }[s] || ''; }; addEventListener('hollow-offline', say); say(); }
 </script><script src="offline.js"></script></body></html>
