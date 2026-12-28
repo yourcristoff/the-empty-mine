@@ -7,7 +7,7 @@ export const FINE = .72, BAD = .36, OUT = .08; // well: 1 is fine. Under these: 
 const GOLD = [2.5, 1.55, .5], LEAF = [.75, 2.3, .95];
 const LINE = {ask: ['Are you okay?', 'Stay with me.', 'I have got you.', 'Breathe slowly.'], call: ['Call an ambulance!', 'We need a doctor here!'], up: ['Thank you, I can walk.', 'I will be all right.'], well: ['You healed me!', 'I feel like new!', 'Thank you so much!', 'How did you do that?'], know: ['You healed me, remember?', 'My friend!', 'That is the one who healed me!'], bad: ['Not you again!', 'Stay away from me!', 'That one hurt me!'], pain: ['My arm...', 'I need to sit down.', 'It hurts.'], weak: ['I feel so weak...', 'What did you do to me?', 'My legs...']};
 
-export const makeCare = POW => { const {W, me, D} = g, S = W.S, hands = g.hands, up = k => 1 + .25 * (g.lvl[k] || 0);
+export const makeCare = POW => { const {W, me, D} = g, S = W.S, hands = g.hands, up = k => (1 + .25 * (g.lvl[k] || 0)) * g.pw(k);
   // ---- a straight line of energy with lights that run along it, from a to b ----
   const cg = new T.PlaneGeometry(1, 2, 48, 1).translate(.5, 0, 0), cords = [0, 1, 2, 3].map(() => { const m = new T.Mesh(cg, new T.ShaderMaterial({transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, uniforms: {uT: W.U.uT, A: {value: V()}, B: {value: V()}, c: {value: V()}, k: {value: 0}, L: {value: 1}},
     vertexShader: 'uniform vec3 A,B;uniform float k;varying vec2 q;void main(){vec3 p=mix(A,B,position.x);float d=distance(p,cameraPosition);vec3 s=normalize(cross(B-A,p-cameraPosition)+1e-5);q=position.xy;gl_Position=projectionMatrix*viewMatrix*vec4(p+s*position.y*(.13+d*.0045)*(.4+.6*k),1.);}',
@@ -20,7 +20,7 @@ vec3 o=w*core*(.55+1.5*run+1.3*run2)+c*in2*(.16+.5*run)+c*glow*(.05+.12*run+.16*
   // ---- how somebody feels ----
   const man = b => b.k == 'man' && !b.dead, open = b => man(b) && !b.brave && !b.keep && !b.crew, isOut = b => man(b) && !b.walk && b.rest && !b.held && b.well <= OUT;
   const harm0 = (b, n) => g.harmRep(b, n); g.known = [];
-  const know = (b, m) => { b.mem = m; const o = g.known.find(q => q.pal == b.pal); if (o) o.m = m; else { g.known.push({mk: b.mk, s: b.s, m, pal: b.pal}); if (g.known.length > 8) g.known.shift(); } };
+  const know = (b, m) => { if (m == 1 && b.mem != 1) g.healedN = (g.healedN || 0) + 1; b.mem = m; const o = g.known.find(q => q.pal == b.pal); if (o) o.m = m; else { g.known.push({mk: b.mk, s: b.s, m, pal: b.pal, nm: b.nm}); if (g.known.length > 8) g.known.shift(); } }; g.know = know;
   g.harm = (b, n) => { harm0(b, n); if (!open(b) || g.trial?.()) return; const w = b.well ?? 1; b.well = max(.03, w - n * .24); g.heat = (g.heat || 0) + n * .5; if (w - b.well > .02 && b.mem != -1) know(b, -1); if (w >= FINE && b.well < FINE && rnd() < .6) g.talk(b, pickOf(LINE.pain)); };
   const near = (R, ok) => { const A = g.aim(); let best = A.hit && ok(A.hit) && A.hit.p.distanceTo(me.p) < R ? A.hit : null, bs = 1e9; if (!best) for (const b of D) { if (!ok(b)) continue; const d = b.p.distanceTo(me.p); if (d > R) continue; const w = v2.copy(b.p).sub(W.C.position).normalize().dot(A.d); if (w < .8 && d > 3) continue; const s = d + (1 - w) * 60 - (b.k == 'man' ? 0 : 6); if (s < bs) { bs = s; best = b; } } return best; };
   const chest = b => V(b.p.x, b.p.y + (b.k != 'man' ? .3 : b.walk ? b.st == 'down' || b.st == 'rise' ? -.12 : .38 : .08) * b.s, b.p.z);
