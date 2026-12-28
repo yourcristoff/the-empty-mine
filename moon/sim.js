@@ -2,6 +2,7 @@
 // Everything trades with the core by light beam and power reaches everywhere. Belts, pylons and friends are only here so old runs keep working.
 // Directions: 0 right, 1 down, 2 left, 3 up. Positions are in tiles.
 if (typeof M2 === 'undefined' && typeof require !== 'undefined') var M2 = require('./more.js');
+if (typeof M2 === 'undefined' && typeof location !== 'undefined') { let n = 9; try { n = +sessionStorage.moonAgain || 0; sessionStorage.moonAgain = n + 1; } catch {} if (n < 2) setTimeout(() => location.reload(), 900); }
 var M = (() => {
 const IT = ['copper', 'tin', 'sand', 'coal', 'iron', 'bronze', 'glass', 'steel', 'chip', 'blast'], NAME = ['Copper', 'Tin', 'Sand', 'Coal', 'Iron', 'Bronze', 'Glass', 'Steel', 'Chips', 'Blast powder'];
 const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], c = o => IT.map(k => o[k] || 0);
