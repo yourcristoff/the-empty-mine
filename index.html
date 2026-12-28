@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hollow Games</title><meta name="description" content="Seven games in one place: a living island where you are the god, a glowing 3D space colony, cyber samurai at war in 3D, a factory on the moon, a 3D kingdom, a skeleton parade and a pixel sandbox.">
+<title>Hollow Games</title><meta name="description" content="Eight games in one place: a living island where you are the god, a glowing 3D space colony, cyber samurai at war in 3D, a factory on the moon, a 3D kingdom, a skeleton parade and a pixel sandbox.">
 <meta name="theme-color" content="#dfe7ff"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Hollow Games">
 <link rel="stylesheet" href="font/font.css">
 <style>
@@ -20,6 +20,7 @@ section b{display:grid;place-items:center;margin-top:auto;background:color-mix(i
 <main><div class="hi"><i id="bo"></i><div><h1>Hollow Games</h1><p>What do you want to play?</p></div></div>
 <button id="learn">New here? Learn the basics in one minute</button>
 <section style="--a:#d9731f"><a href="god/" id="god"><img src="home/god.jpg" alt="" width="840" height="490"><div><h2>Hand of Sky</h2><p>New! Be a god: make it or break it</p><b>Start</b></div></a></section>
+<section style="--a:#7a4fd0"><a href="power/" id="power"><img src="home/power.jpg" alt="" width="840" height="490"><div><h2>Overcharge</h2><p>New! You have powers. Here is a city</p><b>Start</b></div></a></section>
 <section style="--a:#6a5af0"><a href="lightfall/" id="lightfall"><img src="home/lightfall.jpg" alt="" width="840" height="490"><div><h2>Lightfall</h2><p>Space city in 3D</p><b>Start</b></div></a></section>
 <section style="--a:#ff7d3b"><a href="clans/" id="clans"><img src="home/clans.jpg" alt="" width="840" height="490"><div><h2>Lantern Clans</h2><p>Cyber samurai battles</p><b>Start</b></div></a><a class="how" href="clans/#guide" aria-label="How to play Lantern Clans">?</a></section>
 <section style="--a:#d3503c"><a href="moon/" id="moon"><img src="home/moon.jpg" alt="" width="840" height="490"><div><h2>Copper Moon</h2><p>Factory and guns</p><b>Start</b></div></a><a class="how" href="moon/#guide" aria-label="How to play Copper Moon">?</a></section>
@@ -45,7 +46,7 @@ const fill = () => { L.length = 0;
   { const i = L.findIndex(q => q[1].id === 'mine'); if (i >= 0) L.splice(i, 1); } for (const [, a] of L) a.parentNode.classList.remove('last'); L.sort((a, b) => b[0] - a[0]); if (L[0]) L[0][1].parentNode.classList.add('last'); };
 fill(); if (!L.length) document.getElementById('lightfall').parentNode.classList.add('last'); addEventListener('pageshow', fill); document.addEventListener('visibilitychange', () => document.hidden || fill());
 }
-document.getElementById('bo').innerHTML = Basics.BO; document.getElementById('learn').onclick = () => Basics.show({ name: 'Hollow Games', goal: 'There are seven games here. They all work the same way, so you only learn this once.', plan: [['Follow the hint', 'Every game tells you the next good step.'], ['Start small', 'Build or train one thing. It makes the next one easier.'], ['Come back later', 'Many games keep working while you are away.']], done: [['Pick a game', null, 1]] });
+document.getElementById('bo').innerHTML = Basics.BO; document.getElementById('learn').onclick = () => Basics.show({ name: 'Hollow Games', goal: 'There are eight games here. They all work the same way, so you only learn this once.', plan: [['Follow the hint', 'Every game tells you the next good step.'], ['Start small', 'Build or train one thing. It makes the next one easier.'], ['Come back later', 'Many games keep working while you are away.']], done: [['Pick a game', null, 1]] });
 // tells you when the copy on this phone is complete
 { const e = document.getElementById('off'), say = () => { const s = window.hollowOffline; e.hidden = !s; e.textContent = { saving: 'Saving the games on this phone. Keep this page open for a moment.', ready: 'Saved on this phone. All games work without a signal.', later: 'Not saved yet. Open this page again when you have a signal.', new: 'Updated. All games work without a signal.' }[s] || ''; }; addEventListener('hollow-offline', say); say(); }
 </script><script src="offline.js"></script></body></html>

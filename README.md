@@ -13,3 +13,5 @@ Buildings: KayKit Medieval Hexagon Pack by Kay Lousberg (CC0), www.kaylousberg.c
 `sw.js` keeps a full copy of the games on the phone. It is made by `offline.py`: run it before every push. Font: Fredoka (SIL Open Font License 1.1). `three.min.js`: three.js r149 (MIT).
 
 `god/` is Hand of Sky, a 3D god simulator (`world.js` draws the island, `powers.js` holds life and every power). The empty mine is archived: still playable, under Archive on the start screen.
+
+`power/` is Overcharge, a first and third person powers sandbox in a wet night city (`world.js` city and light, `main.js` powers, physics and controls).
