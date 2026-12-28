@@ -23,7 +23,7 @@ export const U = {
   // bosses
   duke: { n: 'The Tin Duke', cost: 0, pop: 0, hp: 5200, dmg: 70, reach: 3.2, wind: .75, cyc: 1.9, v: 2, tr: 1, rank: .5, r: 1, s: 2.35, m: 18, sweep: 2, fling: .8, block: 1, boss: 1, scd: 9 },
   mother: { n: 'Mother Moth', cost: 0, pop: 0, hp: 5600, dmg: 60, reach: 3, wind: .5, cyc: 2, v: 5, tr: 1, rank: 3, r: 1.5, s: 4.2, m: 12, sweep: 2.4, fling: .7, fly: 7, dive: 2.6, boss: 1, scd: 8 },
-  wyrm: { n: 'The Ashwyrm', cost: 0, pop: 0, hp: 7000, dmg: 66, reach: 3.4, wind: .5, cyc: 1.9, v: 7, tr: 1, rank: 3, r: 1.6, s: 3, m: 20, sweep: 3, fling: 1, fly: 7.5, dive: 2.4, boss: 1, scd: 9 },
+  wyrm: { n: 'The Ashwyrm', cost: 0, pop: 0, hp: 4900, dmg: 60, reach: 3.4, wind: .5, cyc: 1.9, v: 7, tr: 1, rank: 3, r: 1.6, s: 3, m: 20, sweep: 3, fling: 1, fly: 7.5, dive: 2.4, boss: 1, scd: 9 },
   king: { n: 'The Hollow King', cost: 0, pop: 0, hp: 9800, dmg: 80, reach: 4.6, wind: .95, cyc: 2.3, v: 1.9, tr: 1, rank: .5, r: 1.3, s: 3.3, m: 30, sweep: 3, fling: 1.2, boss: 1, scd: 8 },
 };
 export const ARMY = ['hauler', 'blade', 'bow', 'bulwark', 'pike', 'lamp', 'rider', 'kite', 'cantor', 'colossus'], HEROES = ['ila', 'toren', 'vesper'];
