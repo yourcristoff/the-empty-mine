@@ -1,6 +1,6 @@
 # Pumpkin Hollow
 
-Three cozy phone games behind one start screen (`index.html`): a 3D kingdom (`kingdom.html`), a pixel sandbox (`pocket/`) and an older tap game (`mine/`). Nothing to build or install: open `index.html` through a web server.
+Seven games for phone and laptop behind one start screen (`index.html`). `lightfall/` is a 3D space colony with its own copy of three.js r170 (MIT); `moon/`, `parade/` and `clans/` are battle games. The first three were: a 3D kingdom (`kingdom.html`), a pixel sandbox (`pocket/`) and an older tap game (`mine/`). Nothing to build or install: open `index.html` through a web server.
 
 - `core.js`: rules, prices, raids, goals and story lines
 - `world.js`: 3D drawing (three.js)

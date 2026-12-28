@@ -1,0 +1,2 @@
+// Laptop help: the mouse wheel moves rows that slide sideways. Phones are not affected.
+addEventListener('wheel', e => { if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; for (let n = e.target; n && n.nodeType === 1; n = n.parentElement) { const o = getComputedStyle(n); if (/auto|scroll/.test(o.overflowY) && n.scrollHeight > n.clientHeight + 4) return; if (/auto|scroll/.test(o.overflowX) && n.scrollWidth > n.clientWidth + 4) { n.scrollLeft += e.deltaY; e.preventDefault(); return; } } }, { passive: false });
