@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Bellfall</title><meta name="description" content="A side-view army battle game. Dig ember, train an army, play any fighter yourself, and break the black bells.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0d0a09"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../font/font.css"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../lightfall/three/three.module.min.js"}}</script></head><body>
+<div id="v"></div><div id="bars" aria-hidden="true"><i></i><i></i></div>
+<div id="hud" hidden>
+ <div id="top"><div id="purse"><b id="em">0</b><span id="pop"></span></div><div id="mid"><canvas id="field" width="600" height="52" aria-label="The whole field. Tap to look there."></canvas><div id="boss" hidden><span></span><i><i></i></i></div><div id="info"></div></div><nav><button id="spd" aria-label="Speed">1x</button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button></nav></div>
+ <div id="who" hidden><span></span><button id="leave">Let go</button></div>
+ <button id="follow" hidden>Back to the front</button>
+ <button id="toll" aria-label="Ring your bell"><svg viewBox="0 0 48 48"><circle class="r" cx="24" cy="24" r="21"/><circle class="p" cx="24" cy="24" r="21" pathLength="100"/><path d="M24 11c-6 0-8 5-8 10 0 6-3 8-4 11h24c-1-3-4-5-4-11 0-5-2-10-8-10zM21 34a3 3 0 0 0 6 0z"/></svg><span>Ring</span></button>
+ <div id="low"><div id="stance"><button data-s="0">Defend</button><button data-s="1">Hold</button><button data-s="2">Attack</button></div><div id="train"></div></div>
+ <div id="stick" hidden><i></i></div><div id="acts" hidden><button id="b2"><span></span><i></i></button><button id="b1">Strike</button></div>
+</div>
+<div id="say" role="status"></div><div id="hint" role="status"></div>
+<div id="home" class="scr"><div class="ttl"><h1>Bellfall</h1><p id="sub">One bell is left. Take it down the Long Road.</p></div><div id="hb"><button id="go" class="hot" disabled>Lighting the fires…</button><div><button id="toMap">Map</button><button id="toModes">Battles</button><button id="toForge">Forge</button><button id="toLooks">Looks</button></div><div class="sm"><button id="snd">Sound on</button><a href="../index.html">All games</a></div></div></div>
+<div id="pane" class="scr" hidden><header><button id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><h2></h2><span id="marks"></span></header><div id="body"></div></div>
+<div id="tale" hidden><p></p><button id="skip" class="hot">Begin</button></div>
+<div id="end" hidden><div role="dialog" aria-modal="true"><h2></h2><div id="st"></div><p></p><div id="eb"></div></div></div>
+<div id="menu" hidden><div role="dialog" aria-modal="true"><h2>Paused</h2><button id="res" class="hot">Go on</button><button id="snd2">Sound on</button><button id="redo">Start this battle again</button><button id="quit">Leave the battle</button><p id="keys">Keys: 1 to 9 train, Z X C orders, T bell, arrows and J K when you play a fighter.</p></div></div>
+<div id="gift" hidden><div role="dialog" aria-modal="true"><h2>Pick a gift</h2><div></div></div></div>
+<script type="module" src="./main.js"></script><script src="../offline.js"></script><script src="../laptop.js"></script></body></html>

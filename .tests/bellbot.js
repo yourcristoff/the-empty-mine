@@ -1,0 +1,7 @@
+// A bot plays Bellfall in Node: node .tests/bellbot.js [story|long|cup|lone] [skill 0..1]
+import('../bellfall/plan.js').then(async P=>{const S=await import('../bellfall/sim.js'),{LEVELS,U}=await import('../bellfall/data.js');const arg=process.argv[2]||'story';
+const run=(o,lim=900,f)=>{const G=S.newBattle(o);let pk=0;const t0=performance.now();while(!G.over&&G.t<lim){S.step(G);pk=Math.max(pk,G.u.length);f&&f(G);G.ev.length=0}return{G,pk,ms:(performance.now()-t0)/(G.t*30)}};
+if(arg=='story'){for(let i=0;i<LEVELS.length;i++){if(process.argv[3]&&i!=process.argv[3]-1)continue;const sv=P.fresh();P.pretend(sv,i);const R=[];for(let s=0;s<4;s++){const o=P.level(sv,i,1);o.seed=s*77+3;o.me.ai=P.bot(sv,i);const r=run(o);R.push((r.G.over==1?'W':r.G.over==2?'L':'-')+Math.round(r.G.t)+' b'+Math.round(100*r.G.S[0].bell/r.G.S[0].bellM)+' pk'+r.pk+' '+r.ms.toFixed(2)+'ms')}console.log(i+1,LEVELS[i].n,'|',R.join(' | '))}}
+if(arg=='long'){for(const i of[2,7,12,16]){const sv=P.fresh();P.pretend(sv,i);const o=P.long(sv);o.me.ai=P.bot(sv,i);const r=run(o,2400);console.log('after',i,'wave',r.G.wave,'t',Math.round(r.G.t),'pk',r.pk,r.ms.toFixed(2)+'ms')}}
+if(arg=='cup'){for(const c of[0,1,2])for(let k=0;k<7;k++){const sv=P.fresh();P.pretend(sv,[5,10,16][c]);const o=P.cup(sv,c,k);o.me.ai=P.bot(sv,[5,10,16][c]);const r=run(o);console.log('cup',c,'clan',k,r.G.over==1?'W':r.G.over==2?'L':'-',Math.round(r.G.t),'pk',r.pk)}}
+});
