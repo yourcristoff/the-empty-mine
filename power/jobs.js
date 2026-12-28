@@ -44,5 +44,5 @@ export const makeJobs = () => { const {W, me, city, D} = g; let job = null, mark
   const fail = msg => { quit(0); g.title('Not this time', msg); tn(.3, .8, 300, 120); return 1; };
   g.failJob = fail; g.wait = 0;
   g.jobStep = dt => { if (job) { J[job.k].step(job.j, dt); g.goal = job ? J[job.k].text(job.j) : ''; return; } g.wait -= dt; if (g.mode != 'story') { g.goal = ''; show([]); return; } const L = []; const s = STORY[g.story]; if (s) L.push({x: s.at[0], z: s.at[1], c: GOLD, st: s, n: s.t, main: 1}); for (const [k, x, z] of SIDE) if (hypot(x - me.p.x, z - me.p.z) < 210) L.push({x, z, c: k == 'smash' ? RED : BLUE, k, n: J[k].n}); L.sort((a, b) => (b.main || 0) - (a.main || 0) || hypot(a.x - me.p.x, a.z - me.p.z) - hypot(b.x - me.p.x, b.z - me.p.z)); show(L.slice(0, 8)); g.goal = s ? `Next: ${s.t}. Follow the gold light` : ''; if (g.wait > 0 || g.ult) return; for (const m of L) if (near(m.x, m.z, 2.4) && me.p.y < 3) { m.st ? begin(m.st.k, m.st.o, m.st) : begin(m.k, m.k == 'bots' ? {waves: 2, up: 1 + min(4, g.jobsDone / 4 | 0)} : {}); break; } };
-  g.JOBS = J;
+  g.JOBS = J; g.show = show;
 };
