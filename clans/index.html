@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Lantern Clans</title><meta name="description" content="Lead a clan of cyber samurai in 3D. Teach villagers, mix fighters, ride hover bikes and light the lanterns again.">
-<meta name="theme-color" content="#1f2750"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png">
-<link rel="stylesheet" href="../font/font.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../kit.css">
+<title>Lantern Clans</title><meta name="description" content="Four big buttons and a whole army. Lead a clan of armoured fighters through dark valleys in 3D and light the lanterns again.">
+<meta name="theme-color" content="#070a0f"><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../font/font.css"><link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../lightfall/three/three.module.min.js","three/addons/":"../lightfall/three/jsm/"}}</script>
 </head><body>
-<canvas id="world"></canvas><canvas id="c"></canvas>
-<header id="hud" hidden><div id="r1"><button id="stock" aria-label="What you have"></button><button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-<button id="coach" hidden></button><div id="r2"><canvas id="mini" aria-label="Map" width="184" height="230"></canvas><i></i><button id="speed" aria-label="Speed"></button><button id="pause" aria-label="Pause"></button></div></header>
+<canvas id="world"></canvas>
+<div id="film" aria-hidden="true"><i></i><i></i><p id="cap"></p></div>
+<header id="hud" hidden><div id="r1"><button id="stock" aria-label="What you have"></button><button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<div id="hint" hidden><u></u><p></p><button id="doit">Do it</button></div>
+<div id="r2"><canvas id="mini" aria-label="Map" width="184" height="230"></canvas><span></span><button id="cam" aria-label="Follow the army"><svg viewBox="0 0 24 24" class="ti"><path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4"/><circle cx="12" cy="12" r="3"/></svg></button><button id="speed" aria-label="Speed"></button><button id="pause" aria-label="Pause"></button></div></header>
 <aside id="heroes" hidden></aside>
 <p id="say" role="status"></p>
-<footer id="dock" hidden><div id="tip" hidden></div><nav id="tabs"></nav><div id="cards"></div></footer>
-<main id="home"><div id="top"><div><h1>Lantern Clans</h1><p id="title"></p></div><button id="menu2" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div id="list"></div></main>
+<footer id="dock" hidden><div id="tray" hidden></div><nav id="big"></nav></footer>
+<main id="home" hidden><div id="top"><div><h1>Lantern Clans</h1><p id="title"></p></div><button id="menu2" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div id="list"></div></main>
 <div id="veil" hidden><div role="dialog" aria-modal="true" aria-labelledby="mh"><h2 id="mh"></h2><p id="mt"></p><div id="ml"></div><div id="mb"></div></div></div>
-<script src="../sound.js"></script><script src="../three.min.js"></script><script src="../basics.js"></script><script src="../kit.js"></script><script src="sim.js"></script><script src="art.js"></script><script src="app.js"></script><script src="../guide.js"></script><script src="help.js"></script>
+<div id="load">Lighting the valley…</div>
+<script src="sound.js"></script><script src="../kit.js"></script><script src="sim.js"></script><script src="../guide.js"></script>
+<script type="module" src="app.js"></script><script type="module" src="help.js"></script>
 <script src="../offline.js"></script><script src="../laptop.js"></script></body></html>
