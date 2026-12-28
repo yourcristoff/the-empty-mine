@@ -44,6 +44,12 @@ function ui(force){setT($('e'),fmt(s.e));setT($('rate'),'+'+fmt(rate*mult*(storm
  const u=$('up');if(u){const p=sel=='0,0'?G.corePrice(s):G.upPrice(...s.b[sel]);setT(u,'Level up for '+fmt(p));u.disabled=s.e<p}}
 // input
 let dn=null;const cv=W.R.domElement;cv.addEventListener('pointerdown',e=>{W.touch();dn=dn?null:[e.clientX,e.clientY,e.pointerId]});cv.addEventListener('pointerup',e=>{W.touch();if(cine)return setCine(false);const d=dn;dn=null;if(!playing||!d||Math.hypot(e.clientX-d[0],e.clientY-d[1])>9)return;const k=W.pick(e.clientX,e.clientY);if(mode){if(k)build(k)}else pickTile(k==sel?null:k)});cv.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||!playing||cine||dn)return;const k=W.pick(e.clientX,e.clientY),ok=k&&(mode?G.open(s,k):s.b[k]||k=='0,0');W.select(ok?k:sel);cv.style.cursor=ok?'pointer':'grab'});cv.addEventListener('pointercancel',()=>dn=null);
+// phones: only the 3D world may zoom, never the page. If the page is zoomed anyway, the menu is pinned to what you can see
+for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+for(const t of['touchend','touchcancel'])addEventListener(t,e=>{if(!e.touches.length){dn=null;W.release()}});
+const vv=window.visualViewport,pin=()=>{const u=$('ui').style,z=vv.scale>1.01;u.transform=z?`translate(${vv.offsetLeft}px,${vv.offsetTop}px) scale(${1/vv.scale})`:''};if(vv){vv.addEventListener('resize',pin);vv.addEventListener('scroll',pin);pin()}
+$('home').onclick=()=>{W.touch();W.home()};
 const setCine=v=>{cine=v;document.body.classList.toggle('cine',v);W.cine(v);if(v)msg('','')};$('view').onclick=()=>{msg('Tap anywhere to come back','',2200);cine=true;document.body.classList.add('cine');W.cine(true)};
 $('slam').onclick=()=>{W.touch();slam()};$('snd').onclick=()=>{snd=!snd;setT($('snd'),snd?'Mute':'Unmute');if(pad)pad.gain.value=snd?.055:0};
 const setUl=v=>{W.ultra(v);$('ul').setAttribute('aria-pressed',v);try{localStorage.setItem('lightfall-ultra',v?1:'')}catch{}};$('ul').onclick=()=>{const v=$('ul').getAttribute('aria-pressed')!='true';setUl(v);msg(v?'Ultra on':'Ultra off',v?'Best picture. Turn it off if it gets choppy.':'',2600)};try{if(localStorage.getItem('lightfall-ultra'))setUl(true)}catch{}
