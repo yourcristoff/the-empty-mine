@@ -186,6 +186,6 @@ W.frame = (dt, time, raw, foc) => {
   W.white *= exp(-raw * 4); gp.uniforms.f.value = opt.calm ? min(.12, W.white) : W.white; gp.uniforms.n.value = time % 7; slowT += ((W.slow ? 1 : 0) - slowT) * min(1, raw * 6); gp.uniforms.sl.value = slowT; R.toneMappingExposure = mix(.85, 1.28, n);
   R.shadowMap.autoUpdate = false; fc++; if (tier < 3 ? fc % 2 : fc % 5 == 0) R.shadowMap.needsUpdate = true;
   if (!W.mute) { R.info.reset(); if (tier < 2 || fc % 2 == 0) mirror(); co.render(); } hn = dn = 0; C.position.copy(sv);
-  if (raw < .3) { ft += raw; fn++; } if (fn == 40) { if (ft / fn > .031 && !opt.fixed && tier < 7) { tier++; if (tier != 2 && tier != 3) { dpr = max(.6, dpr * .84); size(); } } ft = fn = 0; }
+  if (raw < .3) { ft += raw; fn++; } if (fn == 40) { if (ft / fn > .037 && !opt.fixed && tier < 7) { tier++; if (tier == 5) { bl.enabled = false; sun.shadow.mapSize.set(512, 512); sun.shadow.map?.dispose(); sun.shadow.map = null; } if (tier != 2 && tier != 3) { dpr = max(.6, dpr * .84); size(); } } ft = fn = 0; }
 };
 return W; }

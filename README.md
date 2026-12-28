@@ -14,6 +14,6 @@ Buildings: KayKit Medieval Hexagon Pack by Kay Lousberg (CC0), www.kaylousberg.c
 
 `god/` is Hand of Sky, a 3D god simulator (`world.js` draws the island, `powers.js` holds life and every power). The empty mine is archived: still playable, under Archive on the start screen.
 
-`power/` is Overcharge, a first and third person powers sandbox in a wet night city (`world.js` city and light, `main.js` powers, physics and controls).
+`power/` is Overcharge, a first and third person powers sandbox in a wet night city (`main.js` you, camera, controls, menu and saving; `world.js` light and picture, `city.js` buildings, `things.js` cars and physics, `people.js` bodies, `life.js` crowds and traffic, `powers.js`, `foes.js`, `jobs.js` story; they share `ctx.js`). `.tests/pow.js` plays every job, `.tests/powt.js` checks screens, touch, saves and offline.
 
 `bellfall/` is Bellfall, a side-view army battle game (`sim.js` rules, `data.js` fighters, lands and story, `plan.js` progress, `look.js` and `bodies.js` drawing). `.tests/bellbot.js` plays every battle by itself to check the balance.
