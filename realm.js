@@ -12,6 +12,9 @@ for (const k in WORKS) K.B[k] = { grow: 1, ...WORKS[k] };
 Object.assign(K, {
   WORKS: Object.keys(WORKS),
   SEASON: [{ name: 'Spring', by: { food: 1.15 }, text: 'Farms make 15% more' }, { name: 'Summer', by: { gold: 1.15 }, text: '15% more gold' }, { name: 'Autumn', by: { food: 1.35, wood: 1.15 }, text: 'Harvest! 35% more food, 15% more wood' }, { name: 'Winter', by: { food: .75, ore: 1.25 }, text: 'A quarter less food, 25% more ore' }], YEAR: 300,
+  // the weather comes from the clock of the save, so nothing new has to be stored
+  SKY: { sun: { name: 'Clear sky', text: 'A good day for a walk', by: {} }, wind: { name: 'Windy', text: 'Mills turn faster: 10% more wood', by: { wood: 1.1 } }, fog: { name: 'Fog', text: 'Quiet and grey. The mines dig 10% more', by: { ore: 1.1 } }, rain: { name: 'Rain', text: 'Farms make 20% more', by: { food: 1.2 } }, storm: { name: 'Thunder', text: 'Farms make 20% more, special towers hit 25% harder', by: { food: 1.2, special: 1.25 } } },
+  sky: S => { const n = Math.floor(S.time / 100), h = Math.sin(n * 127.1 + (S.valley || 1) * 31.7) * 43758.5453, r = n < 2 ? 0 : h - Math.floor(h), k = r < .52 ? 'sun' : r < .64 ? 'wind' : r < .75 ? 'fog' : r < .92 ? 'rain' : 'storm'; return { k, ...K.SKY[k], left: 100 - S.time % 100 }; },
   season: S => Math.floor(S.time / K.YEAR) % 4,
   // fame: how far people talk about you
   TITLE: [[0, 'Newcomer'], [25, 'Warden'], [80, 'Noble'], [180, 'High noble'], [350, 'Regent'], [650, 'Ruler'], [1100, 'High ruler'], [1800, 'Ruler of all valleys'], [3000, 'Living legend']],
@@ -71,7 +74,7 @@ Object.assign(K, {
 const FIGHT = { towers: ['arrow', 'special'], fight: ['admg'] };
 wrap('mul', (old, S, key) => { let m = old(S, key); const war = key === 'arrow' || key === 'special' || key === 'admg' || key === 'ahp';
   for (const k in S.b) { const w = K.B[S.b[k].k].wonder; if (w && (w[0] === key || (FIGHT[w[0]] || []).includes(key))) m *= 1 + (w[1] - 1) * (1 + .5 * (S.b[k].lv - 1)); }
-  for (const b of S.buff || []) if (b[0] === key && b[2] > S.time) m *= b[1]; const by = K.SEASON[K.season(S)].by[key]; if (by) m *= by;
+  for (const b of S.buff || []) if (b[0] === key && b[2] > S.time) m *= b[1]; const by = K.SEASON[K.season(S)].by[key]; if (by) m *= by; const wb = K.sky(S).by[key]; if (wb) m *= wb;
   if (key === 'all') m *= 1 + .04 * K.title(S) + .1 * (S.crowns || 0); if (war && S.crowns) m *= 1 + .06 * S.crowns; return m; });
 wrap('fits', (old, S, kind, k) => (K.B[kind].wonder && K.count(S, kind) > 0 && !(S.moving === kind) ? false : old(S, kind, k)));
 wrap('move', (old, S, from, to) => { S.moving = S.b[from] && S.b[from].k; try { return old(S, from, to); } finally { delete S.moving; } });

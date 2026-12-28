@@ -3,7 +3,10 @@
 Nine games for phone and laptop behind one start screen (`index.html`). `kit.css`/`kit.js` give every game the same buttons and menu, `basics.js` is the short welcome tutorial they all share, `guide.js` the longer tours. `clans/art.js` builds Lantern Clans in 3D. `lightfall/` is a 3D space colony with its own copy of three.js r170 (MIT); `moon/`, `parade/` and `clans/` are battle games. The first three were: a 3D kingdom (`kingdom.html`), a pixel sandbox (`pocket/`) and an older tap game (`mine/`). Nothing to build or install: open `index.html` through a web server.
 
 - `core.js`: rules, prices, raids, goals and story lines
-- `world.js`: 3D drawing (three.js)
+- `land.js`: ground, water, trees, sky, sun and weather, smoke, windows at night and the film look
+- `body.js`: people and monsters
+- `world.js`: the kingdom in 3D (buildings, carts, raids, camera)
+- `walk.js`: walking and riding through the kingdom, the movie camera, falling stars, boss entrances
 - `game.js`: touch, panels, saving, sound
 - `models.js`: packed 3D models, made by `pack.py`
 
