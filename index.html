@@ -1,23 +1,49 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hollow Games</title><meta name="description" content="Nine games in one place: a side-view army battle, a living island where you are the god, a glowing 3D space colony, cyber samurai at war in 3D, a factory on the moon, a 3D kingdom, a skeleton parade and a pixel sandbox.">
-<meta name="theme-color" content="#dfe7ff"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Hollow Games">
+<meta name="theme-color" content="#07080c"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Hollow Games">
 <link rel="stylesheet" href="font/font.css">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;padding:calc(16px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));font:500 16px/1.25 Fredoka,system-ui,sans-serif;color:#1f2750;background:linear-gradient(#dfe7ff,#f1ebff 45%,#ffe9ee) fixed;-webkit-user-select:none;user-select:none}
-main{max-width:460px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.hi{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:2px 4px}.hi>i{width:74px;height:74px;flex:none;--bs:#5a5be8}h1{margin:0;font-size:29px;line-height:1.05;font-weight:700}.hi p{margin:4px 0 0;color:#5a659c;font-size:17px}
-section{position:relative;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 6px 20px #1f27501f}a{display:block;color:inherit;text-decoration:none}section>a:first-child{height:100%;display:flex;flex-direction:column}section:active{transform:scale(.98)}a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2px;border-radius:26px}
-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#dfe7ff}a>div{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column}h2{margin:0;font-size:19px;line-height:1.1;font-weight:700}section p{margin:3px 0 10px;line-height:1.2;color:#5a659c;font-size:15px}
-section b{display:grid;place-items:center;margin-top:auto;background:color-mix(in srgb,var(--a) 14%,#fff);color:color-mix(in srgb,var(--a) 72%,#1f2750);border-radius:16px;min-height:44px;font-size:17px;font-weight:700}
-.how{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--a);display:grid;place-items:center;font-size:23px;font-weight:700;box-shadow:0 2px 8px #1f275033}
-.last{grid-column:1/-1;order:-1}.last img{aspect-ratio:2/1}.last h2{font-size:25px}.last p{font-size:17px}.last b{background:var(--a);color:#fff;min-height:54px;font-size:20px}.hi{order:-2}
-#learn{grid-column:1/-1;border:0;font:600 17px/1.2 Fredoka,system-ui,sans-serif;color:#3f3fc4;background:#fff;box-shadow:0 6px 20px #1f27501f;border-radius:22px;min-height:54px;cursor:pointer;order:-1}
-#old{grid-column:1/-1;order:9}#old summary{cursor:pointer;color:#5a659c;padding:12px 4px;min-height:44px}#old section{max-width:260px}
-#off{order:10;grid-column:1/-1;color:#5a659c;text-align:center;margin:6px 0;font-size:15px}#off[hidden]{display:none}
-@media(min-width:760px){main{max-width:1040px;grid-template-columns:repeat(4,1fr);gap:18px}.last{grid-column:span 2;grid-row:span 1}section img,.last img{aspect-ratio:auto;flex:1;height:0;min-height:190px}section a>div{flex:none}#learn{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){section:active{transform:none}}
-</style></head><body>
-<main><div class="hi"><i id="bo"></i><div><h1>Hollow Games</h1><p>What do you want to play?</p></div></div>
+:root{--g:#6a5af0;--ink:#f4f1ea;--dim:#b9b8c2;--bg:#07080c;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{background:var(--bg)}
+body{margin:0;min-height:100vh;font:500 16px/1.3 Chakra,system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;overflow-x:hidden}
+/* the last game, blurred, lights the whole room */
+#room{position:fixed;inset:-60px;z-index:-1;pointer-events:none;background:center/cover;filter:blur(46px) saturate(1.3) brightness(.5);opacity:.85;transition:opacity 1.2s}#room::after{content:"";position:absolute;inset:0;background:linear-gradient(#07080c00 20%,#07080ccc 75%)}
+#dust{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2;mix-blend-mode:screen}
+main{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 calc(10px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+.hi{position:absolute;z-index:3;left:calc(20px + env(safe-area-inset-left));top:calc(16px + env(safe-area-inset-top));pointer-events:none;text-shadow:0 1px 14px #000a}h1{margin:0;font-size:19px;line-height:1.1;font-weight:700;letter-spacing:.01em}.hi p{margin:2px 0 0;font-size:14px;color:#ffffffc4}
+a{display:block;color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffd58a;outline-offset:-3px;border-radius:12px}
+section{position:relative;overflow:hidden;border-radius:12px;background:#101219;height:232px;box-shadow:0 14px 34px #0007;transition:transform .25s}section:active{transform:scale(.985)}section.w{grid-column:1/-1;height:216px}
+section>a:first-child{height:100%}section img{position:absolute;inset:-7% 0;width:100%;height:114%;object-fit:cover;filter:contrast(1.06) saturate(.92) brightness(.92)}
+section>a:first-child::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#07080c00 32%,#07080cb8 68%,#07080cf2);box-shadow:inset 0 0 0 1px #ffffff14;border-radius:12px}
+a>div{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:14px}h2{margin:0;font-size:20px;line-height:1.08;font-weight:700;text-wrap:balance;text-shadow:0 2px 12px #000}.w h2{font-size:25px}
+section p{margin:4px 0 0;color:#d3d1d6;font-size:14px;line-height:1.25;text-wrap:pretty;text-shadow:0 1px 8px #000;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.w p{padding-right:84px}
+section b{display:none;font-weight:700}.w b{display:grid;place-items:center;position:absolute;right:14px;bottom:14px;min-width:72px;height:44px;padding:0 14px;border-radius:10px;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff38;font-size:16px}
+.how{position:absolute;z-index:3;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:#07080c8c;box-shadow:inset 0 0 0 1px #ffffff33;display:grid;place-items:center;font-size:19px;font-weight:700}.how:focus-visible{border-radius:50%}
+/* the last played game fills the top */
+.last{grid-column:1/-1;order:-3;height:max(430px,min(76svh,700px));margin:0 calc(-10px - env(safe-area-inset-right)) 4px calc(-10px - env(safe-area-inset-left));border-radius:0;background:none;box-shadow:none;overflow:hidden}.last:active{transform:none}
+.last img{inset:0;height:100%;filter:contrast(1.05) saturate(1.02);transform-origin:58% 40%;animation:drift 34s ease-in-out infinite alternate,dawn 1.5s ease-out both;-webkit-mask:linear-gradient(#000 62%,#0000 98%);mask:linear-gradient(#000 62%,#0000 98%)}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.17) translate(-2.2%,1.6%)}}@keyframes dawn{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.last>a:first-child::before{box-shadow:none;border-radius:0;background:linear-gradient(#07080c94,#07080c00 22% 42%,#07080cb0 74%,#07080c00)}
+.last a>div{padding:0 calc(20px + env(safe-area-inset-right)) 34px calc(20px + env(safe-area-inset-left));animation:rise .9s .15s cubic-bezier(.2,.8,.3,1) both}.last h2{font-size:clamp(42px,12.5vw,60px);line-height:.95;letter-spacing:-.02em}.last p{font-size:18px;margin:10px 0 18px;color:var(--ink);padding:0;max-width:30em}
+.last b{display:grid;place-items:center;position:static;height:60px;border-radius:12px;background:var(--ink);color:#0b0c11;font-size:21px;box-shadow:0 4px 30px color-mix(in srgb,var(--a) 60%,#0000);transition:transform .2s}.last a:active b{transform:scale(.98)}
+.last:has(.how) b{margin-right:72px}.last .how{top:auto;bottom:34px;right:calc(20px + env(safe-area-inset-right));width:60px;height:60px;border-radius:12px;font-size:24px}
+#learn{grid-column:1/-1;border:0;font:600 17px/1.2 Chakra,system-ui,sans-serif;color:var(--ink);background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff26;border-radius:12px;min-height:54px;padding:8px 14px;cursor:pointer;order:8}.new #learn{order:-2}
+#old{grid-column:1/-1;order:9}#old summary{cursor:pointer;color:var(--dim);padding:12px 4px;min-height:44px}#old section{height:190px;max-width:340px}
+#off{order:10;grid-column:1/-1;color:var(--dim);text-align:center;margin:6px 0;font-size:15px}#off[hidden]{display:none}
+@supports(animation-timeline:view()){section:not(.last) img{animation:pan linear both;animation-timeline:view()}@keyframes pan{from{transform:translateY(-5.500%)}to{transform:translateY(5.500%)}}}
+@media(hover:hover){section:not(.last) img{transition:scale .9s cubic-bezier(.2,.7,.3,1)}section:not(.last):hover img{scale:1.06}.w a:hover b,.how:hover{background:#ffffff38}.last a:hover b{background:#fff}}
+/* wide: laptop, or a phone on its side */
+@media(min-width:700px){main{grid-template-columns:repeat(12,1fr);gap:14px;padding-left:max(24px,calc(50vw - 640px),env(safe-area-inset-left));padding-right:max(24px,calc(50vw - 640px),env(safe-area-inset-right))}
+section,section.w{grid-column:span 4;height:clamp(190px,20vw,264px)}section.w{grid-column:span 8}#old section{max-width:420px}h2{font-size:22px}.w h2{font-size:28px}section p{font-size:15px}
+.last,.last.w{grid-column:1/-1;height:min(78svh,660px);margin:0 calc(50% - 50vw) 6px}.hi,.last a>div{left:max(24px,calc(50vw - 640px),env(safe-area-inset-left))}.hi{left:max(28px,calc(50vw - 636px),env(safe-area-inset-left))}
+.last img{left:auto;right:0;width:min(78%,1180px);-webkit-mask:linear-gradient(90deg,#0000,#000 46%),linear-gradient(#000 70%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 46%) intersect,linear-gradient(#000 70%,#0000)}.last>a:first-child::before{background:linear-gradient(90deg,#07080cb3,#07080c00 58%)}
+.last a>div{right:auto;width:min(44%,460px);padding:0 4px 9svh}.last h2{font-size:clamp(44px,6.2vw,84px)}.last b{width:220px}.last:has(.how) b{margin:0}.last .how{left:calc(max(24px,50vw - 640px,env(safe-area-inset-left)) + 236px);bottom:9svh}}
+@media(min-width:700px) and (max-height:500px){.last,.last.w{height:92svh}.last a>div{padding-bottom:30px}.last .how{bottom:30px}.last h2{font-size:44px}.last p{font-size:16px;margin:8px 0 12px}.last b{height:52px}.last .how{height:52px}section,section.w{height:190px}}
+.bs.bs{background:#05060ac4;color:var(--ink);font-family:Chakra,system-ui,sans-serif}.bs.bs>div{background:#14161f;border-radius:18px;box-shadow:inset 0 0 0 1px #ffffff1f,0 20px 60px #000}.bs.bs .bs-rows>div{background:#ffffff0f}.bs.bs button{font-family:Chakra,system-ui,sans-serif;border-radius:12px}.bs.bs button.bs-skip{color:var(--dim)}
+@media(prefers-reduced-motion:reduce){section,section img,.last a>div{animation:none!important;transition:none!important}#dust{display:none}}
+</style></head><body><div id="room"></div>
+<main><canvas id="dust"></canvas><div class="hi"><h1>Hollow Games</h1><p>What do you want to play?</p></div>
 <button id="learn">New here? Learn the basics in one minute</button>
 <section style="--a:#b5502a"><a href="bellfall/" id="bellfall"><img src="home/bellfall.jpg" alt="" width="840" height="490"><div><h2>Bellfall</h2><p>New! Lead an army down the Long Road</p><b>Start</b></div></a></section>
 <section style="--a:#d9731f"><a href="god/" id="god"><img src="home/god.jpg" alt="" width="840" height="490"><div><h2>Hand of Sky</h2><p>New! Be a god: make it or break it</p><b>Start</b></div></a></section>
@@ -46,10 +72,19 @@ const fill = () => { L.length = 0;
   try { const s = read('bellfall-save'); if (s && s.at) show('bellfall', s.at, `${read('bellfall-battle') ? 'Your battle waits. ' : ''}${s.won} of 16 bells ring again.`); } catch {}
   try { const s = read('power-save'); if (s && s.at && (s.story || s.jobsDone || s.xp)) show('power', s.at, s.story < 8 ? `Story ${s.story + 1} of 8, ${Math.floor(s.xp)} charge.` : `The Warden is down. ${s.jobsDone} jobs done.`); } catch {}
   try { const s = read('mine-idle-save') || read('mine-idle-save-backup'); if (s && s.total > 0) show('mine', s.at, `${short(s.ore)} ore in your bag.`); } catch {}
-  { const i = L.findIndex(q => q[1].id === 'mine'); if (i >= 0) L.splice(i, 1); } for (const [, a] of L) a.parentNode.classList.remove('last'); L.sort((a, b) => b[0] - a[0]); if (L[0]) L[0][1].parentNode.classList.add('last'); };
-fill(); if (!L.length) document.getElementById('lightfall').parentNode.classList.add('last'); addEventListener('pageshow', fill); document.addEventListener('visibilitychange', () => document.hidden || fill());
+  { const i = L.findIndex(q => q[1].id === 'mine'); if (i >= 0) L.splice(i, 1); } L.sort((a, b) => b[0] - a[0]); stage(L[0] && L[0][1]); };
+// The last played game fills the top. The others follow in rows of one wide and two small pictures, so new cards need no extra work.
+const stage = a => { document.body.classList.toggle('new', !a); if (a) a.querySelector('b').textContent = 'Continue'; const top = (a || document.getElementById('lightfall')).parentNode, all = [...document.querySelectorAll('main>section')], rest = all.filter(s => s !== top); for (const s of all) s.classList.toggle('last', s === top); const wide = matchMedia('(min-width:700px)').matches, n = rest.length;
+  rest.forEach((s, i) => s.classList.toggle('w', wide ? n % 3 === 1 ? i === 0 || i === n - 1 : n % 3 === 2 && i === 0 : i % 3 === 0 || (i === n - 1 && i % 3 === 1))); room.style.backgroundImage = `url(${top.querySelector('img').getAttribute('src')})`; };
+const room = document.getElementById('room'); fill(); matchMedia('(min-width:700px)').addEventListener('change', fill); addEventListener('pageshow', fill); document.addEventListener('visibilitychange', () => document.hidden || fill());
 }
-document.getElementById('bo').innerHTML = Basics.BO; document.getElementById('learn').onclick = () => Basics.show({ name: 'Hollow Games', goal: 'There are nine games here. They all work the same way, so you only learn this once.', plan: [['Follow the hint', 'Every game tells you the next good step.'], ['Start small', 'Build or train one thing. It makes the next one easier.'], ['Come back later', 'Many games keep working while you are away.']], done: [['Pick a game', null, 1]] });
+document.getElementById('learn').onclick = () => Basics.show({ name: 'Hollow Games', goal: 'There are nine games here. They all work the same way, so you only learn this once.', plan: [['Follow the hint', 'Every game tells you the next good step.'], ['Start small', 'Build or train one thing. It makes the next one easier.'], ['Come back later', 'Many games keep working while you are away.']], done: [['Pick a game', null, 1]] });
 // tells you when the copy on this phone is complete
 { const e = document.getElementById('off'), say = () => { const s = window.hollowOffline; e.hidden = !s; e.textContent = { saving: 'Saving the games on this phone. Keep this page open for a moment.', ready: 'Saved on this phone. All games work without a signal.', later: 'Not saved yet. Open this page again when you have a signal.', new: 'Updated. All games work without a signal.' }[s] || ''; }; addEventListener('hollow-offline', say); say(); }
+// a little drifting light over the big picture: few dots, slow, and only while you can see it
+{ const c = document.getElementById('dust'), x = c.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let W = 0, H = 0, P = [], last = 0, seen = true; const dot = document.createElement('canvas'); dot.width = dot.height = 32; { const d = dot.getContext('2d'), g = d.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, '#ffe9c8'); g.addColorStop(.25, '#ffcf9088'); g.addColorStop(1, '#ffb06000'); d.fillStyle = g; d.fillRect(0, 0, 32, 32); }
+const size = () => { const h = document.querySelector('.last').offsetHeight; if (c.clientWidth === W && h === H) return; W = c.clientWidth; H = h; c.style.height = H + 'px'; c.width = W; c.height = H; P = Array.from({ length: Math.min(44, Math.round(W / 14)) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .3 + Math.random() ** 3, p: Math.random() * 7 })); };
+new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(c);
+const step = t => { requestAnimationFrame(step); if (t - last < 32 || !seen || calm.matches || document.hidden) return; const k = Math.min(.1, (t - last) / 1000); last = t; size(); x.clearRect(0, 0, W, H); for (const p of P) { p.y -= k * 11 * p.z; p.x += k * (5 * p.z + Math.sin(t / 2600 + p.p) * 7); if (p.y < -20) { p.y = H + 10; p.x = Math.random() * W; } if (p.x > W + 20) p.x = -20; const r = 3 + p.z * 11, edge = Math.min(1, p.y / 90, (H - p.y) / 120); x.globalAlpha = Math.max(0, edge * (.16 + .34 * (.5 + .5 * Math.sin(t / 1500 + p.p * 3)))); x.drawImage(dot, p.x - r / 2, p.y - r / 2, r, r); } };
+requestAnimationFrame(step); }
 </script><script src="offline.js"></script></body></html>
