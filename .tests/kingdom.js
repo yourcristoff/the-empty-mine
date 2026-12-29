@@ -1,0 +1,17 @@
+// Pumpkin Hollow: plays every new part by hand-stepped frames with the drawing off. Run it from any folder.
+const {chromium}=require('playwright');(async()=>{const {s,u}=await require('./srv.js')();const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:500,height:400}});let bad=0;p.on('pageerror',e=>{bad++;console.log('ERR',e.message)});p.on('console',m=>{if(m.type()==='error'){bad++;console.log('LOG',m.text().slice(0,300))}});
+await p.addInitScript(()=>{let q=[],now=performance.now();window.requestAnimationFrame=f=>q.push(f);window.cancelAnimationFrame=()=>{};window.__run=(s,dt=.05)=>{Land.mute=true;for(let t=0;t<s;t+=dt){now+=dt*1000;const L=q;q=[];for(const f of L)f(now)}}});
+await p.goto(u+'kingdom.html#test',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.TEST,null,{polling:200});
+const r=await p.evaluate(()=>{const o={},click=q=>document.querySelector(q).click(),S=()=>TEST.S(),fin=a=>Number.isFinite(a);UI.shut();S().res={gold:5000,food:4e2,wood:4e2,ore:4e2,bars:3e2,arrows:3e2};S().hall=3;for(const v of ['v2','v3','v4','v5','v6','v7'])S()[v]=1;TEST.change();__run(1);
+ for(const [k,d] of [['farm'],['mine'],['tower'],['lumber']]){const t=Object.keys(K.LAND).find(t=>K.fits(S(),k,t)&&K.route(S(),t,'0,0'));K.build(S(),k,t);K.pave(S(),K.route(S(),t,'0,0'))}TEST.change();__run(1);o.built=Object.keys(S().b).length;
+ // a tap on the middle of a tile finds that tile
+ let hit=0,n=0;for(const k in S().b){World.cam.x=K.pos(...K.at(k))[0];World.cam.z=K.pos(...K.at(k))[1];World.cam.tilt=.3;World.cam.d=22;Land.mute=false;Land.mute=true;__run(.7);const [x,y]=World.tileScreen(k,.1);n++;if(World.groundAt(x,y)===k)hit++}o.taps=hit+' of '+n;World.cam.tilt=0;
+ for(const t of ['forest','mountain']){const k=Object.keys(K.LAND).find(k=>K.LAND[k]===t&&K.open(S(),k));const [x,z]=K.pos(...K.at(k));Object.assign(World.cam,{x,z,d:20});__run(.7);const [a,c]=World.tileScreen(k,.3);o[t]=World.tileAt(a,c)===k}
+ click('#walk');__run(1);const g0=S().res.gold;o.walk=Walk.on;addEventListener;for(const k of ['w','d','w','a','w','s','d']){dispatchEvent(new KeyboardEvent('keydown',{key:k}));__run(3);dispatchEvent(new KeyboardEvent('keyup',{key:k}))}for(const c of [...Walk.coins].slice(0,4)){Walk.at.x=c.x;Walk.at.z=c.z;__run(.2)}Walk.jump();__run(.1);o.jump=Walk.at.y>0;__run(1);o.coins=S().res.gold>g0;o.where=fin(Walk.at.x)&&Math.hypot(Walk.at.x,Walk.at.z)<28;const f=World.folk()[0].o.position;Walk.at.x=f.x+.5;Walk.at.z=f.z;__run(.4);o.act=Walk.act();Walk.use();__run(1);o.ride=Walk.act();Walk.use();__run(.2);
+ Star.drop();__run(2);const st=Star.s;Walk.at.x=st.x;Walk.at.z=st.z;__run(.3);o.star=!Star.s;Walk.leave();__run(1);
+ click('#film');__run(20);o.film=Movie.on;Movie.stop();__run(2);
+ for(const w in K.SKY){const was=K.sky;K.sky=()=>({k:w,...K.SKY[w],left:9});__run(3);K.sky=was}
+ S().raid=5;TEST.start();__run(2);o.boss=!!TEST.R();let k=0;while(TEST.R()&&k++<400){for(const e of TEST.R().L)if(e.hp>0&&!(e.wait>0))e.hp-=30;__run(.5)}o.raidOver=!TEST.R();UI.shut();__run(1);
+ TEST.fieldIn(-1);UI.shut();__run(6);o.field=UI.field();S().front.over='won';__run(.3);UI.shut();o.back=!UI.field();
+ for(let i=0;i<4;i++){S().time+=300;__run(1.5)}o.nan=[World.cam.x,World.cam.d,S().res.gold,S().res.food].every(fin);o.check=K.check(S());return o});
+console.log(JSON.stringify(r,null,1));console.log(bad?bad+' errors':'no errors');await b.close();s.close()})()

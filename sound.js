@@ -22,7 +22,11 @@ const play = t => { const bar = Math.floor(beat / 8), st = beat % 8, c = (night 
   else if (Math.random() < .78) { pluck(c[RUN[st]] + (bar % 8 > 3 && st > 3 ? 12 : 0), t + Math.random() * .012, .12); } if (!night && bar % 2 && st === 4) pluck(c[2] + 12 + (Math.random() < .5 ? 2 : 0), t, .09); beat++; };
 setInterval(() => { if (!ac || ac.state !== 'running') return; const t = ac.currentTime; if (next < t) next = t + .05; while (next < t + .35) { if (!noMusic) play(next); next += night ? .24 : .34; }
   if (!mute && t > bird) { if (night) { for (let i = 0; i < 4; i++) osc(fx, 4300, t + .05 + i * .055, 'sine', .008, .014, .03); bird = t + .7 + Math.random() * .9; } else { const b = 2300 + Math.random() * 1300, n = 2 + Math.floor(Math.random() * 4); for (let i = 0; i < n; i++) osc(fx, b * (1 + Math.random() * .12), t + .05 + i * .13, 'sine', .012, .022, .08, b * 1.35); bird = t + 3 + Math.random() * 6; } } }, 120);
+let bed = null; // rain, wind and water under everything
 const S = {
+  step: hard => { const t = ac.currentTime; hiss(fx, t, hard ? .16 : .07 + Math.random() * .03, .05, hard ? 420 : 700 + Math.random() * 500, 1.2); }, swing: () => { const t = ac.currentTime; hiss(fx, t, .16, .16, 900, 1.4, 'bandpass', 3400); },
+  star: () => { const t = ac.currentTime; hiss(fx, t, .3, .5, 700, .6, 'lowpass', 80); [1568, 2093, 2637, 3136].forEach((h, i) => osc(fx, h, t + .08 + i * .07, 'sine', .004, .07, .9)); },
+  thunder: () => { const t = ac.currentTime; hiss(fx, t, .5, .12, 2600, .5, 'lowpass', 600); hiss(fx, t + .08, .75, 2.6, 260, .4, 'lowpass', 45); osc(fx, 60, t + .1, 'sine', .05, .3, 1.8, 28); },
   tap: () => osc(fx, 520, ac.currentTime, 'sine', .003, .1, .07), no: () => osc(fx, 170, ac.currentTime, 'sine', .004, .2, .16, 120),
   dig: () => { const t = ac.currentTime; hiss(fx, t, .3, .06, 2600, 3); osc(fx, 900 + Math.random() * 500, t, 'triangle', .002, .11, .16); },
   chop: () => { const t = ac.currentTime; hiss(fx, t, .35, .07, 700, 2); osc(fx, 210, t, 'triangle', .002, .25, .09, 120); },
@@ -36,6 +40,7 @@ const S = {
   lost: () => { const t = ac.currentTime; [330, 294, 247, 196].forEach((h, i) => osc(fx, h, t + i * .2, 'triangle', .01, .16, .4)); }, cart: () => { const t = ac.currentTime; for (const d of [0, .11]) hiss(fx, t + d, .045, .05, 420, 3); }
 };
 const api = { state: () => `${ac ? ac.state : 'not started'}, music ${noMusic ? 'off' : 'on'}, sounds ${mute ? 'off' : 'on'}, silent-mode helper ${navigator.audioSession ? navigator.audioSession.type : 'missing'}`,
+  air: (rain, wind, wet) => { if (!ac || ac.state !== 'running') return; if (!bed) { const mk = (type, f, q) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = 0; s.connect(b).connect(g).connect(fx); s.start(); return [g, b]; }; bed = { rain: mk('highpass', 2400, .3), wind: mk('bandpass', 320, .8), wet: mk('bandpass', 620, .5) }; } const t = ac.currentTime, w = .5 + .5 * Math.sin(t * .31) * Math.sin(t * .83); bed.rain[0].gain.setTargetAtTime(rain * .055, t, .8); bed.wind[0].gain.setTargetAtTime((.006 + wind * .03) * (.4 + w), t, .6); bed.wind[1].frequency.setTargetAtTime(240 + 260 * w, t, .6); bed.wet[0].gain.setTargetAtTime(wet * .02 * (.7 + .3 * w), t, .6); },
   night: n => { night = n; bird = 0; beat = 0; }, isMuted: () => mute, noMusic: () => noMusic, isSolo: () => solo, toggleSolo: () => { solo = !solo; set('solo', solo); session(); wake(); },
   toggleFx: () => { mute = !mute; set('mute', mute); session(); if (fx) fx.gain.value = mute ? 0 : 1; wake(); }, toggleMusic: () => { noMusic = !noMusic; set('nomusic', noMusic); session(); if (music) music.gain.value = noMusic ? 0 : .5; wake(); } };
 for (const k in S) api[k] = () => { if (mute || !ac || ac.state === 'suspended') return; try { S[k](); } catch {} };
