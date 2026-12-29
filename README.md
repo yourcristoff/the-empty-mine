@@ -1,6 +1,6 @@
 # Pumpkin Hollow
 
-Eleven games for phone and laptop behind one start screen (`index.html`). `kit.css`/`kit.js` give every game the same buttons and menu, `basics.js` is the short welcome tutorial they all share, `guide.js` the longer tours. `clans/art.js` builds Lantern Clans in 3D. `lightfall/` is a 3D space colony with its own copy of three.js r170 (MIT); `moon/`, `parade/` and `clans/` are battle games. The first three were: a 3D kingdom (`kingdom.html`), a pixel sandbox (`pocket/`) and an older tap game (`mine/`). Nothing to build or install: open `index.html` through a web server.
+Twelve games for phone and laptop behind one start screen (`index.html`). `kit.css`/`kit.js` give every game the same buttons and menu, `basics.js` is the short welcome tutorial they all share, `guide.js` the longer tours. `clans/art.js` builds Lantern Clans in 3D. `lightfall/` is a 3D space colony with its own copy of three.js r170 (MIT); `moon/`, `parade/` and `clans/` are battle games. The first three were: a 3D kingdom (`kingdom.html`), a pixel sandbox (`pocket/`) and an older tap game (`mine/`). Nothing to build or install: open `index.html` through a web server.
 
 - `core.js`: rules, prices, raids, goals and story lines
 - `land.js`: ground, water, trees, sky, sun and weather, smoke, windows at night and the film look
@@ -22,6 +22,8 @@ Buildings: KayKit Medieval Hexagon Pack by Kay Lousberg (CC0), www.kaylousberg.c
 `bellfall/` is Bellfall, a side-view army battle game (`sim.js` rules, `data.js` fighters, lands and story, `plan.js` progress, `look.js` and `bodies.js` drawing). `.tests/bellbot.js` plays every battle by itself to check the balance.
 
 `pocket/light.js` lays sun, shadows, water, clouds and lamps over the pixel picture of Pocket World (WebGL 2; without it the plain picture stays). `.tests/kingdom.js` and `.tests/pocket.js` play the new parts of both games, `.tests/home.js` checks the start screen.
+
+`ascend/` is Ascend, a cultivation action game (`main.js` you, ranks, breakthroughs, camps, saving; `foes.js` enemies; `lands.js` the worlds, add a new one there; `look.js` light and picture). It borrows bodies, sounds and the immortal arts from `power/` (`people.js`, `sound.js`, `dao.js`, `geo.js`), so test both after changing those. `.tests/ascend.js` takes pictures and has a robot that plays.
 
 `thornlight/` is Thornlight, a lane defence game with living plants (`data.js` plants, machines, levels, story; `sim.js` rules, runs in Node; `geo.js` model builder, `flora.js` plants, `steel.js` machines, `hall.js` the five halls, `look.js` light and materials, `fx.js` smoke and sparks, `view.js` rules to picture). `.tests/thornbots.sh` plays every level for balance, `.tests/thorns.sh` checks it in a browser, `.tests/thorncards.js` draws `cards.jpg` again.
 
